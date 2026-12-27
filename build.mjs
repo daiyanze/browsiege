@@ -78,6 +78,7 @@ for (const lang of LANGS) {
       ].join('\n'),
       tools: `<div class="tools"><details class="drop langs"><summary aria-label="${text.lang}: ${lang.name}">${lang.name}</summary><div>${links.join('')}</div></details><button id="theme" type="button" aria-label="${text.dark}" title="${text.dark}"></button></div>`,
       ...siteNav(text, file, root, links),
+      words: JSON.stringify({ level: text.level, shouts: text.shouts }),
     };
     const page = read(`templates/${file}`).replace(/\{\{(\w+)\}\}/g, (_, k) => {
       if (!(k in values)) throw new Error(`templates/${file}: unknown {{${k}}}`);

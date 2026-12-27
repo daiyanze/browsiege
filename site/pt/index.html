@@ -23,9 +23,11 @@
 <link rel="stylesheet" href="../home.css">
 </head>
 <body>
+<div id="page">
 <header><div class="in">
   <a class="logo" href="#top"><img src="../icon.png" alt="">Browsiege</a>
   <nav class="site" aria-label="Navegação do site"><a href="#top" aria-current="page">Início</a><details class="drop"><summary>Fases</summary><div><a href="play.html">Todas as fases</a><a href="level-daily.html">Página do Dia</a><a href="level-sale.html">Queima da Noite</a><a href="level-inbox.html">Notificações</a></div></details><a href="packs.html">Pacotes</a><a href="#install">Instalar</a></nav>
+  <div class="ban"><span>Nível de ban</span><span id="lv" role="img" aria-label="Nível de ban 0"><i></i><i></i><i></i><i></i><i></i></span><button id="fix" type="button" disabled>Restaurar</button></div>
   <div class="tools"><details class="drop langs"><summary aria-label="Idioma: Português">Português</summary><div><a href="../" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../pt/" lang="pt-BR" hreflang="pt-BR" data-lang="pt" aria-current="true">Português</a></div></details><button id="theme" type="button" aria-label="Modo escuro" title="Modo escuro"></button></div>
   <details class="drop menu"><summary aria-label="Menu"></summary><div><a href="#top" aria-current="page">Início</a><a href="play.html">Todas as fases</a><div class="sub"><a href="level-daily.html">Página do Dia</a><a href="level-sale.html">Queima da Noite</a><a href="level-inbox.html">Notificações</a></div><a href="packs.html">Pacotes</a><a href="#install">Instalar</a><div class="row"><a href="../" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../pt/" lang="pt-BR" hreflang="pt-BR" data-lang="pt" aria-current="true">Português</a></div></div></details>
 </div></header>
@@ -33,26 +35,25 @@
 <main id="top">
 <section class="hero">
   <svg class="sky" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="far" d="M0 250h190v-60h150v120h110v-150h200v110h130v-70h180v150h90v-210h210v130h180v360H0z"/><path class="near" d="M0 370h130v-70h170v110h150v-60h180v90h170v-120h150v100h140v-60h190v90h160v170H0z"/><path class="sign" d="M474 178h150v8H474zM1074 118h170v8h-170zM804 218h130v8H804z"/><path class="lamp" d="M496 208h28v20h-28zM548 208h28v20h-28zM1096 150h30v20h-30zM1150 150h30v20h-30zM1204 150h30v20h-30zM1096 194h30v20h-30zM826 250h28v20h-28zM880 250h28v20h-28z"/></svg>
-  <div class="bit b1" data-d="30" aria-hidden="true"><img src="../picture.svg" alt=""></div>
-  <div class="bit b5" data-d="18" aria-hidden="true">Leia mais</div>
-  <div class="bit b2" data-d="44" aria-hidden="true">Não dá pra fechar!</div>
-  <div class="hold"><img src="../home/swing.svg" alt="O ratel ergue o martelo de tecla DEL acima da cabeça"></div>
-  <div class="bit b3" data-d="56" aria-hidden="true">Comprar</div>
-  <div class="bit b4" data-d="70" aria-hidden="true">Digite a senha</div>
-  <div class="say"><h1 aria-label="Esta página? Quebra tudo."><span aria-hidden="true">Esta página?</span><span aria-hidden="true">Quebra tudo.</span></h1><p>Browsiege é um jogo em forma de extensão do Chrome. Clique no ícone e a página que você está lendo vira um campo de batalha. Você é um ratel com uma tecla DEL no lugar do martelo.</p><a class="btn" href="#install">Baixar versão de teste</a></div>
+  <div class="bit b1" data-s="1" aria-hidden="true"><img src="../picture.svg" alt=""></div>
+  <div class="bit b5" data-s="1" aria-hidden="true">Leia mais</div>
+  <div class="bit b2" data-s="1" aria-hidden="true">Não dá pra fechar!</div>
+  <div class="bit b3" data-s="1" aria-hidden="true">Comprar</div>
+  <div class="bit b4" data-s="1" aria-hidden="true">Digite a senha</div>
+  <div class="say"><h1 aria-label="Esta página? Quebra tudo."><span aria-hidden="true">Esta página?</span><span aria-hidden="true">Quebra tudo.</span></h1><p class="k">Browsiege é um jogo em forma de extensão do Chrome. Clique no ícone e a página que você está lendo vira um campo de batalha. Você é um ratel com uma tecla DEL no lugar do martelo.</p><p class="tip"><span class="k">Esta página também quebra: clique no que quiser destruir.</span> <span class="k keys-tip">WASD para andar, espaço para bater.</span></p><a class="btn" href="#install">Baixar versão de teste</a></div>
   <canvas id="bits" aria-hidden="true"></canvas>
 </section>
 
 <section class="mode city" id="city"><div class="in">
-  <div><h2>Derrube a cidade</h2><p>Imagens são prédios, botões são máquinas de venda, campos de texto são cofres e anúncios são território de gangue. Derrube paredes, roube carros, aceite missões. Se quebrar demais, os admins vêm atrás de você.</p>
-    <div class="nums"><span><b>5</b>níveis de ban</span><span><b>5</b>tipos de missão</span></div></div>
-  <div class="win"><video src="../home/city-pt.mp4" poster="../home/city-pt.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="Cena do jogo: o ratel explode a imagem principal de um site de notícias com o lança-foguetes enquanto os admins o cercam"></video></div>
+  <div><h2 class="c">Derrube a cidade</h2><p class="k">Imagens são prédios, botões são máquinas de venda, campos de texto são cofres e anúncios são território de gangue. Derrube paredes, roube carros, aceite missões. Se quebrar demais, os admins vêm atrás de você.</p>
+    <div class="nums"><span><b data-s="1">5</b>níveis de ban</span><span><b data-s="1">5</b>tipos de missão</span></div></div>
+  <div class="win" data-s="4"><video src="../home/city-pt.mp4" poster="../home/city-pt.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="Cena do jogo: o ratel explode a imagem principal de um site de notícias com o lança-foguetes enquanto os admins o cercam"></video></div>
 </div></section>
 
 <section class="mode tide" id="tide"><div class="in">
-  <div class="win"><video src="../home/tide-pt.mp4" poster="../home/tide-pt.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="Cena do jogo: pop-ups chegam de todos os lados de uma página de compras"></video></div>
-  <div><h2>Maré de pop-ups</h2><p>Pop-ups chegam de todos os lados. Desvie, atire e escolha armas e melhorias entre as ondas. Na última, o anúncio em tela cheia aparece em pessoa.</p>
-    <div class="nums"><span><b>10</b>ondas</span><span><b>6</b>armas</span><span><b>12</b>melhorias</span></div></div>
+  <div class="win" data-s="4"><video src="../home/tide-pt.mp4" poster="../home/tide-pt.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="Cena do jogo: pop-ups chegam de todos os lados de uma página de compras"></video></div>
+  <div><h2 class="c">Maré de pop-ups</h2><p class="k">Pop-ups chegam de todos os lados. Desvie, atire e escolha armas e melhorias entre as ondas. Na última, o anúncio em tela cheia aparece em pessoa.</p>
+    <div class="nums"><span><b data-s="1">10</b>ondas</span><span><b data-s="1">6</b>armas</span><span><b data-s="1">12</b>melhorias</span></div></div>
 </div></section>
 
 <section class="levels" aria-label="Fases">
@@ -62,39 +63,39 @@
 </section>
 
 <section class="ctl" id="play"><div class="in">
-  <h2>Teclado para andar. Mouse para quebrar.</h2>
+  <h2 class="c">Teclado para andar. Mouse para quebrar.</h2>
   <div class="keys">
-    <div><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>Andar, dirigir</div>
-    <div><span><kbd>Clique</kbd></span>Atacar na mira</div>
-    <div><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></span>Martelo, pistola, lança-foguetes</div>
-    <div><span><kbd>Shift</kbd></span>Correr</div>
-    <div><span><kbd>F</kbd></span>Entrar e sair do carro</div>
-    <div><span><kbd>E</kbd></span>Links, compras, cofres</div>
-    <div><span><kbd>T</kbd></span>Ler as missões</div>
-    <div><span><kbd>Espaço</kbd></span>Freio de mão</div>
-    <div><span><kbd>Esc</kbd></span>Pausar ou sair</div>
+    <div><span><kbd data-s="1">W</kbd><kbd data-s="1">A</kbd><kbd data-s="1">S</kbd><kbd data-s="1">D</kbd></span>Andar, dirigir</div>
+    <div><span><kbd data-s="1">Clique</kbd></span>Atacar na mira</div>
+    <div><span><kbd data-s="1">1</kbd><kbd data-s="1">2</kbd><kbd data-s="1">3</kbd></span>Martelo, pistola, lança-foguetes</div>
+    <div><span><kbd data-s="1">Shift</kbd></span>Correr</div>
+    <div><span><kbd data-s="1">F</kbd></span>Entrar e sair do carro</div>
+    <div><span><kbd data-s="1">E</kbd></span>Links, compras, cofres</div>
+    <div><span><kbd data-s="1">T</kbd></span>Ler as missões</div>
+    <div><span><kbd data-s="1">Espaço</kbd></span>Freio de mão</div>
+    <div><span><kbd data-s="1">Esc</kbd></span>Pausar ou sair</div>
   </div>
 </div></section>
 
-<section class="wear"><div class="in hd"><h2>Troque de roupa e quebre</h2><a class="btn" href="packs.html">Ver os pacotes</a></div>
-  <div class="four"><div><img src="../home/outfit-crime.svg" loading="lazy" alt="Crime moderno"></div><div><img src="../home/outfit-cyber.svg" loading="lazy" alt="Cyberpunk"></div><div><img src="../home/outfit-knight.svg" loading="lazy" alt="Medieval"></div><div><img src="../home/outfit-odyssey.svg" loading="lazy" alt="Odisseia"></div></div>
+<section class="wear"><div class="in hd"><h2 class="c">Troque de roupa e quebre</h2><a class="btn" href="packs.html">Ver os pacotes</a></div>
+  <div class="four"><div><img src="../home/outfit-crime.svg" data-s="2" loading="lazy" alt="Crime moderno"></div><div><img src="../home/outfit-cyber.svg" data-s="2" loading="lazy" alt="Cyberpunk"></div><div><img src="../home/outfit-knight.svg" data-s="2" loading="lazy" alt="Medieval"></div><div><img src="../home/outfit-odyssey.svg" data-s="2" loading="lazy" alt="Odisseia"></div></div>
 </section>
 
 <section class="back-to"><div class="in">
-  <h2>Saiu, voltou ao normal</h2>
+  <h2 class="c">Saiu, voltou ao normal</h2>
   <div class="ba">
-    <div><div class="win"><img src="../home/after-pt.webp" width="1088" height="656" loading="lazy" alt="Uma página destruída, com crateras no lugar da imagem principal"></div><p>Durante o jogo, o estrago é só um efeito visual.</p></div>
-    <div><div class="win"><img src="../home/before-pt.webp" width="1088" height="656" loading="lazy" alt="A mesma página depois de sair, como antes"></div><p>Aperte Esc e saia: a página fica como antes.</p></div>
+    <div><div class="win" data-s="4"><img src="../home/after-pt.webp" width="1088" height="656" loading="lazy" alt="Uma página destruída, com crateras no lugar da imagem principal"></div><p class="k">Durante o jogo, o estrago é só um efeito visual.</p></div>
+    <div><div class="win" data-s="4"><img src="../home/before-pt.webp" width="1088" height="656" loading="lazy" alt="A mesma página depois de sair, como antes"></div><p class="k">Aperte Esc e saia: a página fica como antes.</p></div>
   </div>
   <dl>
-    <div><dt>Sem cliques por engano</dt><dd>Durante o jogo, teclado e mouse são do jogo. Ele não faz compras nem envia formulários por você.</dd></div>
-    <div><dt>Desligado até você clicar</dt><dd>Ele só entra em uma página quando você clica no ícone. Sua navegação normal não muda.</dd></div>
-    <div><dt>Privado por padrão</dt><dd>Seu progresso fica no seu navegador. Dados como o domínio e os títulos só vão para o Claude se você ligar a “história com IA” e informar uma chave.</dd></div>
+    <div><dt>Sem cliques por engano</dt><dd class="k">Durante o jogo, teclado e mouse são do jogo. Ele não faz compras nem envia formulários por você.</dd></div>
+    <div><dt>Desligado até você clicar</dt><dd class="k">Ele só entra em uma página quando você clica no ícone. Sua navegação normal não muda.</dd></div>
+    <div><dt>Privado por padrão</dt><dd class="k">Seu progresso fica no seu navegador. Dados como o domínio e os títulos só vão para o Claude se você ligar a “história com IA” e informar uma chave.</dd></div>
   </dl>
 </div></section>
 
 <section class="get" id="install"><div class="in">
-  <div><h2>Instale e quebre</h2>
+  <div><h2 class="c">Instale e quebre</h2>
     <ol>
       <li><b>Baixe e descompacte</b><p>Deixe a pasta em um lugar onde você não vá apagar.</p></li>
       <li><b>Abra a página de extensões</b><p>Digite <code>chrome://extensions</code> na barra de endereço e ative o “Modo do desenvolvedor” no canto superior direito.</p></li>
@@ -102,11 +103,14 @@
       <li><b>Pode quebrar</b><p>Abra qualquer página e clique no ratel na barra de ferramentas. Clique de novo para sair. <a href="play.html">Não sabe por onde começar a quebrar? Veja as fases</a></p></li>
     </ol>
     <a class="btn" id="dl" href="../browsiege-0.8.0.zip" download>Baixar browsiege-0.8.0.zip</a><p class="note">244 KB. Precisa do Chrome 111 ou mais recente no computador. Não funciona na Chrome Web Store nem em endereços chrome://.</p></div>
-  <img src="../home/front.svg" loading="lazy" alt="O ratel com seu martelo de tecla DEL">
+  <img src="../home/front.svg" data-s="3" loading="lazy" alt="O ratel com seu martelo de tecla DEL">
 </div></section>
 </main>
 
 <footer><nav class="map-all in" aria-label="Navegação do site"><ul><li><a href="#top" aria-current="page">Início</a></li><li><a href="#city">Derrube a cidade</a></li><li><a href="#tide">Maré de pop-ups</a></li><li><a href="#play">Controles</a></li><li><a href="#install">Instalar</a></li></ul><ul><li><a href="play.html">Todas as fases</a></li><li><a href="level-daily.html">Página do Dia</a></li><li><a href="level-sale.html">Queima da Noite</a></li><li><a href="level-inbox.html">Notificações</a></li></ul><ul><li><a href="packs.html">Pacotes</a></li><li><a href="packs.html#skins">Trajes</a></li><li><a href="packs.html#stickers">Figurinhas</a></li><li><a href="packs.html#walls">Papéis de parede</a></li><li><a href="packs.html#make">Desenhe o seu</a></li></ul><ul><li><b>Idiomas</b></li><li><a href="../" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a></li><li><a href="../en/" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR" data-lang="pt" aria-current="true">Português</a></li></ul></nav></footer>
+</div>
+<canvas id="war" aria-hidden="true"></canvas>
+<script type="application/json" id="words">{"level":"Nível de ban","shouts":["Parado aí!","Aviso de ban!","Você foi denunciado","Não corre!"]}</script>
 <script src="../ui.js"></script>
 <script src="../home.js"></script>
 </body>

@@ -24,9 +24,11 @@
 <link rel="stylesheet" href="home.css">
 </head>
 <body>
+<div id="page">
 <header><div class="in">
   <a class="logo" href="#top"><img src="icon.png" alt="">Browsiege</a>
   <nav class="site" aria-label="网站导航"><a href="#top" aria-current="page">首页</a><details class="drop"><summary>关卡</summary><div><a href="play.html">关卡大厅</a><a href="level-daily.html">今日网页</a><a href="level-sale.html">午夜大促</a><a href="level-inbox.html">通知中心</a></div></details><a href="packs.html">美术包</a><a href="#install">安装</a></nav>
+  <div class="ban"><span>封禁等级</span><span id="lv" role="img" aria-label="封禁等级 0"><i></i><i></i><i></i><i></i><i></i></span><button id="fix" type="button" disabled>还原页面</button></div>
   <div class="tools"><details class="drop langs"><summary aria-label="语言: 中文">中文</summary><div><a href="./" lang="zh-CN" hreflang="zh-CN" data-lang="zh" aria-current="true">中文</a><a href="en/" lang="en" hreflang="en" data-lang="en">English</a><a href="fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="de/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="pt/" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></details><button id="theme" type="button" aria-label="切换暗色模式" title="切换暗色模式"></button></div>
   <details class="drop menu"><summary aria-label="菜单"></summary><div><a href="#top" aria-current="page">首页</a><a href="play.html">关卡大厅</a><div class="sub"><a href="level-daily.html">今日网页</a><a href="level-sale.html">午夜大促</a><a href="level-inbox.html">通知中心</a></div><a href="packs.html">美术包</a><a href="#install">安装</a><div class="row"><a href="./" lang="zh-CN" hreflang="zh-CN" data-lang="zh" aria-current="true">中文</a><a href="en/" lang="en" hreflang="en" data-lang="en">English</a><a href="fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="de/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="pt/" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></div></details>
 </div></header>
@@ -34,26 +36,25 @@
 <main id="top">
 <section class="hero">
   <svg class="sky" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="far" d="M0 250h190v-60h150v120h110v-150h200v110h130v-70h180v150h90v-210h210v130h180v360H0z"/><path class="near" d="M0 370h130v-70h170v110h150v-60h180v90h170v-120h150v100h140v-60h190v90h160v170H0z"/><path class="sign" d="M474 178h150v8H474zM1074 118h170v8h-170zM804 218h130v8H804z"/><path class="lamp" d="M496 208h28v20h-28zM548 208h28v20h-28zM1096 150h30v20h-30zM1150 150h30v20h-30zM1204 150h30v20h-30zM1096 194h30v20h-30zM826 250h28v20h-28zM880 250h28v20h-28z"/></svg>
-  <div class="bit b1" data-d="30" aria-hidden="true"><img src="picture.svg" alt=""></div>
-  <div class="bit b5" data-d="18" aria-hidden="true">查看更多</div>
-  <div class="bit b2" data-d="44" aria-hidden="true">关不掉的！</div>
-  <div class="hold"><img src="home/swing.svg" alt="蜜獾把 DEL 键锤举过头顶"></div>
-  <div class="bit b3" data-d="56" aria-hidden="true">立即购买</div>
-  <div class="bit b4" data-d="70" aria-hidden="true">请输入密码</div>
-  <div class="say"><h1 aria-label="网页，砸了它。"><span aria-hidden="true">网页</span><span aria-hidden="true">砸了它。</span></h1><p>Browsiege 是一款 Chrome 插件游戏。点一下图标，你正在看的网页就变成战场，你是一只扛着 DEL 键锤的蜜獾。</p><a class="btn" href="#install">下载测试版</a></div>
+  <div class="bit b1" data-s="1" aria-hidden="true"><img src="picture.svg" alt=""></div>
+  <div class="bit b5" data-s="1" aria-hidden="true">查看更多</div>
+  <div class="bit b2" data-s="1" aria-hidden="true">关不掉的！</div>
+  <div class="bit b3" data-s="1" aria-hidden="true">立即购买</div>
+  <div class="bit b4" data-s="1" aria-hidden="true">请输入密码</div>
+  <div class="say"><h1 aria-label="网页，砸了它。"><span aria-hidden="true">网页</span><span aria-hidden="true">砸了它。</span></h1><p class="k">Browsiege 是一款 Chrome 插件游戏。点一下图标，你正在看的网页就变成战场，你是扛着 DEL 键锤的蜜獾。</p><p class="tip"><span class="k">这一页就能砸：点哪里，它砸哪里。</span> <span class="k keys-tip">WASD 走路，空格挥锤。</span></p><a class="btn" href="#install">下载测试版</a></div>
   <canvas id="bits" aria-hidden="true"></canvas>
 </section>
 
 <section class="mode city" id="city"><div class="in">
-  <div><h2>拆城</h2><p>图片是大楼，按钮是售货机，输入框是金库，广告是帮派地盘。砸墙、抢车、接任务，拆多了，管理员会带人来抓你。</p>
-    <div class="nums"><span><b>5</b>级封禁</span><span><b>5</b>种任务</span></div></div>
-  <div class="win"><video src="home/city-zh.mp4" poster="home/city-zh.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="实机画面：蜜獾用火箭筒炸掉新闻网页的头图，管理员围了上来"></video></div>
+  <div><h2 class="c">拆城</h2><p class="k">图片是大楼，按钮是售货机，输入框是金库，广告是帮派地盘。砸墙、抢车、接任务，拆多了，管理员会带人来抓你。</p>
+    <div class="nums"><span><b data-s="1">5</b>级封禁</span><span><b data-s="1">5</b>种任务</span></div></div>
+  <div class="win" data-s="4"><video src="home/city-zh.mp4" poster="home/city-zh.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="实机画面：蜜獾用火箭筒炸掉新闻网页的头图，管理员围了上来"></video></div>
 </div></section>
 
 <section class="mode tide" id="tide"><div class="in">
-  <div class="win"><video src="home/tide-zh.mp4" poster="home/tide-zh.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="实机画面：弹窗从购物网页四周涌来"></video></div>
-  <div><h2>弹窗潮</h2><p>弹窗从四面八方涌来，你边躲边打，每波之间挑武器和强化。最后一波，全屏广告亲自上场。</p>
-    <div class="nums"><span><b>10</b>波敌人</span><span><b>6</b>把武器</span><span><b>12</b>种强化</span></div></div>
+  <div class="win" data-s="4"><video src="home/tide-zh.mp4" poster="home/tide-zh.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="实机画面：弹窗从购物网页四周涌来"></video></div>
+  <div><h2 class="c">弹窗潮</h2><p class="k">弹窗从四面八方涌来，你边躲边打，每波之间挑武器和强化。最后一波，全屏广告亲自上场。</p>
+    <div class="nums"><span><b data-s="1">10</b>波敌人</span><span><b data-s="1">6</b>把武器</span><span><b data-s="1">12</b>种强化</span></div></div>
 </div></section>
 
 <section class="levels" aria-label="关卡">
@@ -63,39 +64,39 @@
 </section>
 
 <section class="ctl" id="play"><div class="in">
-  <h2>键盘走路，鼠标动手。</h2>
+  <h2 class="c">键盘走路，鼠标动手。</h2>
   <div class="keys">
-    <div><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>走路，开车</div>
-    <div><span><kbd>左键</kbd></span>朝准星攻击</div>
-    <div><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></span>锤子、手枪、火箭筒</div>
-    <div><span><kbd>Shift</kbd></span>跑</div>
-    <div><span><kbd>F</kbd></span>上车，下车</div>
-    <div><span><kbd>E</kbd></span>进链接、买东西、撬金库</div>
-    <div><span><kbd>T</kbd></span>看任务私信</div>
-    <div><span><kbd>空格</kbd></span>手刹</div>
-    <div><span><kbd>Esc</kbd></span>暂停，或者退出</div>
+    <div><span><kbd data-s="1">W</kbd><kbd data-s="1">A</kbd><kbd data-s="1">S</kbd><kbd data-s="1">D</kbd></span>走路，开车</div>
+    <div><span><kbd data-s="1">左键</kbd></span>朝准星攻击</div>
+    <div><span><kbd data-s="1">1</kbd><kbd data-s="1">2</kbd><kbd data-s="1">3</kbd></span>锤子、手枪、火箭筒</div>
+    <div><span><kbd data-s="1">Shift</kbd></span>跑</div>
+    <div><span><kbd data-s="1">F</kbd></span>上车，下车</div>
+    <div><span><kbd data-s="1">E</kbd></span>进链接、买东西、撬金库</div>
+    <div><span><kbd data-s="1">T</kbd></span>看任务私信</div>
+    <div><span><kbd data-s="1">空格</kbd></span>手刹</div>
+    <div><span><kbd data-s="1">Esc</kbd></span>暂停，或者退出</div>
   </div>
 </div></section>
 
-<section class="wear"><div class="in hd"><h2>换身衣服再砸</h2><a class="btn" href="packs.html">去看美术包</a></div>
-  <div class="four"><div><img src="home/outfit-crime.svg" loading="lazy" alt="现代犯罪"></div><div><img src="home/outfit-cyber.svg" loading="lazy" alt="赛博朋克"></div><div><img src="home/outfit-knight.svg" loading="lazy" alt="中世纪"></div><div><img src="home/outfit-odyssey.svg" loading="lazy" alt="奥德赛"></div></div>
+<section class="wear"><div class="in hd"><h2 class="c">换身衣服再砸</h2><a class="btn" href="packs.html">去看美术包</a></div>
+  <div class="four"><div><img src="home/outfit-crime.svg" data-s="2" loading="lazy" alt="现代犯罪"></div><div><img src="home/outfit-cyber.svg" data-s="2" loading="lazy" alt="赛博朋克"></div><div><img src="home/outfit-knight.svg" data-s="2" loading="lazy" alt="中世纪"></div><div><img src="home/outfit-odyssey.svg" data-s="2" loading="lazy" alt="奥德赛"></div></div>
 </section>
 
 <section class="back-to"><div class="in">
-  <h2>退出就还原</h2>
+  <h2 class="c">退出就还原</h2>
   <div class="ba">
-    <div><div class="win"><img src="home/after-zh.webp" width="1088" height="656" loading="lazy" alt="砸过的网页，头图只剩下弹坑"></div><p>玩的时候，破坏只是画面效果。</p></div>
-    <div><div class="win"><img src="home/before-zh.webp" width="1088" height="656" loading="lazy" alt="还原后的网页，和原来一样"></div><p>按 Esc 退出，网页和原来一样。</p></div>
+    <div><div class="win" data-s="4"><img src="home/after-zh.webp" width="1088" height="656" loading="lazy" alt="砸过的网页，头图只剩下弹坑"></div><p class="k">玩的时候，破坏只是画面效果。</p></div>
+    <div><div class="win" data-s="4"><img src="home/before-zh.webp" width="1088" height="656" loading="lazy" alt="还原后的网页，和原来一样"></div><p class="k">按 Esc 退出，网页和原来一样。</p></div>
   </div>
   <dl>
-    <div><dt>不会误点</dt><dd>游戏时键盘鼠标归游戏用，不会替你下单或提交表单。</dd></div>
-    <div><dt>不点就不运行</dt><dd>你点了图标，它才进入那个网页。平时对浏览没有影响。</dd></div>
-    <div><dt>默认不外传</dt><dd>进度存在你自己的浏览器里。只有你打开“AI 剧情”并填入密钥，域名、标题这些页面信息才会发给 Claude 写剧情。</dd></div>
+    <div><dt>不会误点</dt><dd class="k">游戏时键盘鼠标归游戏用，不会替你下单或提交表单。</dd></div>
+    <div><dt>不点就不运行</dt><dd class="k">你点了图标，它才进入那个网页。平时对浏览没有影响。</dd></div>
+    <div><dt>默认不外传</dt><dd class="k">进度存在你自己的浏览器里。只有你打开“AI 剧情”并填入密钥，域名、标题这些页面信息才会发给 Claude 写剧情。</dd></div>
   </dl>
 </div></section>
 
 <section class="get" id="install"><div class="in">
-  <div><h2>装上就能砸</h2>
+  <div><h2 class="c">装上就能砸</h2>
     <ol>
       <li><b>下载并解压</b><p>放在一个不会删掉的文件夹里。</p></li>
       <li><b>打开扩展程序页</b><p>在地址栏输入 <code>chrome://extensions</code>，打开右上角的“开发者模式”。</p></li>
@@ -103,11 +104,14 @@
       <li><b>开砸</b><p>打开任意网页，点工具栏上的蜜獾。再点一次就退出。 <a href="play.html">没想好去哪砸？去关卡大厅</a></p></li>
     </ol>
     <a class="btn" id="dl" href="browsiege-0.8.0.zip" download>下载 browsiege-0.8.0.zip</a><p class="note">244 KB，需要电脑版 Chrome 111 或更新版本。Chrome 应用商店的页面和 chrome:// 开头的页面不能玩。</p></div>
-  <img src="home/front.svg" loading="lazy" alt="扛着 DEL 键锤的蜜獾">
+  <img src="home/front.svg" data-s="3" loading="lazy" alt="扛着 DEL 键锤的蜜獾">
 </div></section>
 </main>
 
 <footer><nav class="map-all in" aria-label="网站导航"><ul><li><a href="#top" aria-current="page">首页</a></li><li><a href="#city">拆城</a></li><li><a href="#tide">弹窗潮</a></li><li><a href="#play">怎么玩</a></li><li><a href="#install">安装</a></li></ul><ul><li><a href="play.html">关卡大厅</a></li><li><a href="level-daily.html">今日网页</a></li><li><a href="level-sale.html">午夜大促</a></li><li><a href="level-inbox.html">通知中心</a></li></ul><ul><li><a href="packs.html">美术包</a></li><li><a href="packs.html#skins">换装</a></li><li><a href="packs.html#stickers">贴纸</a></li><li><a href="packs.html#walls">壁纸</a></li><li><a href="packs.html#make">自己画</a></li></ul><ul><li><b>语言版本</b></li><li><a href="./" lang="zh-CN" hreflang="zh-CN" data-lang="zh" aria-current="true">中文</a></li><li><a href="en/" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="de/" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="pt/" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></li></ul></nav></footer>
+</div>
+<canvas id="war" aria-hidden="true"></canvas>
+<script type="application/json" id="words">{"level":"封禁等级","shouts":["站住！","封号警告！","你被举报了","别跑！"]}</script>
 <script src="ui.js"></script>
 <script src="home.js"></script>
 </body>

@@ -14,13 +14,25 @@ main .btn:hover{background:#fff;border-color:#fff;color:var(--dark)}
 main p{max-width:27em;text-wrap:pretty}
 main :is(p,li) a{color:inherit;text-underline-offset:4px}
 
+/* Everything marked data-s breaks. The badger, the moderators and the rubble are drawn on #war. */
+#page{background:var(--bar);position:relative;overflow:clip;-webkit-user-select:none;user-select:none}
+#page.on [data-s]{cursor:crosshair}
+#war{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+[data-s]{transition:transform .12s}
+i[data-s]{font-style:normal}h1 i,.c i{display:inline-block;white-space:pre}.c>span{display:inline-block;white-space:nowrap}
+.dead{visibility:hidden!important}
+.hole{position:absolute;width:clamp(44px,13%,96px);aspect-ratio:1;translate:-50% -50%;background:var(--dark);clip-path:polygon(20% 0,45% 0,45% 10%,75% 10%,75% 22%,92% 22%,92% 50%,100% 50%,100% 72%,84% 72%,84% 90%,55% 90%,55% 100%,28% 100%,28% 86%,8% 86%,8% 58%,0 58%,0 30%,20% 30%)}
+
 /* The header lies on the poster and gets a ground once the page moves. */
 header{position:sticky;margin-bottom:-68px;background:none;color:#fff;transition:background .2s}
 header.solid{background:var(--bar)}
 header,header summary{--ink:#fff}
 header .drop>div{--ink:#1d1a24;--page:#fff;color:var(--ink)}
 :root[data-theme=dark] header .drop>div{--ink:#f4f1ea;--page:#17151c}
-.tools{margin-left:auto}
+.ban{margin-left:auto;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.ban i{display:inline-block;width:13px;height:13px;margin:0 4px;border:2px solid #fff;transform:rotate(45deg)}.ban i.on{background:#ffd400;border-color:#ffd400}
+#fix{min-height:44px;padding:0 16px;border:2px solid #fff;background:none;color:#fff;font:600 15px/1.2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer}
+#fix:hover{background:#fff;color:#1d1a24}#fix:disabled{opacity:.45;pointer-events:none}
 
 /* A browser window, drawn plainly. */
 .win{background:#fff;border:3px solid var(--dark);border-top-width:26px;position:relative;box-shadow:0 22px 0 #0003}
@@ -30,22 +42,16 @@ header .drop>div{--ink:#1d1a24;--page:#fff;color:var(--ink)}
 
 .hero{position:relative;height:max(620px,100svh);max-height:1100px;overflow:hidden;color:#fff;background:radial-gradient(circle at 70% 62%,var(--h1) 0 26vmax,var(--h2) 26.1vmax 38vmax,var(--h3) 38.1vmax 52vmax,var(--h4) 52.1vmax);-webkit-user-select:none;user-select:none}
 .hero>*{position:absolute}
-.hero canvas{inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.hero canvas{inset:0;width:100%;height:100%;pointer-events:none}
 .sky{inset:auto 0 0;height:62%;width:100%;pointer-events:none}
 .far{fill:var(--far)}.near{fill:var(--near)}.sign{fill:var(--sign)}.lamp{fill:var(--lamp)}
-.hold{right:4vw;bottom:-7vh;height:min(98%,86vw);aspect-ratio:500/750;pointer-events:none}
-.hold img{width:100%;height:100%;object-fit:contain;object-position:bottom;transform-origin:50% 90%;animation:up 2.4s cubic-bezier(.5,0,.3,1) infinite}
-.hold.hit img{animation:hit .34s cubic-bezier(.3,0,.3,1)}
-@keyframes up{0%,62%,100%{transform:none}70%{transform:translateY(3%) scale(1.04,.95)}78%{transform:translateY(-2%) scale(.98,1.03)}}
-@keyframes hit{30%{transform:translateY(-3%) scale(.96,1.05)}60%{transform:translateY(6%) scale(1.09,.88)}}
 .say{left:max(4vw,16px);bottom:clamp(40px,8vh,90px);z-index:3;pointer-events:none}.say :is(i,a,p){pointer-events:auto}
-.say p{font-size:clamp(17px,1.4vw,21px);max-width:25em;margin:22px 0 24px}
-h1{font-size:min(56vw/var(--h1em),(max(620px,100svh) - 340px)/1.95,300px);line-height:.92}
+.say p{font-size:clamp(17px,1.4vw,21px);max-width:25em;margin-top:18px}.say .tip{font-weight:700;margin:8px 0 22px}@media(hover:none){.keys-tip{display:none}}
+h1{font-size:min(56vw/var(--h1em),(max(620px,100svh) - 390px)/1.95,300px);line-height:.92}
 h1>span{display:block;white-space:nowrap}
-h1 i{display:inline-block;font-style:normal;white-space:pre}
 :root:not(:lang(zh)) h1{line-height:.96}
 
-/* Pieces of web page flying about. A click smashes one, and it grows back. */
+/* Pieces of web page flying about. */
 .bit{box-shadow:0 14px 0 #0003;white-space:nowrap}
 .bit img{display:block;width:100%}
 .b1{left:51%;top:15%;width:210px;rotate:-14deg}
@@ -53,8 +59,6 @@ h1 i{display:inline-block;font-style:normal;white-space:pre}
 .b3{left:44%;bottom:13%;rotate:9deg;background:#0b57ff;color:#fff;font-weight:700;padding:16px 30px;font-size:19px;z-index:3}
 .b4{right:20%;bottom:5%;rotate:-7deg;background:#fff;color:#6b6772;border:3px solid var(--dark);padding:12px 60px 12px 16px;font-size:18px;z-index:3}
 .b5{left:38%;top:14%;rotate:12deg;background:#fff;color:#0b57ff;text-decoration:underline;padding:6px 14px;font-size:20px}
-.live :is(.bit,h1 i){cursor:crosshair;transition:scale .3s cubic-bezier(.3,1.6,.6,1)}
-.live .gone{scale:0;pointer-events:none;transition:none}
 
 .mode{overflow:hidden;padding-block:clamp(64px,9vw,150px)}
 .mode .in{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,90px);align-items:center}
@@ -111,21 +115,21 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:56px
 :root[data-theme=dark] .get .btn:hover{background:#fff;border-color:#fff}
 
 @media(max-width:1180px){.keys{grid-template-columns:1fr 1fr}}
-@media(max-width:1000px){.hold{height:min(98%,66vw)}h1{font-size:min(46vw/var(--h1em),(max(620px,100svh) - 340px)/1.95)}.say p{max-width:20em}}
+@media(max-width:1000px){h1{font-size:min(46vw/var(--h1em),(max(620px,100svh) - 390px)/1.95)}.say p{max-width:20em}}
 @media(max-height:720px){.b5{display:none}}
 /* Phones and upright tablets: the badger on top, the title under it. home.js uses the same condition. */
 @media(max-width:800px),(max-width:1000px) and (orientation:portrait){
  .hero{background:radial-gradient(circle at 64% 30%,var(--h1) 0 44vw,var(--h2) 44.3vw 60vw,var(--h3) 60.3vw 84vw,var(--h4) 84.3vw)}
- .hold{height:47%;right:-6vw;bottom:auto;top:8%}
- .say{bottom:32px;right:16px}.say p{margin:16px 0 18px;max-width:30em}h1{font-size:min(80vw/var(--h1em),24vw)}
+ .say{bottom:32px;right:16px}.say p{margin-top:12px;max-width:30em}.say .tip{margin:6px 0 16px}h1{font-size:min(80vw/var(--h1em),24vw)}
  .b1{width:120px;left:4%;top:16%}.b2{font-size:22px;top:29%;right:auto;left:4%;rotate:8deg;padding:10px 12px}.b3{left:6%;bottom:auto;top:41%;font-size:15px;padding:11px 18px}.b4,.b5{display:none}
 }
-@media(max-width:800px) and (max-height:740px){.hold{height:40%}.b3{display:none}}
+@media(max-width:800px) and (max-height:740px){.b3{display:none}}
 @media(max-width:800px){
  .mode .in,.tide .in,.get .in{grid-template-columns:1fr}.mode .win,.tide .win{margin:0;order:2}
  .levels{grid-template-columns:1fr}.levels a{min-height:0}.levels .win{width:112%}
  .four{grid-template-columns:1fr 1fr;row-gap:22vw;margin-top:22vw}.four div{height:58vw}
  .ba,.back-to dl{grid-template-columns:1fr}
 }
-@media(max-width:760px){header{margin-bottom:-60px}html{scroll-padding-top:60px}.keys{grid-template-columns:1fr;gap:26px}}
-@media(prefers-reduced-motion:reduce){.hold img,.hold.hit img{animation:none}.levels .win,.four div img,.live :is(.bit,h1 i){transition:none}}
+@media(max-width:760px){.ban{gap:4px}.ban>span:first-child{display:none}.ban i{margin:0 2px;width:11px;height:11px}#fix{padding:0 10px;font-size:14px}header{margin-bottom:-60px}html{scroll-padding-top:60px}.keys{grid-template-columns:1fr;gap:26px}}
+@media(prefers-reduced-motion:reduce){.levels .win,.four div img,[data-s]{transition:none}}
+@media(max-width:380px){#lv{display:none}}

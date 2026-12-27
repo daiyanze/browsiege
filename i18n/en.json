@@ -208,7 +208,6 @@
  "navMenu": "Menu",
  "navSite": "Site",
  "navLangs": "Languages",
- "altSwing": "The honey badger raises its DEL key hammer overhead",
  "city": "Wreck the city",
  "cityP": "Pictures are buildings, buttons are vending machines, input boxes are vaults and ads are gang turf. Knock down walls, steal cars, take jobs. Smash too much and the admins come for you.",
  "n1": "ban levels",
@@ -225,5 +224,15 @@
  "bad": "While you play, the damage is only a visual effect.",
  "good": "Press Esc and quit. The page is just as it was.",
  "altBad": "A smashed page with craters where the main picture was",
- "altGood": "The same page after quitting, back to normal"
+ "altGood": "The same page after quitting, back to normal",
+ "level": "Ban level",
+ "fix": "Restore",
+ "shouts": [
+  "Stop right there!",
+  "Ban warning!",
+  "You’ve been reported",
+  "Don’t run!"
+ ],
+ "tip": "This page breaks too: click anything to smash it.",
+ "tipKeys": "WASD to walk, space to swing."
 }

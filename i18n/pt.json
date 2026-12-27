@@ -208,7 +208,6 @@
  "navMenu": "Menu",
  "navSite": "Navegação do site",
  "navLangs": "Idiomas",
- "altSwing": "O ratel ergue o martelo de tecla DEL acima da cabeça",
  "city": "Derrube a cidade",
  "cityP": "Imagens são prédios, botões são máquinas de venda, campos de texto são cofres e anúncios são território de gangue. Derrube paredes, roube carros, aceite missões. Se quebrar demais, os admins vêm atrás de você.",
  "n1": "níveis de ban",
@@ -225,5 +224,15 @@
  "bad": "Durante o jogo, o estrago é só um efeito visual.",
  "good": "Aperte Esc e saia: a página fica como antes.",
  "altBad": "Uma página destruída, com crateras no lugar da imagem principal",
- "altGood": "A mesma página depois de sair, como antes"
+ "altGood": "A mesma página depois de sair, como antes",
+ "level": "Nível de ban",
+ "fix": "Restaurar",
+ "shouts": [
+  "Parado aí!",
+  "Aviso de ban!",
+  "Você foi denunciado",
+  "Não corre!"
+ ],
+ "tip": "Esta página também quebra: clique no que quiser destruir.",
+ "tipKeys": "WASD para andar, espaço para bater."
 }

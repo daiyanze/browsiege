@@ -208,7 +208,6 @@
  "navMenu": "Menu",
  "navSite": "Navigation du site",
  "navLangs": "Langues",
- "altSwing": "Le ratel lève son marteau en touche DEL au-dessus de sa tête",
  "city": "Démolis la ville",
  "cityP": "Les images sont des immeubles, les boutons des distributeurs, les champs de saisie des coffres et les pubs le territoire des gangs. Abats des murs, vole des voitures, accepte des missions. Si tu casses trop, les admins viennent te chercher.",
  "n1": "niveaux de ban",
@@ -225,5 +224,15 @@
  "bad": "Pendant la partie, les dégâts sont un simple effet visuel.",
  "good": "Appuie sur Échap et quitte : la page est comme avant.",
  "altBad": "Une page démolie, avec des cratères à la place de la grande image",
- "altGood": "La même page après la partie, comme avant"
+ "altGood": "La même page après la partie, comme avant",
+ "level": "Niveau de ban",
+ "fix": "Réparer",
+ "shouts": [
+  "Halte !",
+  "Avertissement !",
+  "Tu es signalé",
+  "Reviens ici !"
+ ],
+ "tip": "Cette page se casse aussi : clique où tu veux frapper.",
+ "tipKeys": "WASD pour marcher, espace pour cogner."
 }

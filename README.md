@@ -36,7 +36,9 @@
 
 ## 其他
 
-- 首页的样式和脚本是 `site/home.css`、`site/home.js`，素材在 `site/home/`，每段一个底色，两套主题的颜色都在 `home.css` 开头。首屏里 `class="bit"` 的碎片和标题的每个字都能砸，过四秒长回来。
+- 首页的样式和脚本是 `site/home.css`、`site/home.js`，素材在 `site/home/`，每段一个底色，两套主题的颜色都在 `home.css` 开头。首页本身就是一关：点哪里蜜獾砸哪里，也能用 WASD 走、空格挥锤。
+- 想让首页的一个元素能砸，加 `data-s="次数"`。正文加 `class="k"`（按句拆），标题加 `class="c"`（按字拆）。
+- 蜜獾和版主画在 `#war` 画布上，图是 `site/home/` 里的 `stand`、`away`、`left`、`right`、`raised`、`body`、`arms`、`foot`、`mod` 这几张 SVG。换形象时保持画布 500×750，脚底在 y 582，肩膀在 y 430。
 - `site/home/` 里的 `city-<语言>.mp4`、`tide-<语言>.mp4` 是在关卡页上录的真实游戏画面，1088×656，同名 `.webp` 是封面。`before-`、`after-` 是砸之前和砸之后的截图。游戏画面大改后要重录。
 - `packs.html` 是美术包页，下载文件和预览图在 `site/packs/`。每套换装是一个 zip 和一张 16 帧横排预览图，由游戏源码里的 `make-packs.mjs` 和 `tools/skins/` 生成。插件设置页会链接到这一页，别改文件名。
 - 发新版插件时，替换 zip，并改 `templates/index.html` 和五个 json 里的文件名和大小。上架 Chrome 商店后，把下载按钮换成商店链接，再精简安装步骤。

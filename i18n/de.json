@@ -208,7 +208,6 @@
  "navMenu": "Menü",
  "navSite": "Seitennavigation",
  "navLangs": "Sprachen",
- "altSwing": "Der Honigdachs hebt seinen DEL-Tasten-Hammer über den Kopf",
  "city": "Reiß die Stadt ab",
  "cityP": "Bilder sind Hochhäuser, Buttons sind Automaten, Eingabefelder sind Tresore und Werbung ist Bandengebiet. Reiß Wände ein, klau Autos, nimm Aufträge an. Wer zu viel zerlegt, bekommt Besuch von den Admins.",
  "n1": "Bannstufen",
@@ -225,5 +224,15 @@
  "bad": "Im Spiel ist der Schaden nur ein Effekt.",
  "good": "Drück Esc und beende das Spiel: Die Seite ist wie vorher.",
  "altBad": "Eine zerlegte Seite mit Kratern statt des großen Bilds",
- "altGood": "Dieselbe Seite nach dem Beenden, wie vorher"
+ "altGood": "Dieselbe Seite nach dem Beenden, wie vorher",
+ "level": "Bannstufe",
+ "fix": "Reparieren",
+ "shouts": [
+  "Stehen bleiben!",
+  "Letzte Warnung!",
+  "Du wurdest gemeldet",
+  "Hiergeblieben!"
+ ],
+ "tip": "Auch diese Seite geht kaputt: Klick an, was du zerlegen willst.",
+ "tipKeys": "WASD zum Laufen, Leertaste zum Zuschlagen."
 }

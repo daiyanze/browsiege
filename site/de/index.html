@@ -23,9 +23,11 @@
 <link rel="stylesheet" href="../home.css">
 </head>
 <body>
+<div id="page">
 <header><div class="in">
   <a class="logo" href="#top"><img src="../icon.png" alt="">Browsiege</a>
   <nav class="site" aria-label="Seitennavigation"><a href="#top" aria-current="page">Start</a><details class="drop"><summary>Level</summary><div><a href="play.html">Alle Level</a><a href="level-daily.html">Tagesblatt</a><a href="level-sale.html">Nachtverkauf</a><a href="level-inbox.html">Posteingang</a></div></details><a href="packs.html">Grafikpakete</a><a href="#install">Installieren</a></nav>
+  <div class="ban"><span>Bannstufe</span><span id="lv" role="img" aria-label="Bannstufe 0"><i></i><i></i><i></i><i></i><i></i></span><button id="fix" type="button" disabled>Reparieren</button></div>
   <div class="tools"><details class="drop langs"><summary aria-label="Sprache: Deutsch">Deutsch</summary><div><a href="../" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/" lang="de" hreflang="de" data-lang="de" aria-current="true">Deutsch</a><a href="../pt/" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></details><button id="theme" type="button" aria-label="Dunkelmodus" title="Dunkelmodus"></button></div>
   <details class="drop menu"><summary aria-label="Menü"></summary><div><a href="#top" aria-current="page">Start</a><a href="play.html">Alle Level</a><div class="sub"><a href="level-daily.html">Tagesblatt</a><a href="level-sale.html">Nachtverkauf</a><a href="level-inbox.html">Posteingang</a></div><a href="packs.html">Grafikpakete</a><a href="#install">Installieren</a><div class="row"><a href="../" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/" lang="de" hreflang="de" data-lang="de" aria-current="true">Deutsch</a><a href="../pt/" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></div></details>
 </div></header>
@@ -33,26 +35,25 @@
 <main id="top">
 <section class="hero">
   <svg class="sky" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="far" d="M0 250h190v-60h150v120h110v-150h200v110h130v-70h180v150h90v-210h210v130h180v360H0z"/><path class="near" d="M0 370h130v-70h170v110h150v-60h180v90h170v-120h150v100h140v-60h190v90h160v170H0z"/><path class="sign" d="M474 178h150v8H474zM1074 118h170v8h-170zM804 218h130v8H804z"/><path class="lamp" d="M496 208h28v20h-28zM548 208h28v20h-28zM1096 150h30v20h-30zM1150 150h30v20h-30zM1204 150h30v20h-30zM1096 194h30v20h-30zM826 250h28v20h-28zM880 250h28v20h-28z"/></svg>
-  <div class="bit b1" data-d="30" aria-hidden="true"><img src="../picture.svg" alt=""></div>
-  <div class="bit b5" data-d="18" aria-hidden="true">Mehr lesen</div>
-  <div class="bit b2" data-d="44" aria-hidden="true">Mich schließt keiner!</div>
-  <div class="hold"><img src="../home/swing.svg" alt="Der Honigdachs hebt seinen DEL-Tasten-Hammer über den Kopf"></div>
-  <div class="bit b3" data-d="56" aria-hidden="true">Jetzt kaufen</div>
-  <div class="bit b4" data-d="70" aria-hidden="true">Passwort</div>
-  <div class="say"><h1 aria-label="Diese Seite? Hau drauf."><span aria-hidden="true">Diese Seite?</span><span aria-hidden="true">Hau drauf.</span></h1><p>Browsiege ist ein Spiel als Chrome-Erweiterung. Ein Klick auf das Symbol, und die Seite vor dir wird zum Schlachtfeld. Du bist ein Honigdachs mit einer DEL-Taste als Hammer.</p><a class="btn" href="#install">Testversion holen</a></div>
+  <div class="bit b1" data-s="1" aria-hidden="true"><img src="../picture.svg" alt=""></div>
+  <div class="bit b5" data-s="1" aria-hidden="true">Mehr lesen</div>
+  <div class="bit b2" data-s="1" aria-hidden="true">Mich schließt keiner!</div>
+  <div class="bit b3" data-s="1" aria-hidden="true">Jetzt kaufen</div>
+  <div class="bit b4" data-s="1" aria-hidden="true">Passwort</div>
+  <div class="say"><h1 aria-label="Diese Seite? Hau drauf."><span aria-hidden="true">Diese Seite?</span><span aria-hidden="true">Hau drauf.</span></h1><p class="k">Browsiege ist ein Spiel als Chrome-Erweiterung. Ein Klick auf das Symbol, und die Seite vor dir wird zum Schlachtfeld. Du bist ein Honigdachs mit einer DEL-Taste als Hammer.</p><p class="tip"><span class="k">Auch diese Seite geht kaputt: Klick an, was du zerlegen willst.</span> <span class="k keys-tip">WASD zum Laufen, Leertaste zum Zuschlagen.</span></p><a class="btn" href="#install">Testversion holen</a></div>
   <canvas id="bits" aria-hidden="true"></canvas>
 </section>
 
 <section class="mode city" id="city"><div class="in">
-  <div><h2>Reiß die Stadt ab</h2><p>Bilder sind Hochhäuser, Buttons sind Automaten, Eingabefelder sind Tresore und Werbung ist Bandengebiet. Reiß Wände ein, klau Autos, nimm Aufträge an. Wer zu viel zerlegt, bekommt Besuch von den Admins.</p>
-    <div class="nums"><span><b>5</b>Bannstufen</span><span><b>5</b>Auftragsarten</span></div></div>
-  <div class="win"><video src="../home/city-de.mp4" poster="../home/city-de.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="Spielszene: Der Honigdachs sprengt das große Bild einer Nachrichtenseite mit dem Raketenwerfer, Admins umzingeln ihn"></video></div>
+  <div><h2 class="c">Reiß die Stadt ab</h2><p class="k">Bilder sind Hochhäuser, Buttons sind Automaten, Eingabefelder sind Tresore und Werbung ist Bandengebiet. Reiß Wände ein, klau Autos, nimm Aufträge an. Wer zu viel zerlegt, bekommt Besuch von den Admins.</p>
+    <div class="nums"><span><b data-s="1">5</b>Bannstufen</span><span><b data-s="1">5</b>Auftragsarten</span></div></div>
+  <div class="win" data-s="4"><video src="../home/city-de.mp4" poster="../home/city-de.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="Spielszene: Der Honigdachs sprengt das große Bild einer Nachrichtenseite mit dem Raketenwerfer, Admins umzingeln ihn"></video></div>
 </div></section>
 
 <section class="mode tide" id="tide"><div class="in">
-  <div class="win"><video src="../home/tide-de.mp4" poster="../home/tide-de.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="Spielszene: Pop-ups strömen von allen Seiten auf eine Shopseite"></video></div>
-  <div><h2>Pop-up-Flut</h2><p>Pop-ups strömen von allen Seiten herein. Weich aus, schieß und wähl zwischen den Wellen Waffen und Upgrades. In der letzten Welle kommt die Vollbildwerbung persönlich.</p>
-    <div class="nums"><span><b>10</b>Wellen</span><span><b>6</b>Waffen</span><span><b>12</b>Upgrades</span></div></div>
+  <div class="win" data-s="4"><video src="../home/tide-de.mp4" poster="../home/tide-de.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="Spielszene: Pop-ups strömen von allen Seiten auf eine Shopseite"></video></div>
+  <div><h2 class="c">Pop-up-Flut</h2><p class="k">Pop-ups strömen von allen Seiten herein. Weich aus, schieß und wähl zwischen den Wellen Waffen und Upgrades. In der letzten Welle kommt die Vollbildwerbung persönlich.</p>
+    <div class="nums"><span><b data-s="1">10</b>Wellen</span><span><b data-s="1">6</b>Waffen</span><span><b data-s="1">12</b>Upgrades</span></div></div>
 </div></section>
 
 <section class="levels" aria-label="Level">
@@ -62,39 +63,39 @@
 </section>
 
 <section class="ctl" id="play"><div class="in">
-  <h2>Tasten zum Laufen. Maus zum Draufhauen.</h2>
+  <h2 class="c">Tasten zum Laufen. Maus zum Draufhauen.</h2>
   <div class="keys">
-    <div><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>Laufen, fahren</div>
-    <div><span><kbd>Klick</kbd></span>Aufs Fadenkreuz angreifen</div>
-    <div><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></span>Hammer, Pistole, Raketenwerfer</div>
-    <div><span><kbd>Shift</kbd></span>Rennen</div>
-    <div><span><kbd>F</kbd></span>Ein- und aussteigen</div>
-    <div><span><kbd>E</kbd></span>Links, Kaufen, Tresore</div>
-    <div><span><kbd>T</kbd></span>Aufträge lesen</div>
-    <div><span><kbd>Leertaste</kbd></span>Handbremse</div>
-    <div><span><kbd>Esc</kbd></span>Pause oder beenden</div>
+    <div><span><kbd data-s="1">W</kbd><kbd data-s="1">A</kbd><kbd data-s="1">S</kbd><kbd data-s="1">D</kbd></span>Laufen, fahren</div>
+    <div><span><kbd data-s="1">Klick</kbd></span>Aufs Fadenkreuz angreifen</div>
+    <div><span><kbd data-s="1">1</kbd><kbd data-s="1">2</kbd><kbd data-s="1">3</kbd></span>Hammer, Pistole, Raketenwerfer</div>
+    <div><span><kbd data-s="1">Shift</kbd></span>Rennen</div>
+    <div><span><kbd data-s="1">F</kbd></span>Ein- und aussteigen</div>
+    <div><span><kbd data-s="1">E</kbd></span>Links, Kaufen, Tresore</div>
+    <div><span><kbd data-s="1">T</kbd></span>Aufträge lesen</div>
+    <div><span><kbd data-s="1">Leertaste</kbd></span>Handbremse</div>
+    <div><span><kbd data-s="1">Esc</kbd></span>Pause oder beenden</div>
   </div>
 </div></section>
 
-<section class="wear"><div class="in hd"><h2>Erst umziehen, dann draufhauen</h2><a class="btn" href="packs.html">Zu den Grafikpaketen</a></div>
-  <div class="four"><div><img src="../home/outfit-crime.svg" loading="lazy" alt="Gangster"></div><div><img src="../home/outfit-cyber.svg" loading="lazy" alt="Cyberpunk"></div><div><img src="../home/outfit-knight.svg" loading="lazy" alt="Mittelalter"></div><div><img src="../home/outfit-odyssey.svg" loading="lazy" alt="Odyssee"></div></div>
+<section class="wear"><div class="in hd"><h2 class="c">Erst umziehen, dann draufhauen</h2><a class="btn" href="packs.html">Zu den Grafikpaketen</a></div>
+  <div class="four"><div><img src="../home/outfit-crime.svg" data-s="2" loading="lazy" alt="Gangster"></div><div><img src="../home/outfit-cyber.svg" data-s="2" loading="lazy" alt="Cyberpunk"></div><div><img src="../home/outfit-knight.svg" data-s="2" loading="lazy" alt="Mittelalter"></div><div><img src="../home/outfit-odyssey.svg" data-s="2" loading="lazy" alt="Odyssee"></div></div>
 </section>
 
 <section class="back-to"><div class="in">
-  <h2>Beenden, und alles ist zurück</h2>
+  <h2 class="c">Beenden, und alles ist zurück</h2>
   <div class="ba">
-    <div><div class="win"><img src="../home/after-de.webp" width="1088" height="656" loading="lazy" alt="Eine zerlegte Seite mit Kratern statt des großen Bilds"></div><p>Im Spiel ist der Schaden nur ein Effekt.</p></div>
-    <div><div class="win"><img src="../home/before-de.webp" width="1088" height="656" loading="lazy" alt="Dieselbe Seite nach dem Beenden, wie vorher"></div><p>Drück Esc und beende das Spiel: Die Seite ist wie vorher.</p></div>
+    <div><div class="win" data-s="4"><img src="../home/after-de.webp" width="1088" height="656" loading="lazy" alt="Eine zerlegte Seite mit Kratern statt des großen Bilds"></div><p class="k">Im Spiel ist der Schaden nur ein Effekt.</p></div>
+    <div><div class="win" data-s="4"><img src="../home/before-de.webp" width="1088" height="656" loading="lazy" alt="Dieselbe Seite nach dem Beenden, wie vorher"></div><p class="k">Drück Esc und beende das Spiel: Die Seite ist wie vorher.</p></div>
   </div>
   <dl>
-    <div><dt>Keine falschen Klicks</dt><dd>Im Spiel gehören Tastatur und Maus dem Spiel. Es bestellt nichts und schickt kein Formular ab.</dd></div>
-    <div><dt>Aus, bis du klickst</dt><dd>Es startet auf einer Seite erst, wenn du das Symbol anklickst. Beim normalen Surfen merkst du nichts davon.</dd></div>
-    <div><dt>Von Haus aus privat</dt><dd>Dein Spielstand bleibt in deinem Browser. Angaben wie Domain und Titel gehen nur an Claude, wenn du die „KI-Story“ einschaltest und einen Schlüssel einträgst.</dd></div>
+    <div><dt>Keine falschen Klicks</dt><dd class="k">Im Spiel gehören Tastatur und Maus dem Spiel. Es bestellt nichts und schickt kein Formular ab.</dd></div>
+    <div><dt>Aus, bis du klickst</dt><dd class="k">Es startet auf einer Seite erst, wenn du das Symbol anklickst. Beim normalen Surfen merkst du nichts davon.</dd></div>
+    <div><dt>Von Haus aus privat</dt><dd class="k">Dein Spielstand bleibt in deinem Browser. Angaben wie Domain und Titel gehen nur an Claude, wenn du die „KI-Story“ einschaltest und einen Schlüssel einträgst.</dd></div>
   </dl>
 </div></section>
 
 <section class="get" id="install"><div class="in">
-  <div><h2>Installieren, draufhauen</h2>
+  <div><h2 class="c">Installieren, draufhauen</h2>
     <ol>
       <li><b>Laden und entpacken</b><p>Leg den Ordner dorthin, wo du ihn nicht löschst.</p></li>
       <li><b>Erweiterungen öffnen</b><p>Gib <code>chrome://extensions</code> in die Adressleiste ein und schalte oben rechts den „Entwicklermodus“ ein.</p></li>
@@ -102,11 +103,14 @@
       <li><b>Draufhauen</b><p>Öffne eine beliebige Seite und klick in der Symbolleiste auf den Honigdachs. Noch ein Klick beendet das Spiel. <a href="play.html">Keine Idee, wo du draufhauen sollst? Zu den Leveln</a></p></li>
     </ol>
     <a class="btn" id="dl" href="../browsiege-0.8.0.zip" download>browsiege-0.8.0.zip laden</a><p class="note">244 KB. Du brauchst Chrome 111 oder neuer auf dem Computer. Im Chrome Web Store und auf Adressen mit chrome:// läuft das Spiel nicht.</p></div>
-  <img src="../home/front.svg" loading="lazy" alt="Der Honigdachs mit seinem DEL-Tasten-Hammer">
+  <img src="../home/front.svg" data-s="3" loading="lazy" alt="Der Honigdachs mit seinem DEL-Tasten-Hammer">
 </div></section>
 </main>
 
 <footer><nav class="map-all in" aria-label="Seitennavigation"><ul><li><a href="#top" aria-current="page">Start</a></li><li><a href="#city">Reiß die Stadt ab</a></li><li><a href="#tide">Pop-up-Flut</a></li><li><a href="#play">Steuerung</a></li><li><a href="#install">Installieren</a></li></ul><ul><li><a href="play.html">Alle Level</a></li><li><a href="level-daily.html">Tagesblatt</a></li><li><a href="level-sale.html">Nachtverkauf</a></li><li><a href="level-inbox.html">Posteingang</a></li></ul><ul><li><a href="packs.html">Grafikpakete</a></li><li><a href="packs.html#skins">Outfits</a></li><li><a href="packs.html#stickers">Sticker</a></li><li><a href="packs.html#walls">Hintergründe</a></li><li><a href="packs.html#make">Selbst zeichnen</a></li></ul><ul><li><b>Sprachen</b></li><li><a href="../" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a></li><li><a href="../en/" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de" data-lang="de" aria-current="true">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></li></ul></nav></footer>
+</div>
+<canvas id="war" aria-hidden="true"></canvas>
+<script type="application/json" id="words">{"level":"Bannstufe","shouts":["Stehen bleiben!","Letzte Warnung!","Du wurdest gemeldet","Hiergeblieben!"]}</script>
 <script src="../ui.js"></script>
 <script src="../home.js"></script>
 </body>
