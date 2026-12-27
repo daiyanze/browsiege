@@ -1,0 +1,75 @@
+// The mod guide (templates/mod-guide.html): its tables, code samples and contents list.
+// Texts are in i18n/guide/<lang>.json, samples in this folder. build.mjs calls guide().
+import { readFileSync } from 'node:fs';
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+// Section ids, in order. Each has a heading `h_<id>` in the texts.
+const SECTIONS = ['first', 'head', 'numbers', 'hooks', 'weapon', 'foe', 'picture', 'boost', 'game', 'limits', 'errors', 'share'];
+
+// What the game has: hp, speed, touch damage, bytes / damage, seconds between shots, range / price, how often.
+// The names come from the game's own texts. When its balance changes, change it here too.
+const FOES = { popup: [10, 92, 8, 1], banner: [22, 560, 16, 2], note: [8, 135, 6, 1], timer: [14, 120, 0, 2], cookie: [45, 58, 12, 3], crumb: [6, 125, 5, 0], video: [30, 72, 8, 3], captcha: [36, 60, 8, 3], wheel: [900, 42, 14, 25], boss: [8000, 170, 14, 60] };
+const WEAPONS = { hammer: [20, 0.6, 74], pistol: [8, 0.35, 320], shield: [11, 0.32, 56], rocket: [30, 1.8, 340], spread: [6, 0.9, 185], dart: [12, 1.1, 240] };
+const BOOSTS = { damage: [18, 99], haste: [18, 8], crit: [18, 6], multi: [24, 3], maxHp: [15, 99], regen: [15, 6], armor: [17, 5], dodge: [17, 5], speed: [15, 5], range: [15, 4], magnet: [12, 4], calm: [14, 4] };
+// Usual value, lowest and highest allowed.
+const RULES = { crowd: [1, 0.2, 3], waveTime: [1, 0.4, 2], bytes: [1, 0, 5], hpGrowth: [0.35, 0, 2], dmgGrowth: [0.04, 0, 0.5], weaponPrice: [20, 0, 200], priceGrowth: [0.15, 0, 1], startBytes: [0, 0, 500] };
+const PLAYER = { hp: [100, 1, 1000], speed: [190, 80, 400], magnet: [90, 20, 600] };
+
+// Rows whose explanation is in the texts, under `<table>.<key>`.
+const LISTS = {
+  head: ['api', 'id', 'version', 'name', 'about', 'author'],
+  hooks: ['runStart(game)', 'waveStart(game)', 'waveEnd(game)', 'step(game, dt)', 'foeDies(game, foe)', 'playerHurt(game, dmg)'],
+  weapon: ['name, about', 'short', 'dmg', 'cd', 'range', 'starter', 'sight', 'hold', 'fire(game, shot)'],
+  shot: ['shot.target', 'shot.angle', 'shot.dmg', 'shot.range', 'shot.level'],
+  foe: ['hp, speed, touch, bytes', 'look', 'color', 'flies', 'heavy', 'move', 'waves', 'step(game, foe, dt)', 'dies(game, foe)'],
+  boost: ['price, max', 'like', 'buy(game, count)'],
+  see: ['game.wave', 'game.time, game.left', 'game.kills, game.bytes', 'game.field', 'game.player', 'game.run', 'game.foes(range, from)', 'game.clear(a, b)', 'game.has(id)'],
+  luck: ['game.random()', 'game.between(low, high)', 'game.pick(list)'],
+  act: ['game.shoot({ angle, dmg, … })', 'game.damage(foe, dmg, push)', 'game.blast(x, y, range, dmg)', 'game.spawn(kind, at, now)', 'game.bullet({ x, y, angle, speed, dmg })', 'game.hurtPlayer(dmg)', 'game.heal(hp)', 'game.drop(x, y, bytes)', 'game.after(secs, fn)'],
+  show: ['game.text(x, y, words, color)', 'game.banner(big, small)', 'game.bolt(a, b, color)', 'game.burst(x, y, color, pieces)', 'game.sound(name)'],
+};
+const ERRORS = ['not valid JSON: …', 'Browsiege.mod() was not called', 'numbers.foes.poup: unknown key', 'numbers.player.speed: needs a number from 80 to 400', 'id: is missing', 'foes.bug.look.frames: all frames and rows need the same size', 'bug.dies: there is no foe called gost'];
+
+const table = (head, rows) => `<div class="scroll" tabindex="0"><table${head.length === 2 ? ' class="pairs"' : ''}><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const code = (s) => `<code>${esc(s)}</code>`;
+
+export function guide(lang, common) {
+  const t = JSON.parse(read(`../i18n/guide/${lang}.json`));
+  const need = (k) => {
+    const v = k.split('/').reduce((o, p) => o?.[p], t);
+    if (v === undefined) throw new Error(`i18n/guide/${lang}.json is missing: ${k}`);
+    return v;
+  };
+  const n = (x) => String(x).replace('.', lang === 'zh' || lang === 'en' ? '.' : ','); // in running text and tables, never in code
+  const list = (id) => table([need('c/write'), need('c/means')], LISTS[id].map((k) => [code(k), need(`${id}/${k}`)]));
+  const named = (id, of, cols) => table([need('c/id'), need('c/what'), ...cols.map((c) => need(`c/${c}`))], Object.entries(of).map(([k, v]) => [code(k), need(`${id}/${k}`), ...v.map(n)]));
+  const sample = (file, run = true) => {
+    const js = file.endsWith('.js');
+    const text = read(file).trimEnd().replace(/\{\{(\w+)\}\}/g, (_, k) => {
+      const s = need(k);
+      if (/['"\\]/.test(s)) throw new Error(`i18n/guide/${lang}.json: ${k} stands inside code, use curly quotes`);
+      return s;
+    });
+    const name = run ? text.match(/"?id"?: ['"]([\w-]+)/)[1] + (js ? '.js' : '.json') : '';
+    return `<figure class="code"${run ? ` data-file="${name}"` : ''}><figcaption><span>${name || 'JavaScript'}</span>${run ? `<button type="button" class="run">${need('run')}</button>` : ''}<button type="button" class="copy">${need('copy')}</button></figcaption><pre tabindex="0"><code>${esc(text)}</code></pre></figure>`;
+  };
+
+  const values = {
+    ...common,
+    contents: SECTIONS.map((s) => `<li><a href="#${s}">${need(`h_${s}`)}</a></li>`).join(''),
+    foesTable: named('foes', FOES, ['hp', 'speed', 'touch', 'bytes']),
+    weaponsTable: named('weapons', WEAPONS, ['dmg', 'cd', 'range']),
+    boostsTable: named('boosts', BOOSTS, ['price', 'max']),
+    playerTable: named('player', PLAYER, ['usual', 'low', 'high']),
+    rulesTable: named('rules', RULES, ['usual', 'low', 'high']),
+    errorsTable: table([need('c/says'), need('c/fix')], ERRORS.map((e) => [code(e), need(`errors/${e}`)])),
+    ...Object.fromEntries(Object.keys(LISTS).map((k) => [`${k}List`, list(k)])),
+    ...Object.fromEntries(['first.json', 'numbers.json', 'hooks.js', 'weapon.js', 'foe.js', 'picture.js', 'boost.js'].map((f) => [`${f.split('.')[0]}Code`, sample(f)])),
+    wordsCode: sample('words.js', false),
+  };
+  values.g_copiedJson = JSON.stringify(need('copied'));
+  for (const [k, v] of Object.entries(t)) if (typeof v === 'string') values[`g_${k}`] = v;
+  return values;
+}

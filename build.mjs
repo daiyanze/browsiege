@@ -1,6 +1,7 @@
 // Writes the finished pages: templates/*.html + i18n/*.json -> site/ (Chinese) and site/<lang>/.
 // Run `node build.mjs` after changing a template or a translation, and commit the result.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { guide } from './guide/guide.mjs';
 
 const BASE = 'https://daiyanze.github.io/browsiege/';
 // h1em, p1em, g1em, o1em: width of the longest title line on the home, art pack, games and mods pages, in em.
@@ -12,7 +13,7 @@ const LANGS = [
   { code: 'de', dir: 'de/', html: 'de', og: 'de_DE', name: 'Deutsch', h1em: 4.55, p1em: 3.55, g1em: 3.7, o1em: 4.05, sEm: 6.9, nEm: 6.3, cEm: 5.4 },
   { code: 'pt', dir: 'pt/', html: 'pt-BR', og: 'pt_BR', name: 'Português', h1em: 4.7, p1em: 2.8, g1em: 3.05, o1em: 3.6, sEm: 8.3, nEm: 6.2, cEm: 6.8 },
 ];
-const PAGES = { 'index.html': '', ...Object.fromEntries(['games.html', 'mods.html', 'mod.html', 'packs.html', 'level-daily.html', 'level-sale.html', 'level-inbox.html', 'tide.html', 'tide-field.html', 'tide-wide.html'].map((f) => [f, f])) };
+const PAGES = { 'index.html': '', ...Object.fromEntries(['games.html', 'mods.html', 'mod.html', 'mod-guide.html', 'packs.html', 'level-daily.html', 'level-sale.html', 'level-inbox.html', 'tide.html', 'tide-field.html', 'tide-wide.html'].map((f) => [f, f])) };
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const keys = Object.keys(JSON.parse(read('i18n/zh.json')));
@@ -47,16 +48,16 @@ const siteNav = (text, file, root, langLinks) => {
   const packs = link('packs.html', text.navPacks);
   const install = link(`${home}#install`, text.navInst);
   const onPacks = (id, label) => link(`${file === 'packs.html' ? '' : 'packs.html'}#${id}`, label);
-  const mods = [link('mods.html', text.oAll), link(`${file === 'mods.html' ? '' : 'mods.html'}#play`, text.oPlay), packs, onPacks('make', text.navMake)];
+  const mods = [link('mods.html', text.oAll), link(`${file === 'mods.html' ? '' : 'mods.html'}#play`, text.oPlay), link('mod-guide.html', text.oGuide), packs, onPacks('make', text.navMake)];
   const drop = (label, items, files) => `<details class="drop"><summary${files.includes(file) ? ' class="here"' : ''}>${label}</summary><div>${items.join('')}</div></details>`;
   const column = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
   return {
-    nav: `<nav class="site" aria-label="${text.navSite}">${homeLink}${drop(text.navGames, games, ['games.html'])}${drop(text.navMods, mods, ['mods.html', 'packs.html'])}${install}</nav>`,
+    nav: `<nav class="site" aria-label="${text.navSite}">${homeLink}${drop(text.navGames, games, ['games.html'])}${drop(text.navMods, mods, ['mods.html', 'mod-guide.html', 'packs.html'])}${install}</nav>`,
     menu: `<details class="drop menu"><summary aria-label="${text.navMenu}"></summary><div>${homeLink}${games[0]}<div class="sub">${games.slice(1).join('')}</div>${mods[0]}<div class="sub">${mods.slice(1).join('')}</div>${install}<div class="row">${langLinks.join('')}</div></div></details>`,
     sitemap: `<nav class="map-all in" aria-label="${text.navSite}">${[
       [homeLink, link(`${home}#city`, text.city), link(`${home}#tide`, text.gTide), link(`${home}#play`, text.navPlay), install],
       games,
-      [mods[0], mods[1], packs, onPacks('skins', text.skins), onPacks('stickers', text.stickers), onPacks('walls', text.walls), onPacks('make', text.navMake)],
+      [mods[0], mods[1], mods[2], packs, onPacks('skins', text.skins), onPacks('stickers', text.stickers), onPacks('walls', text.walls), onPacks('make', text.navMake)],
       [`<b>${text.navLangs}</b>`, ...langLinks],
     ].map(column).join('')}</nav>`,
   };
@@ -101,6 +102,7 @@ for (const lang of LANGS) {
       ...titleLines(text, 'oH1'),
       words: JSON.stringify({ level: text.level, shouts: text.shouts }),
     };
+    if (file === 'mod-guide.html') Object.assign(values, guide(lang.code, values));
     const page = read(`templates/${file}`).replace(/\{\{(\w+)\}\}/g, (_, k) => {
       if (!(k in values)) throw new Error(`templates/${file}: unknown {{${k}}}`);
       return values[k];

@@ -1,0 +1,18 @@
+{
+  "api": 1,
+  "id": "big-hammer",
+  "version": "1.0.0",
+  "name": "{{numName}}",
+  "about": "{{numAbout}}",
+  "numbers": {
+    "player": { "hp": 150, "speed": 220 },
+    "weapons": { "hammer": { "dmg": 60, "cd": 0.9 } },
+    "foes": { "popup": { "hp": 20 }, "note": { "bytes": 3 } },
+    "boosts": { "regen": { "price": 8, "max": 10 } },
+    "rules": { "crowd": 1.5, "startBytes": 40 },
+    "starters": ["hammer"],
+    "waves": {
+      "1": { "secs": 30, "foes": { "popup": 40, "note": 6 } }
+    }
+  }
+}
