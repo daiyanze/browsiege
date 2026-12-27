@@ -122,7 +122,7 @@
  "gHow1": "Installiere zuerst Browsiege. Die Pop-up-Flut braucht Version 0.6.0 oder neuer.",
  "gHow2": "Öffne ein Level und klick in der Symbolleiste auf den Honigdachs.",
  "gHow3": "Die Stadt startet sofort. Für die Pop-up-Flut drückst du Esc und dann B.",
- "gTip": "Du brauchst einen Computer, und ein großes Fenster ist bequemer. Die Karte bleibt bei jeder Fenstergröße gleich.",
+ "gTip": "Die Pop-up-Flut gibt es fürs Handy, ganz ohne Installation. Für die anderen Level brauchst du einen Computer, und ein großes Fenster ist bequemer.",
  "gFree": "Alle drei Seiten sind erfunden. Zu kaufen gibt es nichts, und glaub bloß nicht den Nachrichten.",
  "gCityP": "Eine Morgenzeitung, die alles druckt. Breite Straßen zum Rasen, eine Anzeigenseite mit Schlägern davor und ganz unten ein Tresor.",
  "gCityS": "Vier Bildschirme lang, fünf Gang-Gebiete, drei Tresore",
@@ -233,5 +233,14 @@
   "Hiergeblieben!"
  ],
  "tip": "Auch diese Seite geht kaputt: Klick an, was du zerlegen willst.",
- "tipKeys": "WASD zum Laufen, Leertaste zum Zuschlagen."
+ "tipKeys": "WASD zum Laufen, Leertaste zum Zuschlagen.",
+ "mName": "Pop-up-Flut fürs Handy",
+ "mTitle": "Pop-up-Flut: direkt im Browser spielen | Browsiege",
+ "mDesc": "Nichts installieren, einfach auf dem Handy öffnen. Ein Daumen steuert, deine Waffen feuern von selbst: Halte zehn Wellen Pop-ups auf.",
+ "mP": "Nichts installieren, einfach auf dem Handy öffnen. Halten und ziehen zum Laufen, deine Waffen feuern von selbst, und zwischen den Wellen wählst du Waffen und Upgrades.",
+ "mHow": "Ein Daumen, Handy hochkant",
+ "mMap": "Nachtverkauf im Hochformat, zehn Wellen",
+ "mCtl": "Steuerung",
+ "mGo": "Jetzt spielen",
+ "mA": "Im Spiel: Pop-up-Flut auf dem Handy, unten der Daumenstick"
 }

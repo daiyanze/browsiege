@@ -12,7 +12,7 @@ const LANGS = [
   { code: 'de', dir: 'de/', html: 'de', og: 'de_DE', name: 'Deutsch', h1em: 4.55, p1em: 3.55, g1em: 3.7, sEm: 6.9, nEm: 6.3, cEm: 5.4 },
   { code: 'pt', dir: 'pt/', html: 'pt-BR', og: 'pt_BR', name: 'Português', h1em: 4.7, p1em: 2.8, g1em: 3.05, sEm: 8.3, nEm: 6.2, cEm: 6.8 },
 ];
-const PAGES = { 'index.html': '', ...Object.fromEntries(['packs.html', 'play.html', 'level-daily.html', 'level-sale.html', 'level-inbox.html'].map((f) => [f, f])) };
+const PAGES = { 'index.html': '', ...Object.fromEntries(['packs.html', 'play.html', 'level-daily.html', 'level-sale.html', 'level-inbox.html', 'tide.html', 'tide-field.html'].map((f) => [f, f])) };
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const keys = Object.keys(JSON.parse(read('i18n/zh.json')));
@@ -35,7 +35,7 @@ const siteNav = (text, file, root, langLinks) => {
   const link = (href, label) => `<a href="${href}"${href === file ? ' aria-current="page"' : ''}>${label}</a>`;
   const home = file === 'index.html' ? '' : './'; // anchors on the page itself do not reload it
   const homeLink = file === 'index.html' ? `<a href="#top" aria-current="page">${text.navHome}</a>` : link('./', text.navHome);
-  const levels = [link('play.html', text.gBack), link('level-daily.html', text.cName), link('level-sale.html', text.sName), link('level-inbox.html', text.nName)];
+  const levels = [link('play.html', text.gBack), link('level-daily.html', text.cName), link('level-sale.html', text.sName), link('level-inbox.html', text.nName), link('tide.html', text.mName)];
   const packs = link('packs.html', text.navPacks);
   const install = link(`${home}#install`, text.navInst);
   const onPacks = (id, label) => link(`${file === 'packs.html' ? '' : 'packs.html'}#${id}`, label);

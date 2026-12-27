@@ -122,7 +122,7 @@
  "gHow1": "Install Browsiege first. Popup Tide needs version 0.6.0 or later.",
  "gHow2": "Open a level and click the honey badger in the toolbar.",
  "gHow3": "The city starts right away. For Popup Tide, press Esc and then B.",
- "gTip": "You need a computer, and a bigger window is more comfortable. The map stays the same at any window size.",
+ "gTip": "Popup Tide has a phone version with nothing to install. The other levels need a computer, and a bigger window is more comfortable.",
  "gFree": "All three sites are made up. You can’t buy the goods, and please don’t believe the news.",
  "gCityP": "A morning paper that will print anything. Wide roads for speeding, a classified page guarded by thugs, and a vault at the bottom.",
  "gCityS": "Four screens long, five patches of ad turf, three vaults",
@@ -233,5 +233,14 @@
   "Don’t run!"
  ],
  "tip": "This page breaks too: click anything to smash it.",
- "tipKeys": "WASD to walk, space to swing."
+ "tipKeys": "WASD to walk, space to swing.",
+ "mName": "Popup Tide for phones",
+ "mTitle": "Popup Tide: play it in your browser | Browsiege",
+ "mDesc": "Nothing to install, just open it on your phone. Steer with one thumb, your weapons fire by themselves, and hold off ten waves of popups.",
+ "mP": "Nothing to install, just open it on your phone. Hold and drag to move, your weapons fire by themselves, and you pick weapons and boosts between waves.",
+ "mHow": "One thumb, phone upright",
+ "mMap": "Midnight Sale, upright, ten waves",
+ "mCtl": "Controls",
+ "mGo": "Play now",
+ "mA": "Gameplay: Popup Tide on a phone, with the thumb stick at the bottom"
 }

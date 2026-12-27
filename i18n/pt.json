@@ -122,7 +122,7 @@
  "gHow1": "Instale antes o Browsiege. A Maré de pop-ups precisa da versão 0.6.0 ou mais recente.",
  "gHow2": "Abra uma fase e clique no ratel na barra de ferramentas.",
  "gHow3": "A cidade começa na hora. Para a Maré de pop-ups, aperte Esc e depois B.",
- "gTip": "Precisa de um computador, e uma janela maior é mais confortável. O mapa é o mesmo em qualquer tamanho de janela.",
+ "gTip": "A Maré de pop-ups tem versão para celular, sem instalar nada. As outras fases precisam de um computador, e uma janela maior é mais confortável.",
  "gFree": "Os três sites são inventados. Nada está à venda, e não acredite nas notícias.",
  "gCityP": "Um jornal matinal que publica qualquer coisa. Avenidas largas para acelerar, uma página de anúncios vigiada por capangas e um cofre lá embaixo.",
  "gCityS": "Quatro telas, cinco áreas de gangue, três cofres",
@@ -233,5 +233,14 @@
   "Não corre!"
  ],
  "tip": "Esta página também quebra: clique no que quiser destruir.",
- "tipKeys": "WASD para andar, espaço para bater."
+ "tipKeys": "WASD para andar, espaço para bater.",
+ "mName": "Maré de pop-ups no celular",
+ "mTitle": "Maré de pop-ups: jogue direto no navegador | Browsiege",
+ "mDesc": "Nada para instalar, é só abrir no celular. Um polegar para andar, suas armas atiram sozinhas: segure dez ondas de pop-ups.",
+ "mP": "Nada para instalar, é só abrir no celular. Segure e arraste para andar, suas armas atiram sozinhas, e você escolhe armas e melhorias entre as ondas.",
+ "mHow": "Um polegar, celular em pé",
+ "mMap": "Queima da Noite na vertical, dez ondas",
+ "mCtl": "Controles",
+ "mGo": "Jogar agora",
+ "mA": "No jogo: Maré de pop-ups no celular, com o direcional embaixo"
 }

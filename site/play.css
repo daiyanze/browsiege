@@ -20,3 +20,9 @@ h1{font-size:min(39vw/var(--g1em),14vw,230px);line-height:.94}h1>span{display:bl
  .pile{min-height:0;height:78vw}.pile .win{width:66%}
 }
 @media(max-width:800px){.flip .in{grid-template-columns:1fr}.flip .win{margin:0}}
+
+/* The phone version, shown on a phone. */
+.l4{background:var(--l4);color:#1d1a24}
+:root{--l4:#ff9cc4}:root[data-theme=dark]{--l4:#5e1f43}:root[data-theme=dark] .l4{color:#ffe3ef}
+.tel{justify-self:center;width:min(330px,70vw);padding:14px;border-radius:44px;background:#0c0b0f;box-shadow:0 22px 0 #0003;rotate:4deg}
+.tel img{display:block;width:100%;height:auto;border-radius:32px}

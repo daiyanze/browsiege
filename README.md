@@ -34,6 +34,14 @@
 - `site/play/<关卡>-<语言>.webp` 是大厅用的游戏截图，1088×656。
 - 弹窗潮要插件 0.6.0 或更新版本，网站提供的 zip 不能比这个旧。
 
+## 手机版弹窗潮
+
+`tide.html` 不用装插件，打开就能玩，主要给手机用。它把关卡 `tide-field.html` 放进至少 520×860 的窗口再缩小显示。
+
+- `site/play/tide.js` 是游戏，由私有的游戏仓库用 `node build.mjs --web` 生成（`dist-web/game.js`），只放压缩后的文件，不放源码和 source map。
+- 关卡的摆法和其他弹窗潮关一样，单位是窗口宽度的 1% 和操作区以上高度的 1%。`<html data-hall>` 写回到大厅的地址。
+- `site/play/phone-<语言>.webp` 是大厅用的手机截图，780×1328。
+
 ## 其他
 
 - 首页、关卡大厅和美术包页是同一套海报风格，每段一个底色。共用的样式和脚本是 `site/poster.css`、`site/poster.js`，两套主题的颜色都在 `poster.css` 开头；各页自己的版面在 `home.css`、`play.css`、`packs.css`，素材在 `site/home/`。这三页本身就是一关：点哪里蜜獾砸哪里，也能用 WASD 走、空格挥锤。

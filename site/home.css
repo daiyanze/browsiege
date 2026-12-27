@@ -86,3 +86,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:56px
 }
 @media(max-width:760px){.keys{grid-template-columns:1fr;gap:26px}}
 @media(prefers-reduced-motion:reduce){.levels .win,.four div img{transition:none}}
+
+/* On a phone the game itself cannot be installed, but Popup Tide runs in the page. */
+.say .now{display:none}@media(hover:none){.say .btn{margin:0 8px 8px 0}.say .now{display:inline-flex}}
+.tide .nums+.btn{margin-top:32px}
