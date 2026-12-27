@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" style="--h1em:3.2;--p1em:5">
+<html lang="zh-CN" style="--p1em:4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,82 +21,84 @@
 <script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="poster.css">
 <link rel="stylesheet" href="packs.css">
 </head>
-<body>
+<body class="pale">
+<div id="page">
 <header><div class="in">
   <a class="logo" href="./"><img src="icon.png" alt="">Browsiege</a>
   <nav class="site" aria-label="网站导航"><a href="./">首页</a><details class="drop"><summary>关卡</summary><div><a href="play.html">关卡大厅</a><a href="level-daily.html">今日网页</a><a href="level-sale.html">午夜大促</a><a href="level-inbox.html">通知中心</a></div></details><a href="packs.html" aria-current="page">美术包</a><a href="./#install">安装</a></nav>
-  <a class="btn back" href="./#install">下载游戏</a>
+  <div class="ban"><span>封禁等级</span><span id="lv" role="img" aria-label="封禁等级 0"><i></i><i></i><i></i><i></i><i></i></span><button id="fix" type="button" disabled>还原页面</button></div>
   <div class="tools"><details class="drop langs"><summary aria-label="语言: 中文">中文</summary><div><a href="packs.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh" aria-current="true">中文</a><a href="en/packs.html" lang="en" hreflang="en" data-lang="en">English</a><a href="fr/packs.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="de/packs.html" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="pt/packs.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></details><button id="theme" type="button" aria-label="切换暗色模式" title="切换暗色模式"></button></div>
   <details class="drop menu"><summary aria-label="菜单"></summary><div><a href="./">首页</a><a href="play.html">关卡大厅</a><div class="sub"><a href="level-daily.html">今日网页</a><a href="level-sale.html">午夜大促</a><a href="level-inbox.html">通知中心</a></div><a href="packs.html" aria-current="page">美术包</a><a href="./#install">安装</a><div class="row"><a href="packs.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh" aria-current="true">中文</a><a href="en/packs.html" lang="en" hreflang="en" data-lang="en">English</a><a href="fr/packs.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="de/packs.html" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="pt/packs.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></div></details>
 </div></header>
 
 <main>
-<section class="top in">
-  <h1>给蜜獾<br>换身衣服。</h1>
-  <p>四套换装、一套贴纸、八张壁纸，目前都免费。换装只改样子，不改玩法。</p>
-  <nav class="jump" aria-label="本页内容"><a href="#skins">换装</a><a href="#stickers">贴纸</a><a href="#walls">壁纸</a><a href="#make">自己画</a></nav>
+<section id="skins" class="hero" aria-label="换装">
+  <div class="say"><h1 aria-label="给蜜獾 换身衣服。"><span aria-hidden="true">给蜜獾</span><span aria-hidden="true">换身衣服。</span></h1><p class="k">四套换装、一套贴纸、八张壁纸，目前都免费。换装只改样子，不改玩法。</p><p class="tip"><span class="k">这一页就能砸：点哪里，它砸哪里。</span> <span class="k keys-tip">WASD 走路，空格挥锤。</span></p><i class="spot"></i></div>
+  <article><img class="fig" src="home/outfit-crime.svg" data-s="2" width="500" height="644" alt="">
+    <div class="px"><canvas data-sheet="packs/badger-crime.png" width="58" height="68" role="img" aria-label="戴墨镜和金链子的像素蜜獾"></canvas></div>
+    <h2>现代犯罪</h2><p class="k">墨镜、金链子、酒红外套，锤子贴了警示条。</p><a class="btn" href="packs/badger-crime.zip" download>下载换装<small>19 KB</small></a></article>
+  <article><img class="fig" src="home/outfit-cyber.svg" data-s="2" width="500" height="644" alt="">
+    <div class="px"><canvas data-sheet="packs/badger-cyber.png" width="58" height="68" role="img" aria-label="戴霓虹耳机和目镜的像素蜜獾"></canvas></div>
+    <h2>赛博朋克</h2><p class="k">霓虹耳机、单片目镜，还有会发光的 DEL。</p><a class="btn" href="packs/badger-cyber.zip" download>下载换装<small>20 KB</small></a></article>
+  <article><img class="fig" src="home/outfit-knight.svg" data-s="2" width="500" height="644" alt="">
+    <div class="px"><canvas data-sheet="packs/badger-knight.png" width="58" height="68" role="img" aria-label="戴红缨头盔的像素蜜獾"></canvas></div>
+    <h2>中世纪</h2><p class="k">红缨头盔、红白罩袍，扛一把铆钉铁锤。</p><a class="btn" href="packs/badger-knight.zip" download>下载换装<small>21 KB</small></a></article>
+  <article><img class="fig" src="home/outfit-odyssey.svg" data-s="2" width="500" height="644" alt="">
+    <div class="px"><canvas data-sheet="packs/badger-odyssey.png" width="58" height="68" role="img" aria-label="戴金色桂冠和红披风的像素蜜獾"></canvas></div>
+    <h2>奥德赛</h2><p class="k">金色桂冠、红披风，锤子上刻着回纹。</p><a class="btn" href="packs/badger-odyssey.zip" download>下载换装<small>21 KB</small></a></article>
 </section>
 
-<section id="skins" class="skins" aria-label="换装">
-  <article style="--bg:#ff9d5c"><canvas data-sheet="packs/badger-crime.png" width="58" height="68" role="img" aria-label="戴墨镜和金链子的像素蜜獾"></canvas>
-    <div><h2>现代犯罪</h2><p>墨镜、金链子、酒红外套，锤子贴了警示条。</p><a class="btn" href="packs/badger-crime.zip" download>下载换装<small>19 KB</small></a></div></article>
-  <article style="--bg:#7f6bf0"><canvas data-sheet="packs/badger-cyber.png" width="58" height="68" role="img" aria-label="戴霓虹耳机和目镜的像素蜜獾"></canvas>
-    <div><h2>赛博朋克</h2><p>霓虹耳机、单片目镜，还有会发光的 DEL。</p><a class="btn" href="packs/badger-cyber.zip" download>下载换装<small>20 KB</small></a></div></article>
-  <article style="--bg:#86c98d"><canvas data-sheet="packs/badger-knight.png" width="58" height="68" role="img" aria-label="戴红缨头盔的像素蜜獾"></canvas>
-    <div><h2>中世纪</h2><p>红缨头盔、红白罩袍，扛一把铆钉铁锤。</p><a class="btn" href="packs/badger-knight.zip" download>下载换装<small>21 KB</small></a></div></article>
-  <article style="--bg:#6dbdea"><canvas data-sheet="packs/badger-odyssey.png" width="58" height="68" role="img" aria-label="戴金色桂冠和红披风的像素蜜獾"></canvas>
-    <div><h2>奥德赛</h2><p>金色桂冠、红披风，锤子上刻着回纹。</p><a class="btn" href="packs/badger-odyssey.zip" download>下载换装<small>21 KB</small></a></div></article>
-</section>
-
-<section class="how in">
-  <h2>怎么换上</h2>
-  <ol>
-    <li>先装好 Browsiege 0.7.0 或更新版本。 <a href="./#install">去安装</a></li>
-    <li>玩的时候按 Esc，再按 O，打开设置页。</li>
-    <li>点“导入美术包（zip）”，选刚下载的文件。不用解压。</li>
-  </ol>
-</section>
+<section class="how"><div class="in">
+  <h2 class="c">怎么换上</h2>
+  <ol class="steps"><li><span class="k">先装好 Browsiege 0.7.0 或更新版本。</span></li><li><span class="k">玩的时候按 Esc，再按 O，打开设置页。</span></li><li><span class="k">点“导入美术包（zip）”，选刚下载的文件。不用解压。</span></li></ol>
+  <a class="btn" href="./#install">下载游戏</a>
+</div></section>
 
 <section id="stickers" class="stickers"><div class="in">
-  <div class="hd"><h2>贴纸</h2><p>十张透明背景的 PNG，每张有 512 和 240 像素两种尺寸。</p><a class="btn" href="packs/browsiege-stickers.zip" download>下载全部贴纸<small>1.2 MB</small></a></div>
+  <div class="hd"><div><h2 class="c">贴纸</h2><p class="k">十张透明背景的 PNG，每张有 512 和 240 像素两种尺寸。</p></div><a class="btn" href="packs/browsiege-stickers.zip" download>下载全部贴纸<small>1.2 MB</small></a></div>
   <ul>
-    <li><img src="packs/sticker-fight.png" width="240" height="240" loading="lazy" alt="贴纸：开打，张嘴大吼"></li>
-    <li><img src="packs/sticker-win.png" width="240" height="240" loading="lazy" alt="贴纸：得手，两眼放星星"></li>
-    <li><img src="packs/sticker-crime.png" width="240" height="240" loading="lazy" alt="贴纸：现代犯罪换装全身"></li>
-    <li><img src="packs/sticker-hurt.png" width="240" height="240" loading="lazy" alt="贴纸：挨揍，紧闭双眼"></li>
-    <li><img src="packs/sticker-cyber.png" width="240" height="240" loading="lazy" alt="贴纸：赛博朋克换装全身"></li>
-    <li><img src="packs/sticker-knight.png" width="240" height="240" loading="lazy" alt="贴纸：中世纪换装全身"></li>
-    <li><img src="packs/sticker-sly.png" width="240" height="240" loading="lazy" alt="贴纸：盘算，斜眼坏笑"></li>
-    <li><img src="packs/sticker-odyssey.png" width="240" height="240" loading="lazy" alt="贴纸：奥德赛换装全身"></li>
-    <li><img src="packs/sticker-joy.png" width="240" height="240" loading="lazy" alt="贴纸：被摸头，眯眼笑"></li>
-    <li><img src="packs/sticker-rage.png" width="240" height="240" loading="lazy" alt="贴纸：暴走，咬牙切齿"></li>
+    <li><img src="packs/sticker-fight.png" data-s="1" width="240" height="240" loading="lazy" alt="贴纸：开打，张嘴大吼"></li>
+    <li><img src="packs/sticker-win.png" data-s="1" width="240" height="240" loading="lazy" alt="贴纸：得手，两眼放星星"></li>
+    <li><img src="packs/sticker-crime.png" data-s="1" width="240" height="240" loading="lazy" alt="贴纸：现代犯罪换装全身"></li>
+    <li><img src="packs/sticker-hurt.png" data-s="1" width="240" height="240" loading="lazy" alt="贴纸：挨揍，紧闭双眼"></li>
+    <li><img src="packs/sticker-cyber.png" data-s="1" width="240" height="240" loading="lazy" alt="贴纸：赛博朋克换装全身"></li>
+    <li><img src="packs/sticker-knight.png" data-s="1" width="240" height="240" loading="lazy" alt="贴纸：中世纪换装全身"></li>
+    <li><img src="packs/sticker-sly.png" data-s="1" width="240" height="240" loading="lazy" alt="贴纸：盘算，斜眼坏笑"></li>
+    <li><img src="packs/sticker-odyssey.png" data-s="1" width="240" height="240" loading="lazy" alt="贴纸：奥德赛换装全身"></li>
+    <li><img src="packs/sticker-joy.png" data-s="1" width="240" height="240" loading="lazy" alt="贴纸：被摸头，眯眼笑"></li>
+    <li><img src="packs/sticker-rage.png" data-s="1" width="240" height="240" loading="lazy" alt="贴纸：暴走，咬牙切齿"></li>
   </ul>
 </div></section>
 
-<section id="walls" class="walls in">
-  <h2>壁纸</h2>
-  <div>
-    <figure><div class="pair"><img src="packs/crime-desktop.webp" width="1280" height="720" loading="lazy" alt="现代犯罪壁纸：夕阳下由网页窗口拼成的城市"><img src="packs/crime-phone.webp" width="360" height="780" loading="lazy" alt="现代犯罪手机壁纸"></div><figcaption><a href="packs/crime-desktop-3840x2160.png" download>电脑 3840×2160</a><a href="packs/crime-phone-1440x3120.png" download>手机 1440×3120</a></figcaption></figure>
-    <figure><div class="pair"><img src="packs/cyber-desktop.webp" width="1280" height="720" loading="lazy" alt="赛博朋克壁纸：夜里发霓虹光的网页窗口"><img src="packs/cyber-phone.webp" width="360" height="780" loading="lazy" alt="赛博朋克手机壁纸"></div><figcaption><a href="packs/cyber-desktop-3840x2160.png" download>电脑 3840×2160</a><a href="packs/cyber-phone-1440x3120.png" download>手机 1440×3120</a></figcaption></figure>
-    <figure><div class="pair"><img src="packs/knight-desktop.webp" width="1280" height="720" loading="lazy" alt="中世纪壁纸：由网页窗口砌成的城堡"><img src="packs/knight-phone.webp" width="360" height="780" loading="lazy" alt="中世纪手机壁纸"></div><figcaption><a href="packs/knight-desktop-3840x2160.png" download>电脑 3840×2160</a><a href="packs/knight-phone-1440x3120.png" download>手机 1440×3120</a></figcaption></figure>
-    <figure><div class="pair"><img src="packs/odyssey-desktop.webp" width="1280" height="720" loading="lazy" alt="奥德赛壁纸：海边由文字行堆成的神庙"><img src="packs/odyssey-phone.webp" width="360" height="780" loading="lazy" alt="奥德赛手机壁纸"></div><figcaption><a href="packs/odyssey-desktop-3840x2160.png" download>电脑 3840×2160</a><a href="packs/odyssey-phone-1440x3120.png" download>手机 1440×3120</a></figcaption></figure>
+<section id="walls" class="walls"><div class="in">
+  <h2 class="c">壁纸</h2>
+  <div class="all">
+    <figure><div class="pair"><div class="win" data-s="3"><img src="packs/crime-desktop.webp" width="1280" height="720" loading="lazy" alt="现代犯罪壁纸：夕阳下由网页窗口拼成的城市"></div><div class="ph" data-s="2"><img src="packs/crime-phone.webp" width="360" height="780" loading="lazy" alt="现代犯罪手机壁纸"></div></div><figcaption><a href="packs/crime-desktop-3840x2160.png" download>电脑 3840×2160</a><a href="packs/crime-phone-1440x3120.png" download>手机 1440×3120</a></figcaption></figure>
+    <figure><div class="pair"><div class="win" data-s="3"><img src="packs/cyber-desktop.webp" width="1280" height="720" loading="lazy" alt="赛博朋克壁纸：夜里发霓虹光的网页窗口"></div><div class="ph" data-s="2"><img src="packs/cyber-phone.webp" width="360" height="780" loading="lazy" alt="赛博朋克手机壁纸"></div></div><figcaption><a href="packs/cyber-desktop-3840x2160.png" download>电脑 3840×2160</a><a href="packs/cyber-phone-1440x3120.png" download>手机 1440×3120</a></figcaption></figure>
+    <figure><div class="pair"><div class="win" data-s="3"><img src="packs/knight-desktop.webp" width="1280" height="720" loading="lazy" alt="中世纪壁纸：由网页窗口砌成的城堡"></div><div class="ph" data-s="2"><img src="packs/knight-phone.webp" width="360" height="780" loading="lazy" alt="中世纪手机壁纸"></div></div><figcaption><a href="packs/knight-desktop-3840x2160.png" download>电脑 3840×2160</a><a href="packs/knight-phone-1440x3120.png" download>手机 1440×3120</a></figcaption></figure>
+    <figure><div class="pair"><div class="win" data-s="3"><img src="packs/odyssey-desktop.webp" width="1280" height="720" loading="lazy" alt="奥德赛壁纸：海边由文字行堆成的神庙"></div><div class="ph" data-s="2"><img src="packs/odyssey-phone.webp" width="360" height="780" loading="lazy" alt="奥德赛手机壁纸"></div></div><figcaption><a href="packs/odyssey-desktop-3840x2160.png" download>电脑 3840×2160</a><a href="packs/odyssey-phone-1440x3120.png" download>手机 1440×3120</a></figcaption></figure>
   </div>
-</section>
+</div></section>
 
 <section id="make" class="make"><div class="in">
   <canvas data-sheet="packs/my-pack.png" width="58" height="68" role="img" aria-label="模板里的空白小人，举着黄色方块锤"></canvas>
-  <div><h2>自己画一个</h2>
-    <p>模板里有 16 张小图：四个朝向，各有站着、走两步和挥锤。换成你画的，改个名字，压缩成 zip 就能导入。</p>
-    <p>尺寸和颜色要求写在包里的 README.txt。模板可以随意修改和发布，不用署名。</p>
+  <div><h2 class="c">自己画一个</h2>
+    <p class="k">模板里有 16 张小图：四个朝向，各有站着、走两步和挥锤。换成你画的，改个名字，压缩成 zip 就能导入。</p>
+    <p class="k">尺寸和颜色要求写在包里的 README.txt。模板可以随意修改和发布，不用署名。</p>
     <a class="btn" href="packs/browsiege-template.zip" download>下载空白模板<small>12 KB</small></a></div>
 </div></section>
 </main>
 
 <footer><nav class="map-all in" aria-label="网站导航"><ul><li><a href="./">首页</a></li><li><a href="./#city">拆城</a></li><li><a href="./#tide">弹窗潮</a></li><li><a href="./#play">怎么玩</a></li><li><a href="./#install">安装</a></li></ul><ul><li><a href="play.html">关卡大厅</a></li><li><a href="level-daily.html">今日网页</a></li><li><a href="level-sale.html">午夜大促</a></li><li><a href="level-inbox.html">通知中心</a></li></ul><ul><li><a href="packs.html" aria-current="page">美术包</a></li><li><a href="#skins">换装</a></li><li><a href="#stickers">贴纸</a></li><li><a href="#walls">壁纸</a></li><li><a href="#make">自己画</a></li></ul><ul><li><b>语言版本</b></li><li><a href="packs.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh" aria-current="true">中文</a></li><li><a href="en/packs.html" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="fr/packs.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="de/packs.html" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="pt/packs.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></li></ul></nav>
 <p class="in fine">换装、贴纸和壁纸供个人使用，可以出现在直播、视频和截图里。请不要转卖，也不要拿去做商品。</p></footer>
+</div>
+<canvas id="war" aria-hidden="true"></canvas>
+<script type="application/json" id="words">{"level":"封禁等级","shouts":["站住！","封号警告！","你被举报了","别跑！"]}</script>
 <script src="ui.js"></script>
+<script src="poster.js"></script>
 <script src="packs.js"></script>
 </body>
 </html>

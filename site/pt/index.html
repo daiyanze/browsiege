@@ -20,6 +20,7 @@
 <script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../poster.css">
 <link rel="stylesheet" href="../home.css">
 </head>
 <body>
@@ -37,7 +38,7 @@
   <svg class="sky" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="far" d="M0 250h190v-60h150v120h110v-150h200v110h130v-70h180v150h90v-210h210v130h180v360H0z"/><path class="near" d="M0 370h130v-70h170v110h150v-60h180v90h170v-120h150v100h140v-60h190v90h160v170H0z"/><path class="sign" d="M474 178h150v8H474zM1074 118h170v8h-170zM804 218h130v8H804z"/><path class="lamp" d="M496 208h28v20h-28zM548 208h28v20h-28zM1096 150h30v20h-30zM1150 150h30v20h-30zM1204 150h30v20h-30zM1096 194h30v20h-30zM826 250h28v20h-28zM880 250h28v20h-28z"/></svg>
   <div class="bit b1" data-s="1" aria-hidden="true"><img src="../picture.svg" alt=""></div>
   <div class="bit b5" data-s="1" aria-hidden="true">Leia mais</div>
-  <div class="bit b2" data-s="1" aria-hidden="true">Não dá pra fechar!</div>
+  <div class="bit b2" data-s="1" data-first aria-hidden="true">Não dá pra fechar!</div>
   <div class="bit b3" data-s="1" aria-hidden="true">Comprar</div>
   <div class="bit b4" data-s="1" aria-hidden="true">Digite a senha</div>
   <div class="say"><h1 aria-label="Esta página? Quebra tudo."><span aria-hidden="true">Esta página?</span><span aria-hidden="true">Quebra tudo.</span></h1><p class="k">Browsiege é um jogo em forma de extensão do Chrome. Clique no ícone e a página que você está lendo vira um campo de batalha. Você é um ratel com uma tecla DEL no lugar do martelo.</p><p class="tip"><span class="k">Esta página também quebra: clique no que quiser destruir.</span> <span class="k keys-tip">WASD para andar, espaço para bater.</span></p><a class="btn" href="#install">Baixar versão de teste</a></div>
@@ -112,6 +113,6 @@
 <canvas id="war" aria-hidden="true"></canvas>
 <script type="application/json" id="words">{"level":"Nível de ban","shouts":["Parado aí!","Aviso de ban!","Você foi denunciado","Não corre!"]}</script>
 <script src="../ui.js"></script>
-<script src="../home.js"></script>
+<script src="../poster.js"></script>
 </body>
 </html>

@@ -11,6 +11,7 @@
 {{head}}
 <link rel="icon" href="{{root}}icon.png">
 <link rel="stylesheet" href="{{root}}style.css">
+<link rel="stylesheet" href="{{root}}poster.css">
 <link rel="stylesheet" href="{{root}}home.css">
 </head>
 <body>
@@ -28,7 +29,7 @@
   <svg class="sky" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="far" d="M0 250h190v-60h150v120h110v-150h200v110h130v-70h180v150h90v-210h210v130h180v360H0z"/><path class="near" d="M0 370h130v-70h170v110h150v-60h180v90h170v-120h150v100h140v-60h190v90h160v170H0z"/><path class="sign" d="M474 178h150v8H474zM1074 118h170v8h-170zM804 218h130v8H804z"/><path class="lamp" d="M496 208h28v20h-28zM548 208h28v20h-28zM1096 150h30v20h-30zM1150 150h30v20h-30zM1204 150h30v20h-30zM1096 194h30v20h-30zM826 250h28v20h-28zM880 250h28v20h-28z"/></svg>
   <div class="bit b1" data-s="1" aria-hidden="true"><img src="{{root}}picture.svg" alt=""></div>
   <div class="bit b5" data-s="1" aria-hidden="true">{{lnkX}}</div>
-  <div class="bit b2" data-s="1" aria-hidden="true">{{adX}}</div>
+  <div class="bit b2" data-s="1" data-first aria-hidden="true">{{adX}}</div>
   <div class="bit b3" data-s="1" aria-hidden="true">{{btnX}}</div>
   <div class="bit b4" data-s="1" aria-hidden="true">{{fldX}}</div>
   <div class="say"><h1 aria-label="{{h1}}"><span aria-hidden="true">{{h1a}}</span><span aria-hidden="true">{{h1b}}</span></h1><p class="k">{{intro}}</p><p class="tip"><span class="k">{{tip}}</span> <span class="k keys-tip">{{tipKeys}}</span></p><a class="btn" href="#install">{{cta}}</a></div>
@@ -103,6 +104,6 @@
 <canvas id="war" aria-hidden="true"></canvas>
 <script type="application/json" id="words">{{words}}</script>
 <script src="{{root}}ui.js"></script>
-<script src="{{root}}home.js"></script>
+<script src="{{root}}poster.js"></script>
 </body>
 </html>

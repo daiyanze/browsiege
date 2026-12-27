@@ -21,6 +21,7 @@
 <script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="poster.css">
 <link rel="stylesheet" href="home.css">
 </head>
 <body>
@@ -38,7 +39,7 @@
   <svg class="sky" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="far" d="M0 250h190v-60h150v120h110v-150h200v110h130v-70h180v150h90v-210h210v130h180v360H0z"/><path class="near" d="M0 370h130v-70h170v110h150v-60h180v90h170v-120h150v100h140v-60h190v90h160v170H0z"/><path class="sign" d="M474 178h150v8H474zM1074 118h170v8h-170zM804 218h130v8H804z"/><path class="lamp" d="M496 208h28v20h-28zM548 208h28v20h-28zM1096 150h30v20h-30zM1150 150h30v20h-30zM1204 150h30v20h-30zM1096 194h30v20h-30zM826 250h28v20h-28zM880 250h28v20h-28z"/></svg>
   <div class="bit b1" data-s="1" aria-hidden="true"><img src="picture.svg" alt=""></div>
   <div class="bit b5" data-s="1" aria-hidden="true">查看更多</div>
-  <div class="bit b2" data-s="1" aria-hidden="true">关不掉的！</div>
+  <div class="bit b2" data-s="1" data-first aria-hidden="true">关不掉的！</div>
   <div class="bit b3" data-s="1" aria-hidden="true">立即购买</div>
   <div class="bit b4" data-s="1" aria-hidden="true">请输入密码</div>
   <div class="say"><h1 aria-label="网页，砸了它。"><span aria-hidden="true">网页</span><span aria-hidden="true">砸了它。</span></h1><p class="k">Browsiege 是一款 Chrome 插件游戏。点一下图标，你正在看的网页就变成战场，你是扛着 DEL 键锤的蜜獾。</p><p class="tip"><span class="k">这一页就能砸：点哪里，它砸哪里。</span> <span class="k keys-tip">WASD 走路，空格挥锤。</span></p><a class="btn" href="#install">下载测试版</a></div>
@@ -113,6 +114,6 @@
 <canvas id="war" aria-hidden="true"></canvas>
 <script type="application/json" id="words">{"level":"封禁等级","shouts":["站住！","封号警告！","你被举报了","别跑！"]}</script>
 <script src="ui.js"></script>
-<script src="home.js"></script>
+<script src="poster.js"></script>
 </body>
 </html>
