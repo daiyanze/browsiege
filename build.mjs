@@ -6,11 +6,11 @@ const BASE = 'https://daiyanze.github.io/browsiege/';
 // h1em, p1em, g1em: width of the longest title line on the home, art pack and level pages, in em.
 // sEm, nEm, cEm: width of the three level names. They size the titles.
 const LANGS = [
-  { code: 'zh', dir: '', html: 'zh-CN', og: 'zh_CN', name: '中文', h1em: 3.2, p1em: 5, g1em: 4, sEm: 4, nEm: 4, cEm: 4 },
-  { code: 'en', dir: 'en/', html: 'en', og: 'en_US', name: 'English', h1em: 3.95, p1em: 5.55, g1em: 5.85, sEm: 6.9, nEm: 2.9, cEm: 5.25 },
-  { code: 'fr', dir: 'fr/', html: 'fr', og: 'fr_FR', name: 'Français', h1em: 4.65, p1em: 4.6, g1em: 5.45, sEm: 8.35, nEm: 6.5, cEm: 7.65 },
-  { code: 'de', dir: 'de/', html: 'de', og: 'de_DE', name: 'Deutsch', h1em: 4.55, p1em: 4.75, g1em: 5.2, sEm: 6.9, nEm: 6.3, cEm: 5.4 },
-  { code: 'pt', dir: 'pt/', html: 'pt-BR', og: 'pt_BR', name: 'Português', h1em: 4.7, p1em: 4.6, g1em: 4.1, sEm: 8.3, nEm: 6.2, cEm: 6.8 },
+  { code: 'zh', dir: '', html: 'zh-CN', og: 'zh_CN', name: '中文', h1em: 3.2, p1em: 4, g1em: 3.2, sEm: 4, nEm: 4, cEm: 4 },
+  { code: 'en', dir: 'en/', html: 'en', og: 'en_US', name: 'English', h1em: 3.95, p1em: 4.2, g1em: 4.4, sEm: 6.9, nEm: 2.9, cEm: 5.25 },
+  { code: 'fr', dir: 'fr/', html: 'fr', og: 'fr_FR', name: 'Français', h1em: 4.65, p1em: 3.35, g1em: 4.05, sEm: 8.35, nEm: 6.5, cEm: 7.65 },
+  { code: 'de', dir: 'de/', html: 'de', og: 'de_DE', name: 'Deutsch', h1em: 4.55, p1em: 3.55, g1em: 3.7, sEm: 6.9, nEm: 6.3, cEm: 5.4 },
+  { code: 'pt', dir: 'pt/', html: 'pt-BR', og: 'pt_BR', name: 'Português', h1em: 4.7, p1em: 2.8, g1em: 3.05, sEm: 8.3, nEm: 6.2, cEm: 6.8 },
 ];
 const PAGES = { 'index.html': '', ...Object.fromEntries(['packs.html', 'play.html', 'level-daily.html', 'level-sale.html', 'level-inbox.html'].map((f) => [f, f])) };
 
@@ -22,6 +22,12 @@ const THEME = `<script>(function(d){var s;try{s=localStorage.getItem('browsiege-
 // Only on the Chinese pages, which are the bare address: sends visitors to their own language.
 // A choice made in the menu wins. Search engine crawlers stay, so the Chinese pages get indexed.
 const redirect = (page) => `<script>(function(){if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;var l;try{l=localStorage.getItem('browsiege-lang')}catch(e){}if(!l){var a=navigator.languages||[navigator.language||''];for(var i=0;i<a.length&&!l;i++){var c=a[i].slice(0,2).toLowerCase();if(/^(${LANGS.map((x) => x.code).join('|')})$/.test(c))l=c}l=l||'en'}if(/^(${LANGS.filter((x) => x.dir).map((x) => x.code).join('|')})$/.test(l))location.replace(l+'/${page}'+location.hash)})()</script>`;
+
+// A two-line title: <key>Lines has a span per line, which poster.js breaks into letters, <key>Text is for screen readers.
+const titleLines = (text, key) => {
+  const lines = text[key].split('<br>');
+  return { [`${key}Lines`]: lines.map((l) => `<span aria-hidden="true">${l}</span>`).join(''), [`${key}Text`]: lines.join(' ') };
+};
 
 // Site navigation, the same on every page except the levels. The header, the phone menu and the footer share these lists.
 // A new page goes in here.
@@ -78,6 +84,8 @@ for (const lang of LANGS) {
       ].join('\n'),
       tools: `<div class="tools"><details class="drop langs"><summary aria-label="${text.lang}: ${lang.name}">${lang.name}</summary><div>${links.join('')}</div></details><button id="theme" type="button" aria-label="${text.dark}" title="${text.dark}"></button></div>`,
       ...siteNav(text, file, root, links),
+      ...titleLines(text, 'pH1'),
+      ...titleLines(text, 'gH1'),
       words: JSON.stringify({ level: text.level, shouts: text.shouts }),
     };
     const page = read(`templates/${file}`).replace(/\{\{(\w+)\}\}/g, (_, k) => {

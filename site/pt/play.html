@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" style="--h1em:4.7;--g1em:4.1">
+<html lang="pt-BR" style="--g1em:3.05">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,59 +20,65 @@
 <script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="../packs.css">
+<link rel="stylesheet" href="../poster.css">
 <link rel="stylesheet" href="../play.css">
 </head>
 <body>
+<div id="page">
 <header><div class="in">
   <a class="logo" href="./"><img src="../icon.png" alt="">Browsiege</a>
   <nav class="site" aria-label="Navegação do site"><a href="./">Início</a><details class="drop"><summary class="here">Fases</summary><div><a href="play.html" aria-current="page">Todas as fases</a><a href="level-daily.html">Página do Dia</a><a href="level-sale.html">Queima da Noite</a><a href="level-inbox.html">Notificações</a></div></details><a href="packs.html">Pacotes</a><a href="./#install">Instalar</a></nav>
-  <a class="btn back" href="./#install">Baixar o jogo</a>
+  <div class="ban"><span>Nível de ban</span><span id="lv" role="img" aria-label="Nível de ban 0"><i></i><i></i><i></i><i></i><i></i></span><button id="fix" type="button" disabled>Restaurar</button></div>
   <div class="tools"><details class="drop langs"><summary aria-label="Idioma: Português">Português</summary><div><a href="../play.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/play.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/play.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/play.html" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../pt/play.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt" aria-current="true">Português</a></div></details><button id="theme" type="button" aria-label="Modo escuro" title="Modo escuro"></button></div>
   <details class="drop menu"><summary aria-label="Menu"></summary><div><a href="./">Início</a><a href="play.html" aria-current="page">Todas as fases</a><div class="sub"><a href="level-daily.html">Página do Dia</a><a href="level-sale.html">Queima da Noite</a><a href="level-inbox.html">Notificações</a></div><a href="packs.html">Pacotes</a><a href="./#install">Instalar</a><div class="row"><a href="../play.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/play.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/play.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/play.html" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../pt/play.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt" aria-current="true">Português</a></div></div></details>
 </div></header>
 
 <main>
-<section class="top in">
-  <h1>Escolha.<br>Quebre.</h1>
-  <p>Algumas páginas são vazias demais, outras tão cheias que nem dá para andar. Estas três foram feitas para jogar: ruas largas, bastante proteção e anúncios até demais.</p>
-</section>
-
-<section id="city" class="lv" style="--bg:#cf343a;--fg:#fff"><div class="in">
-  <div><h2>Página do Dia</h2><p>Um jornal matinal que publica qualquer coisa. Avenidas largas para acelerar, uma página de anúncios vigiada por capangas e um cofre lá embaixo.</p>
-    <dl><dt>Modo</dt><dd>Cidade</dd><dt>Mapa</dt><dd>Quatro telas, cinco áreas de gangue, três cofres</dd></dl>
-    <a class="btn" href="level-daily.html">Jogar esta fase</a></div>
-  <a class="bd" href="level-daily.html" tabindex="-1"><img src="../play/daily-pt.webp" width="1088" height="656" alt="Tela do jogo: o ratel nas ruas da Página do Dia"></a>
+<section class="hero"><div class="in">
+  <div class="say"><h1 aria-label="Escolha. Quebre."><span aria-hidden="true">Escolha.</span><span aria-hidden="true">Quebre.</span></h1><p class="k">Algumas páginas são vazias demais, outras tão cheias que nem dá para andar. Estas três foram feitas para jogar: ruas largas, bastante proteção e anúncios até demais.</p><p class="tip"><span class="k">Esta página também quebra: clique no que quiser destruir.</span> <span class="k keys-tip">WASD para andar, espaço para bater.</span></p></div>
+  <div class="pile" aria-hidden="true">
+    <div class="win w1" data-s="2"><img src="../play/inbox-pt.webp" width="1088" height="656" alt=""></div>
+    <div class="win w2" data-s="2"><img src="../play/sale-pt.webp" width="1088" height="656" alt=""></div>
+    <div class="win w3" data-s="2" data-first><img src="../play/daily-pt.webp" width="1088" height="656" alt=""></div>
+    <i class="spot"></i>
+  </div>
 </div></section>
 
-<div id="tide" class="duo">
-  <section class="lv" style="--bg:#ffbdd6;--fg:#000"><div class="in">
-    <a class="bd" href="level-sale.html" tabindex="-1"><img src="../play/sale-pt.webp" width="1088" height="656" loading="lazy" alt="Tela do jogo: o ratel contra pop-ups na Queima da Noite"></a>
-    <div><h2>Queima da Noite</h2><p>Os últimos três minutos da promoção. O meio é aberto e seis produtos em volta servem de proteção. Boa para a primeira Maré de pop-ups.</p>
-      <dl><dt>Modo</dt><dd>Maré de pop-ups</dd><dt>Mapa</dt><dd>Uma tela, duas saídas de pop-ups</dd></dl>
-      <a class="btn" href="level-sale.html">Jogar esta fase</a></div>
-  </div></section>
-  <section class="lv" style="--bg:#16264a;--fg:#eef3ff"><div class="in">
-    <a class="bd" href="level-inbox.html" tabindex="-1"><img src="../play/inbox-pt.webp" width="1088" height="656" loading="lazy" alt="Tela do jogo: o ratel contra pop-ups nas Notificações"></a>
-    <div><h2>Notificações</h2><p>O número de não lidas nunca baixa. Há pouca proteção e pop-ups saem dos quatro cantos. Pense bem em qual saída fechar primeiro.</p>
-      <dl><dt>Modo</dt><dd>Maré de pop-ups</dd><dt>Mapa</dt><dd>Uma tela, quatro saídas de pop-ups, mais difícil</dd></dl>
-      <a class="btn" href="level-inbox.html">Jogar esta fase</a></div>
-  </div></section>
-</div>
+<section id="city" class="mode l1"><div class="in">
+  <div><h2 class="c">Página do Dia</h2><p class="k">Um jornal matinal que publica qualquer coisa. Avenidas largas para acelerar, uma página de anúncios vigiada por capangas e um cofre lá embaixo.</p>
+    <dl><dt>Modo</dt><dd>Cidade</dd><dt>Mapa</dt><dd>Quatro telas, cinco áreas de gangue, três cofres</dd></dl>
+    <a class="btn" href="level-daily.html">Jogar esta fase</a></div>
+  <div class="win" data-s="4"><video src="../home/city-pt.mp4" poster="../home/city-pt.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="Tela do jogo: o ratel nas ruas da Página do Dia"></video></div>
+</div></section>
 
-<section id="start" class="how in">
-  <h2>Como começar</h2>
-  <ol>
-    <li>Instale antes o Browsiege. A Maré de pop-ups precisa da versão 0.6.0 ou mais recente. <a href="./#install">Ir para a instalação</a></li>
-    <li>Abra uma fase e clique no ratel na barra de ferramentas.</li>
-    <li>A cidade começa na hora. Para a Maré de pop-ups, aperte Esc e depois B.</li>
-  </ol>
+<section id="tide" class="mode l2 flip"><div class="in">
+  <div class="win" data-s="4"><video src="../home/tide-pt.mp4" poster="../home/tide-pt.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="Tela do jogo: o ratel contra pop-ups na Queima da Noite"></video></div>
+  <div><h2 class="c">Queima da Noite</h2><p class="k">Os últimos três minutos da promoção. O meio é aberto e seis produtos em volta servem de proteção. Boa para a primeira Maré de pop-ups.</p>
+    <dl><dt>Modo</dt><dd>Maré de pop-ups</dd><dt>Mapa</dt><dd>Uma tela, duas saídas de pop-ups</dd></dl>
+    <a class="btn" href="level-sale.html">Jogar esta fase</a></div>
+</div></section>
+
+<section id="inbox" class="mode l3"><div class="in">
+  <div><h2 class="c">Notificações</h2><p class="k">O número de não lidas nunca baixa. Há pouca proteção e pop-ups saem dos quatro cantos. Pense bem em qual saída fechar primeiro.</p>
+    <dl><dt>Modo</dt><dd>Maré de pop-ups</dd><dt>Mapa</dt><dd>Uma tela, quatro saídas de pop-ups, mais difícil</dd></dl>
+    <a class="btn" href="level-inbox.html">Jogar esta fase</a></div>
+  <div class="win" data-s="4"><img src="../play/inbox-pt.webp" width="1088" height="656" loading="lazy" alt="Tela do jogo: o ratel contra pop-ups nas Notificações"></div>
+</div></section>
+
+<section id="start" class="how"><div class="in">
+  <h2 class="c">Como começar</h2>
+  <ol class="steps"><li><span class="k">Instale antes o Browsiege. A Maré de pop-ups precisa da versão 0.6.0 ou mais recente.</span></li><li><span class="k">Abra uma fase e clique no ratel na barra de ferramentas.</span></li><li><span class="k">A cidade começa na hora. Para a Maré de pop-ups, aperte Esc e depois B.</span></li></ol>
+  <a class="btn" href="./#install">Baixar o jogo</a>
   <p class="tip">Precisa de um computador, e uma janela maior é mais confortável. O mapa é o mesmo em qualquer tamanho de janela.</p>
-</section>
+</div></section>
 </main>
 
 <footer><nav class="map-all in" aria-label="Navegação do site"><ul><li><a href="./">Início</a></li><li><a href="./#city">Derrube a cidade</a></li><li><a href="./#tide">Maré de pop-ups</a></li><li><a href="./#play">Controles</a></li><li><a href="./#install">Instalar</a></li></ul><ul><li><a href="play.html" aria-current="page">Todas as fases</a></li><li><a href="level-daily.html">Página do Dia</a></li><li><a href="level-sale.html">Queima da Noite</a></li><li><a href="level-inbox.html">Notificações</a></li></ul><ul><li><a href="packs.html">Pacotes</a></li><li><a href="packs.html#skins">Trajes</a></li><li><a href="packs.html#stickers">Figurinhas</a></li><li><a href="packs.html#walls">Papéis de parede</a></li><li><a href="packs.html#make">Desenhe o seu</a></li></ul><ul><li><b>Idiomas</b></li><li><a href="../play.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a></li><li><a href="../en/play.html" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="../fr/play.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../de/play.html" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="../pt/play.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt" aria-current="true">Português</a></li></ul></nav>
 <p class="in fine">Os três sites são inventados. Nada está à venda, e não acredite nas notícias.</p></footer>
+</div>
+<canvas id="war" aria-hidden="true"></canvas>
+<script type="application/json" id="words">{"level":"Nível de ban","shouts":["Parado aí!","Aviso de ban!","Você foi denunciado","Não corre!"]}</script>
 <script src="../ui.js"></script>
+<script src="../poster.js"></script>
 </body>
 </html>

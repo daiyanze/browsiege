@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{htmlLang}}" style="--h1em:{{h1em}};--p1em:{{p1em}}">
+<html lang="{{htmlLang}}" style="--p1em:{{p1em}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,82 +11,84 @@
 {{head}}
 <link rel="icon" href="{{root}}icon.png">
 <link rel="stylesheet" href="{{root}}style.css">
+<link rel="stylesheet" href="{{root}}poster.css">
 <link rel="stylesheet" href="{{root}}packs.css">
 </head>
-<body>
+<body class="pale">
+<div id="page">
 <header><div class="in">
   <a class="logo" href="./"><img src="{{root}}icon.png" alt="">Browsiege</a>
   {{nav}}
-  <a class="btn back" href="./#install">{{getGame}}</a>
+  <div class="ban"><span>{{level}}</span><span id="lv" role="img" aria-label="{{level}} 0"><i></i><i></i><i></i><i></i><i></i></span><button id="fix" type="button" disabled>{{fix}}</button></div>
   {{tools}}
   {{menu}}
 </div></header>
 
 <main>
-<section class="top in">
-  <h1>{{pH1}}</h1>
-  <p>{{pIntro}}</p>
-  <nav class="jump" aria-label="{{navA}}"><a href="#skins">{{skins}}</a><a href="#stickers">{{stickers}}</a><a href="#walls">{{walls}}</a><a href="#make">{{navMake}}</a></nav>
+<section id="skins" class="hero" aria-label="{{skins}}">
+  <div class="say"><h1 aria-label="{{pH1Text}}">{{pH1Lines}}</h1><p class="k">{{pIntro}}</p><p class="tip"><span class="k">{{tip}}</span> <span class="k keys-tip">{{tipKeys}}</span></p><i class="spot"></i></div>
+  <article><img class="fig" src="{{root}}home/outfit-crime.svg" data-s="2" width="500" height="644" alt="">
+    <div class="px"><canvas data-sheet="{{root}}packs/badger-crime.png" width="58" height="68" role="img" aria-label="{{aCrime}}"></canvas></div>
+    <h2>{{crime}}</h2><p class="k">{{crimeP}}</p><a class="btn" href="{{root}}packs/badger-crime.zip" download>{{getSkin}}<small>19 KB</small></a></article>
+  <article><img class="fig" src="{{root}}home/outfit-cyber.svg" data-s="2" width="500" height="644" alt="">
+    <div class="px"><canvas data-sheet="{{root}}packs/badger-cyber.png" width="58" height="68" role="img" aria-label="{{aCyber}}"></canvas></div>
+    <h2>{{cyber}}</h2><p class="k">{{cyberP}}</p><a class="btn" href="{{root}}packs/badger-cyber.zip" download>{{getSkin}}<small>20 KB</small></a></article>
+  <article><img class="fig" src="{{root}}home/outfit-knight.svg" data-s="2" width="500" height="644" alt="">
+    <div class="px"><canvas data-sheet="{{root}}packs/badger-knight.png" width="58" height="68" role="img" aria-label="{{aKnight}}"></canvas></div>
+    <h2>{{knight}}</h2><p class="k">{{knightP}}</p><a class="btn" href="{{root}}packs/badger-knight.zip" download>{{getSkin}}<small>21 KB</small></a></article>
+  <article><img class="fig" src="{{root}}home/outfit-odyssey.svg" data-s="2" width="500" height="644" alt="">
+    <div class="px"><canvas data-sheet="{{root}}packs/badger-odyssey.png" width="58" height="68" role="img" aria-label="{{aOdyssey}}"></canvas></div>
+    <h2>{{odyssey}}</h2><p class="k">{{odysseyP}}</p><a class="btn" href="{{root}}packs/badger-odyssey.zip" download>{{getSkin}}<small>21 KB</small></a></article>
 </section>
 
-<section id="skins" class="skins" aria-label="{{skins}}">
-  <article style="--bg:#ff9d5c"><canvas data-sheet="{{root}}packs/badger-crime.png" width="58" height="68" role="img" aria-label="{{aCrime}}"></canvas>
-    <div><h2>{{crime}}</h2><p>{{crimeP}}</p><a class="btn" href="{{root}}packs/badger-crime.zip" download>{{getSkin}}<small>19 KB</small></a></div></article>
-  <article style="--bg:#7f6bf0"><canvas data-sheet="{{root}}packs/badger-cyber.png" width="58" height="68" role="img" aria-label="{{aCyber}}"></canvas>
-    <div><h2>{{cyber}}</h2><p>{{cyberP}}</p><a class="btn" href="{{root}}packs/badger-cyber.zip" download>{{getSkin}}<small>20 KB</small></a></div></article>
-  <article style="--bg:#86c98d"><canvas data-sheet="{{root}}packs/badger-knight.png" width="58" height="68" role="img" aria-label="{{aKnight}}"></canvas>
-    <div><h2>{{knight}}</h2><p>{{knightP}}</p><a class="btn" href="{{root}}packs/badger-knight.zip" download>{{getSkin}}<small>21 KB</small></a></div></article>
-  <article style="--bg:#6dbdea"><canvas data-sheet="{{root}}packs/badger-odyssey.png" width="58" height="68" role="img" aria-label="{{aOdyssey}}"></canvas>
-    <div><h2>{{odyssey}}</h2><p>{{odysseyP}}</p><a class="btn" href="{{root}}packs/badger-odyssey.zip" download>{{getSkin}}<small>21 KB</small></a></div></article>
-</section>
-
-<section class="how in">
-  <h2>{{how}}</h2>
-  <ol>
-    <li>{{how1}} <a href="./#install">{{how1a}}</a></li>
-    <li>{{how2}}</li>
-    <li>{{how3}}</li>
-  </ol>
-</section>
+<section class="how"><div class="in">
+  <h2 class="c">{{how}}</h2>
+  <ol class="steps"><li><span class="k">{{how1}}</span></li><li><span class="k">{{how2}}</span></li><li><span class="k">{{how3}}</span></li></ol>
+  <a class="btn" href="./#install">{{getGame}}</a>
+</div></section>
 
 <section id="stickers" class="stickers"><div class="in">
-  <div class="hd"><h2>{{stickers}}</h2><p>{{stP}}</p><a class="btn" href="{{root}}packs/browsiege-stickers.zip" download>{{stGo}}<small>1.2 MB</small></a></div>
+  <div class="hd"><div><h2 class="c">{{stickers}}</h2><p class="k">{{stP}}</p></div><a class="btn" href="{{root}}packs/browsiege-stickers.zip" download>{{stGo}}<small>1.2 MB</small></a></div>
   <ul>
-    <li><img src="{{root}}packs/sticker-fight.png" width="240" height="240" loading="lazy" alt="{{stFight}}"></li>
-    <li><img src="{{root}}packs/sticker-win.png" width="240" height="240" loading="lazy" alt="{{stWin}}"></li>
-    <li><img src="{{root}}packs/sticker-crime.png" width="240" height="240" loading="lazy" alt="{{stCrime}}"></li>
-    <li><img src="{{root}}packs/sticker-hurt.png" width="240" height="240" loading="lazy" alt="{{stHurt}}"></li>
-    <li><img src="{{root}}packs/sticker-cyber.png" width="240" height="240" loading="lazy" alt="{{stCyber}}"></li>
-    <li><img src="{{root}}packs/sticker-knight.png" width="240" height="240" loading="lazy" alt="{{stKnight}}"></li>
-    <li><img src="{{root}}packs/sticker-sly.png" width="240" height="240" loading="lazy" alt="{{stSly}}"></li>
-    <li><img src="{{root}}packs/sticker-odyssey.png" width="240" height="240" loading="lazy" alt="{{stOdyssey}}"></li>
-    <li><img src="{{root}}packs/sticker-joy.png" width="240" height="240" loading="lazy" alt="{{stJoy}}"></li>
-    <li><img src="{{root}}packs/sticker-rage.png" width="240" height="240" loading="lazy" alt="{{stRage}}"></li>
+    <li><img src="{{root}}packs/sticker-fight.png" data-s="1" width="240" height="240" loading="lazy" alt="{{stFight}}"></li>
+    <li><img src="{{root}}packs/sticker-win.png" data-s="1" width="240" height="240" loading="lazy" alt="{{stWin}}"></li>
+    <li><img src="{{root}}packs/sticker-crime.png" data-s="1" width="240" height="240" loading="lazy" alt="{{stCrime}}"></li>
+    <li><img src="{{root}}packs/sticker-hurt.png" data-s="1" width="240" height="240" loading="lazy" alt="{{stHurt}}"></li>
+    <li><img src="{{root}}packs/sticker-cyber.png" data-s="1" width="240" height="240" loading="lazy" alt="{{stCyber}}"></li>
+    <li><img src="{{root}}packs/sticker-knight.png" data-s="1" width="240" height="240" loading="lazy" alt="{{stKnight}}"></li>
+    <li><img src="{{root}}packs/sticker-sly.png" data-s="1" width="240" height="240" loading="lazy" alt="{{stSly}}"></li>
+    <li><img src="{{root}}packs/sticker-odyssey.png" data-s="1" width="240" height="240" loading="lazy" alt="{{stOdyssey}}"></li>
+    <li><img src="{{root}}packs/sticker-joy.png" data-s="1" width="240" height="240" loading="lazy" alt="{{stJoy}}"></li>
+    <li><img src="{{root}}packs/sticker-rage.png" data-s="1" width="240" height="240" loading="lazy" alt="{{stRage}}"></li>
   </ul>
 </div></section>
 
-<section id="walls" class="walls in">
-  <h2>{{walls}}</h2>
-  <div>
-    <figure><div class="pair"><img src="{{root}}packs/crime-desktop.webp" width="1280" height="720" loading="lazy" alt="{{wCrimeD}}"><img src="{{root}}packs/crime-phone.webp" width="360" height="780" loading="lazy" alt="{{wCrimeM}}"></div><figcaption><a href="{{root}}packs/crime-desktop-3840x2160.png" download>{{pc}}</a><a href="{{root}}packs/crime-phone-1440x3120.png" download>{{phone}}</a></figcaption></figure>
-    <figure><div class="pair"><img src="{{root}}packs/cyber-desktop.webp" width="1280" height="720" loading="lazy" alt="{{wCyberD}}"><img src="{{root}}packs/cyber-phone.webp" width="360" height="780" loading="lazy" alt="{{wCyberM}}"></div><figcaption><a href="{{root}}packs/cyber-desktop-3840x2160.png" download>{{pc}}</a><a href="{{root}}packs/cyber-phone-1440x3120.png" download>{{phone}}</a></figcaption></figure>
-    <figure><div class="pair"><img src="{{root}}packs/knight-desktop.webp" width="1280" height="720" loading="lazy" alt="{{wKnightD}}"><img src="{{root}}packs/knight-phone.webp" width="360" height="780" loading="lazy" alt="{{wKnightM}}"></div><figcaption><a href="{{root}}packs/knight-desktop-3840x2160.png" download>{{pc}}</a><a href="{{root}}packs/knight-phone-1440x3120.png" download>{{phone}}</a></figcaption></figure>
-    <figure><div class="pair"><img src="{{root}}packs/odyssey-desktop.webp" width="1280" height="720" loading="lazy" alt="{{wOdysseyD}}"><img src="{{root}}packs/odyssey-phone.webp" width="360" height="780" loading="lazy" alt="{{wOdysseyM}}"></div><figcaption><a href="{{root}}packs/odyssey-desktop-3840x2160.png" download>{{pc}}</a><a href="{{root}}packs/odyssey-phone-1440x3120.png" download>{{phone}}</a></figcaption></figure>
+<section id="walls" class="walls"><div class="in">
+  <h2 class="c">{{walls}}</h2>
+  <div class="all">
+    <figure><div class="pair"><div class="win" data-s="3"><img src="{{root}}packs/crime-desktop.webp" width="1280" height="720" loading="lazy" alt="{{wCrimeD}}"></div><div class="ph" data-s="2"><img src="{{root}}packs/crime-phone.webp" width="360" height="780" loading="lazy" alt="{{wCrimeM}}"></div></div><figcaption><a href="{{root}}packs/crime-desktop-3840x2160.png" download>{{pc}}</a><a href="{{root}}packs/crime-phone-1440x3120.png" download>{{phone}}</a></figcaption></figure>
+    <figure><div class="pair"><div class="win" data-s="3"><img src="{{root}}packs/cyber-desktop.webp" width="1280" height="720" loading="lazy" alt="{{wCyberD}}"></div><div class="ph" data-s="2"><img src="{{root}}packs/cyber-phone.webp" width="360" height="780" loading="lazy" alt="{{wCyberM}}"></div></div><figcaption><a href="{{root}}packs/cyber-desktop-3840x2160.png" download>{{pc}}</a><a href="{{root}}packs/cyber-phone-1440x3120.png" download>{{phone}}</a></figcaption></figure>
+    <figure><div class="pair"><div class="win" data-s="3"><img src="{{root}}packs/knight-desktop.webp" width="1280" height="720" loading="lazy" alt="{{wKnightD}}"></div><div class="ph" data-s="2"><img src="{{root}}packs/knight-phone.webp" width="360" height="780" loading="lazy" alt="{{wKnightM}}"></div></div><figcaption><a href="{{root}}packs/knight-desktop-3840x2160.png" download>{{pc}}</a><a href="{{root}}packs/knight-phone-1440x3120.png" download>{{phone}}</a></figcaption></figure>
+    <figure><div class="pair"><div class="win" data-s="3"><img src="{{root}}packs/odyssey-desktop.webp" width="1280" height="720" loading="lazy" alt="{{wOdysseyD}}"></div><div class="ph" data-s="2"><img src="{{root}}packs/odyssey-phone.webp" width="360" height="780" loading="lazy" alt="{{wOdysseyM}}"></div></div><figcaption><a href="{{root}}packs/odyssey-desktop-3840x2160.png" download>{{pc}}</a><a href="{{root}}packs/odyssey-phone-1440x3120.png" download>{{phone}}</a></figcaption></figure>
   </div>
-</section>
+</div></section>
 
 <section id="make" class="make"><div class="in">
   <canvas data-sheet="{{root}}packs/my-pack.png" width="58" height="68" role="img" aria-label="{{aBlank}}"></canvas>
-  <div><h2>{{make}}</h2>
-    <p>{{make1}}</p>
-    <p>{{make2}}</p>
+  <div><h2 class="c">{{make}}</h2>
+    <p class="k">{{make1}}</p>
+    <p class="k">{{make2}}</p>
     <a class="btn" href="{{root}}packs/browsiege-template.zip" download>{{makeGo}}<small>12 KB</small></a></div>
 </div></section>
 </main>
 
 <footer>{{sitemap}}
 <p class="in fine">{{lic}}</p></footer>
+</div>
+<canvas id="war" aria-hidden="true"></canvas>
+<script type="application/json" id="words">{{words}}</script>
 <script src="{{root}}ui.js"></script>
+<script src="{{root}}poster.js"></script>
 <script src="{{root}}packs.js"></script>
 </body>
 </html>

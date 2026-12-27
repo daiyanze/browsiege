@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" style="--h1em:4.55;--p1em:4.75">
+<html lang="de" style="--p1em:3.55">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,82 +20,84 @@
 <script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../poster.css">
 <link rel="stylesheet" href="../packs.css">
 </head>
-<body>
+<body class="pale">
+<div id="page">
 <header><div class="in">
   <a class="logo" href="./"><img src="../icon.png" alt="">Browsiege</a>
   <nav class="site" aria-label="Seitennavigation"><a href="./">Start</a><details class="drop"><summary>Level</summary><div><a href="play.html">Alle Level</a><a href="level-daily.html">Tagesblatt</a><a href="level-sale.html">Nachtverkauf</a><a href="level-inbox.html">Posteingang</a></div></details><a href="packs.html" aria-current="page">Grafikpakete</a><a href="./#install">Installieren</a></nav>
-  <a class="btn back" href="./#install">Spiel holen</a>
+  <div class="ban"><span>Bannstufe</span><span id="lv" role="img" aria-label="Bannstufe 0"><i></i><i></i><i></i><i></i><i></i></span><button id="fix" type="button" disabled>Reparieren</button></div>
   <div class="tools"><details class="drop langs"><summary aria-label="Sprache: Deutsch">Deutsch</summary><div><a href="../packs.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/packs.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/packs.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/packs.html" lang="de" hreflang="de" data-lang="de" aria-current="true">Deutsch</a><a href="../pt/packs.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></details><button id="theme" type="button" aria-label="Dunkelmodus" title="Dunkelmodus"></button></div>
   <details class="drop menu"><summary aria-label="Menü"></summary><div><a href="./">Start</a><a href="play.html">Alle Level</a><div class="sub"><a href="level-daily.html">Tagesblatt</a><a href="level-sale.html">Nachtverkauf</a><a href="level-inbox.html">Posteingang</a></div><a href="packs.html" aria-current="page">Grafikpakete</a><a href="./#install">Installieren</a><div class="row"><a href="../packs.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/packs.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/packs.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/packs.html" lang="de" hreflang="de" data-lang="de" aria-current="true">Deutsch</a><a href="../pt/packs.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></div></details>
 </div></header>
 
 <main>
-<section class="top in">
-  <h1>Zieh den<br>Dachs an.</h1>
-  <p>Vier Outfits, ein Stickerset und acht Hintergründe, im Moment alles gratis. Outfits ändern nur das Aussehen, nicht das Spiel.</p>
-  <nav class="jump" aria-label="Auf dieser Seite"><a href="#skins">Outfits</a><a href="#stickers">Sticker</a><a href="#walls">Hintergründe</a><a href="#make">Selbst zeichnen</a></nav>
+<section id="skins" class="hero" aria-label="Outfits">
+  <div class="say"><h1 aria-label="Zieh den Dachs an."><span aria-hidden="true">Zieh den</span><span aria-hidden="true">Dachs an.</span></h1><p class="k">Vier Outfits, ein Stickerset und acht Hintergründe, im Moment alles gratis. Outfits ändern nur das Aussehen, nicht das Spiel.</p><p class="tip"><span class="k">Auch diese Seite geht kaputt: Klick an, was du zerlegen willst.</span> <span class="k keys-tip">WASD zum Laufen, Leertaste zum Zuschlagen.</span></p><i class="spot"></i></div>
+  <article><img class="fig" src="../home/outfit-crime.svg" data-s="2" width="500" height="644" alt="">
+    <div class="px"><canvas data-sheet="../packs/badger-crime.png" width="58" height="68" role="img" aria-label="Pixel-Honigdachs mit Sonnenbrille und Goldkette"></canvas></div>
+    <h2>Gangster</h2><p class="k">Sonnenbrille, Goldkette, weinrote Jacke und Warnband am Hammer.</p><a class="btn" href="../packs/badger-crime.zip" download>Laden<small>19 KB</small></a></article>
+  <article><img class="fig" src="../home/outfit-cyber.svg" data-s="2" width="500" height="644" alt="">
+    <div class="px"><canvas data-sheet="../packs/badger-cyber.png" width="58" height="68" role="img" aria-label="Pixel-Honigdachs mit Neon-Kopfhörern und Augenlinse"></canvas></div>
+    <h2>Cyberpunk</h2><p class="k">Neon-Kopfhörer, Augenlinse und eine DEL-Taste, die leuchtet.</p><a class="btn" href="../packs/badger-cyber.zip" download>Laden<small>20 KB</small></a></article>
+  <article><img class="fig" src="../home/outfit-knight.svg" data-s="2" width="500" height="644" alt="">
+    <div class="px"><canvas data-sheet="../packs/badger-knight.png" width="58" height="68" role="img" aria-label="Pixel-Honigdachs mit Federbuschhelm"></canvas></div>
+    <h2>Mittelalter</h2><p class="k">Helm mit Federbusch, rot-weißer Waffenrock und genieteter Eisenhammer.</p><a class="btn" href="../packs/badger-knight.zip" download>Laden<small>21 KB</small></a></article>
+  <article><img class="fig" src="../home/outfit-odyssey.svg" data-s="2" width="500" height="644" alt="">
+    <div class="px"><canvas data-sheet="../packs/badger-odyssey.png" width="58" height="68" role="img" aria-label="Pixel-Honigdachs mit goldenem Lorbeer und rotem Umhang"></canvas></div>
+    <h2>Odyssee</h2><p class="k">Goldener Lorbeer, roter Umhang und ein Mäander auf dem Hammer.</p><a class="btn" href="../packs/badger-odyssey.zip" download>Laden<small>21 KB</small></a></article>
 </section>
 
-<section id="skins" class="skins" aria-label="Outfits">
-  <article style="--bg:#ff9d5c"><canvas data-sheet="../packs/badger-crime.png" width="58" height="68" role="img" aria-label="Pixel-Honigdachs mit Sonnenbrille und Goldkette"></canvas>
-    <div><h2>Gangster</h2><p>Sonnenbrille, Goldkette, weinrote Jacke und Warnband am Hammer.</p><a class="btn" href="../packs/badger-crime.zip" download>Laden<small>19 KB</small></a></div></article>
-  <article style="--bg:#7f6bf0"><canvas data-sheet="../packs/badger-cyber.png" width="58" height="68" role="img" aria-label="Pixel-Honigdachs mit Neon-Kopfhörern und Augenlinse"></canvas>
-    <div><h2>Cyberpunk</h2><p>Neon-Kopfhörer, Augenlinse und eine DEL-Taste, die leuchtet.</p><a class="btn" href="../packs/badger-cyber.zip" download>Laden<small>20 KB</small></a></div></article>
-  <article style="--bg:#86c98d"><canvas data-sheet="../packs/badger-knight.png" width="58" height="68" role="img" aria-label="Pixel-Honigdachs mit Federbuschhelm"></canvas>
-    <div><h2>Mittelalter</h2><p>Helm mit Federbusch, rot-weißer Waffenrock und genieteter Eisenhammer.</p><a class="btn" href="../packs/badger-knight.zip" download>Laden<small>21 KB</small></a></div></article>
-  <article style="--bg:#6dbdea"><canvas data-sheet="../packs/badger-odyssey.png" width="58" height="68" role="img" aria-label="Pixel-Honigdachs mit goldenem Lorbeer und rotem Umhang"></canvas>
-    <div><h2>Odyssee</h2><p>Goldener Lorbeer, roter Umhang und ein Mäander auf dem Hammer.</p><a class="btn" href="../packs/badger-odyssey.zip" download>Laden<small>21 KB</small></a></div></article>
-</section>
-
-<section class="how in">
-  <h2>So ziehst du es an</h2>
-  <ol>
-    <li>Installiere zuerst Browsiege 0.7.0 oder neuer. <a href="./#install">Zur Installation</a></li>
-    <li>Drück im Spiel Esc und dann O. Die Einstellungen öffnen sich.</li>
-    <li>Klick auf „Grafikpaket importieren (Zip)“ und wähle die geladene Datei. Entpacken ist nicht nötig.</li>
-  </ol>
-</section>
+<section class="how"><div class="in">
+  <h2 class="c">So ziehst du es an</h2>
+  <ol class="steps"><li><span class="k">Installiere zuerst Browsiege 0.7.0 oder neuer.</span></li><li><span class="k">Drück im Spiel Esc und dann O. Die Einstellungen öffnen sich.</span></li><li><span class="k">Klick auf „Grafikpaket importieren (Zip)“ und wähle die geladene Datei. Entpacken ist nicht nötig.</span></li></ol>
+  <a class="btn" href="./#install">Spiel holen</a>
+</div></section>
 
 <section id="stickers" class="stickers"><div class="in">
-  <div class="hd"><h2>Sticker</h2><p>Zehn PNGs mit transparentem Hintergrund, jeweils in 512 und 240 Pixeln.</p><a class="btn" href="../packs/browsiege-stickers.zip" download>Alle Sticker laden<small>1.2 MB</small></a></div>
+  <div class="hd"><div><h2 class="c">Sticker</h2><p class="k">Zehn PNGs mit transparentem Hintergrund, jeweils in 512 und 240 Pixeln.</p></div><a class="btn" href="../packs/browsiege-stickers.zip" download>Alle Sticker laden<small>1.2 MB</small></a></div>
   <ul>
-    <li><img src="../packs/sticker-fight.png" width="240" height="240" loading="lazy" alt="Sticker: Kampf, Maul weit offen"></li>
-    <li><img src="../packs/sticker-win.png" width="240" height="240" loading="lazy" alt="Sticker: geschafft, Sterne in den Augen"></li>
-    <li><img src="../packs/sticker-crime.png" width="240" height="240" loading="lazy" alt="Sticker: komplettes Gangster-Outfit"></li>
-    <li><img src="../packs/sticker-hurt.png" width="240" height="240" loading="lazy" alt="Sticker: autsch, Augen zugekniffen"></li>
-    <li><img src="../packs/sticker-cyber.png" width="240" height="240" loading="lazy" alt="Sticker: komplettes Cyberpunk-Outfit"></li>
-    <li><img src="../packs/sticker-knight.png" width="240" height="240" loading="lazy" alt="Sticker: komplettes Mittelalter-Outfit"></li>
-    <li><img src="../packs/sticker-sly.png" width="240" height="240" loading="lazy" alt="Sticker: heckt etwas aus, schiefes Grinsen"></li>
-    <li><img src="../packs/sticker-odyssey.png" width="240" height="240" loading="lazy" alt="Sticker: komplettes Odyssee-Outfit"></li>
-    <li><img src="../packs/sticker-joy.png" width="240" height="240" loading="lazy" alt="Sticker: wird gekrault, glückliche Augen"></li>
-    <li><img src="../packs/sticker-rage.png" width="240" height="240" loading="lazy" alt="Sticker: rasend, Zähne zusammengebissen"></li>
+    <li><img src="../packs/sticker-fight.png" data-s="1" width="240" height="240" loading="lazy" alt="Sticker: Kampf, Maul weit offen"></li>
+    <li><img src="../packs/sticker-win.png" data-s="1" width="240" height="240" loading="lazy" alt="Sticker: geschafft, Sterne in den Augen"></li>
+    <li><img src="../packs/sticker-crime.png" data-s="1" width="240" height="240" loading="lazy" alt="Sticker: komplettes Gangster-Outfit"></li>
+    <li><img src="../packs/sticker-hurt.png" data-s="1" width="240" height="240" loading="lazy" alt="Sticker: autsch, Augen zugekniffen"></li>
+    <li><img src="../packs/sticker-cyber.png" data-s="1" width="240" height="240" loading="lazy" alt="Sticker: komplettes Cyberpunk-Outfit"></li>
+    <li><img src="../packs/sticker-knight.png" data-s="1" width="240" height="240" loading="lazy" alt="Sticker: komplettes Mittelalter-Outfit"></li>
+    <li><img src="../packs/sticker-sly.png" data-s="1" width="240" height="240" loading="lazy" alt="Sticker: heckt etwas aus, schiefes Grinsen"></li>
+    <li><img src="../packs/sticker-odyssey.png" data-s="1" width="240" height="240" loading="lazy" alt="Sticker: komplettes Odyssee-Outfit"></li>
+    <li><img src="../packs/sticker-joy.png" data-s="1" width="240" height="240" loading="lazy" alt="Sticker: wird gekrault, glückliche Augen"></li>
+    <li><img src="../packs/sticker-rage.png" data-s="1" width="240" height="240" loading="lazy" alt="Sticker: rasend, Zähne zusammengebissen"></li>
   </ul>
 </div></section>
 
-<section id="walls" class="walls in">
-  <h2>Hintergründe</h2>
-  <div>
-    <figure><div class="pair"><img src="../packs/crime-desktop.webp" width="1280" height="720" loading="lazy" alt="Gangster-Hintergrund: eine Stadt aus Browserfenstern bei Sonnenuntergang"><img src="../packs/crime-phone.webp" width="360" height="780" loading="lazy" alt="Gangster-Hintergrund fürs Handy"></div><figcaption><a href="../packs/crime-desktop-3840x2160.png" download>Computer 3840×2160</a><a href="../packs/crime-phone-1440x3120.png" download>Handy 1440×3120</a></figcaption></figure>
-    <figure><div class="pair"><img src="../packs/cyber-desktop.webp" width="1280" height="720" loading="lazy" alt="Cyberpunk-Hintergrund: Browserfenster mit Neonlicht bei Nacht"><img src="../packs/cyber-phone.webp" width="360" height="780" loading="lazy" alt="Cyberpunk-Hintergrund fürs Handy"></div><figcaption><a href="../packs/cyber-desktop-3840x2160.png" download>Computer 3840×2160</a><a href="../packs/cyber-phone-1440x3120.png" download>Handy 1440×3120</a></figcaption></figure>
-    <figure><div class="pair"><img src="../packs/knight-desktop.webp" width="1280" height="720" loading="lazy" alt="Mittelalter-Hintergrund: eine Burg aus Browserfenstern"><img src="../packs/knight-phone.webp" width="360" height="780" loading="lazy" alt="Mittelalter-Hintergrund fürs Handy"></div><figcaption><a href="../packs/knight-desktop-3840x2160.png" download>Computer 3840×2160</a><a href="../packs/knight-phone-1440x3120.png" download>Handy 1440×3120</a></figcaption></figure>
-    <figure><div class="pair"><img src="../packs/odyssey-desktop.webp" width="1280" height="720" loading="lazy" alt="Odyssee-Hintergrund: ein Tempel aus Textzeilen am Meer"><img src="../packs/odyssey-phone.webp" width="360" height="780" loading="lazy" alt="Odyssee-Hintergrund fürs Handy"></div><figcaption><a href="../packs/odyssey-desktop-3840x2160.png" download>Computer 3840×2160</a><a href="../packs/odyssey-phone-1440x3120.png" download>Handy 1440×3120</a></figcaption></figure>
+<section id="walls" class="walls"><div class="in">
+  <h2 class="c">Hintergründe</h2>
+  <div class="all">
+    <figure><div class="pair"><div class="win" data-s="3"><img src="../packs/crime-desktop.webp" width="1280" height="720" loading="lazy" alt="Gangster-Hintergrund: eine Stadt aus Browserfenstern bei Sonnenuntergang"></div><div class="ph" data-s="2"><img src="../packs/crime-phone.webp" width="360" height="780" loading="lazy" alt="Gangster-Hintergrund fürs Handy"></div></div><figcaption><a href="../packs/crime-desktop-3840x2160.png" download>Computer 3840×2160</a><a href="../packs/crime-phone-1440x3120.png" download>Handy 1440×3120</a></figcaption></figure>
+    <figure><div class="pair"><div class="win" data-s="3"><img src="../packs/cyber-desktop.webp" width="1280" height="720" loading="lazy" alt="Cyberpunk-Hintergrund: Browserfenster mit Neonlicht bei Nacht"></div><div class="ph" data-s="2"><img src="../packs/cyber-phone.webp" width="360" height="780" loading="lazy" alt="Cyberpunk-Hintergrund fürs Handy"></div></div><figcaption><a href="../packs/cyber-desktop-3840x2160.png" download>Computer 3840×2160</a><a href="../packs/cyber-phone-1440x3120.png" download>Handy 1440×3120</a></figcaption></figure>
+    <figure><div class="pair"><div class="win" data-s="3"><img src="../packs/knight-desktop.webp" width="1280" height="720" loading="lazy" alt="Mittelalter-Hintergrund: eine Burg aus Browserfenstern"></div><div class="ph" data-s="2"><img src="../packs/knight-phone.webp" width="360" height="780" loading="lazy" alt="Mittelalter-Hintergrund fürs Handy"></div></div><figcaption><a href="../packs/knight-desktop-3840x2160.png" download>Computer 3840×2160</a><a href="../packs/knight-phone-1440x3120.png" download>Handy 1440×3120</a></figcaption></figure>
+    <figure><div class="pair"><div class="win" data-s="3"><img src="../packs/odyssey-desktop.webp" width="1280" height="720" loading="lazy" alt="Odyssee-Hintergrund: ein Tempel aus Textzeilen am Meer"></div><div class="ph" data-s="2"><img src="../packs/odyssey-phone.webp" width="360" height="780" loading="lazy" alt="Odyssee-Hintergrund fürs Handy"></div></div><figcaption><a href="../packs/odyssey-desktop-3840x2160.png" download>Computer 3840×2160</a><a href="../packs/odyssey-phone-1440x3120.png" download>Handy 1440×3120</a></figcaption></figure>
   </div>
-</section>
+</div></section>
 
 <section id="make" class="make"><div class="in">
   <canvas data-sheet="../packs/my-pack.png" width="58" height="68" role="img" aria-label="Die leere Figur der Vorlage hält einen gelben Klotzhammer hoch"></canvas>
-  <div><h2>Zeichne selbst</h2>
-    <p>Die Vorlage enthält 16 kleine Bilder: vier Richtungen, jeweils Stehen, zwei Schritte und ein Schlag. Tausch sie gegen deine aus, ändere den Namen, pack alles als Zip und importiere es.</p>
-    <p>Vorgaben zu Größe und Farben stehen in der README.txt. Du darfst die Vorlage frei ändern und veröffentlichen, ohne Namensnennung.</p>
+  <div><h2 class="c">Zeichne selbst</h2>
+    <p class="k">Die Vorlage enthält 16 kleine Bilder: vier Richtungen, jeweils Stehen, zwei Schritte und ein Schlag. Tausch sie gegen deine aus, ändere den Namen, pack alles als Zip und importiere es.</p>
+    <p class="k">Vorgaben zu Größe und Farben stehen in der README.txt. Du darfst die Vorlage frei ändern und veröffentlichen, ohne Namensnennung.</p>
     <a class="btn" href="../packs/browsiege-template.zip" download>Leere Vorlage laden<small>12 KB</small></a></div>
 </div></section>
 </main>
 
 <footer><nav class="map-all in" aria-label="Seitennavigation"><ul><li><a href="./">Start</a></li><li><a href="./#city">Reiß die Stadt ab</a></li><li><a href="./#tide">Pop-up-Flut</a></li><li><a href="./#play">Steuerung</a></li><li><a href="./#install">Installieren</a></li></ul><ul><li><a href="play.html">Alle Level</a></li><li><a href="level-daily.html">Tagesblatt</a></li><li><a href="level-sale.html">Nachtverkauf</a></li><li><a href="level-inbox.html">Posteingang</a></li></ul><ul><li><a href="packs.html" aria-current="page">Grafikpakete</a></li><li><a href="#skins">Outfits</a></li><li><a href="#stickers">Sticker</a></li><li><a href="#walls">Hintergründe</a></li><li><a href="#make">Selbst zeichnen</a></li></ul><ul><li><b>Sprachen</b></li><li><a href="../packs.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a></li><li><a href="../en/packs.html" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="../fr/packs.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../de/packs.html" lang="de" hreflang="de" data-lang="de" aria-current="true">Deutsch</a></li><li><a href="../pt/packs.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></li></ul></nav>
 <p class="in fine">Outfits, Sticker und Hintergründe sind für den privaten Gebrauch. In Streams, Videos und Screenshots dürfen sie vorkommen. Bitte nicht weiterverkaufen und nicht auf Waren drucken.</p></footer>
+</div>
+<canvas id="war" aria-hidden="true"></canvas>
+<script type="application/json" id="words">{"level":"Bannstufe","shouts":["Stehen bleiben!","Letzte Warnung!","Du wurdest gemeldet","Hiergeblieben!"]}</script>
 <script src="../ui.js"></script>
+<script src="../poster.js"></script>
 <script src="../packs.js"></script>
 </body>
 </html>

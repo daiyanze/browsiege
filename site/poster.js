@@ -1,12 +1,14 @@
-// The home page is the demo level. The honey badger on the poster is the player: it runs to whatever
-// you click and smashes it, or you walk it with WASD and swing with the space bar.
+// The home page, the level hall and the art packs are all demo levels. The honey badger on the poster is the
+// player: it runs to whatever you click and smashes it, or you walk it with WASD and swing with the space bar.
+// A page needs .hero (the first poster), #page, #war, #fix, #lv and #words. The badger waits at .spot, or on the
+// home page beside the title. Optional: #bits, a canvas for loose pixels, and [data-first], what it hits on arrival.
 // Anything marked data-s breaks; the number is how many hits it takes. Positions are page coordinates;
 // the #war canvas covers the viewport and is drawn shifted by the scroll offset.
 (() => {
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const narrow = matchMedia('(max-width:800px),(max-width:1000px) and (orientation:portrait)'); // as in home.css
+  const narrow = matchMedia('(max-width:800px),(max-width:1000px) and (orientation:portrait)'); // as in home.css, packs.css and play.css
   const rnd = (a, b) => a + Math.random() * (b - a);
   const mid = (a, x, b) => Math.max(a, Math.min(b, x));
   const base = `${document.currentScript.src.replace(/[^/]*$/, '')}home/`; // translated pages sit one folder down
@@ -17,7 +19,8 @@
   const canvas = $('#war');
   const g = canvas.getContext('2d');
   const sky = $('#bits');
-  const s = sky.getContext('2d');
+  const s = sky?.getContext('2d');
+  const spot = $('.spot');
 
   const films = new IntersectionObserver((list) => {
     for (const e of list) if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
@@ -89,7 +92,13 @@
   let dpr = 1;
   let foot = 0; // where the poster ends
   let k = 0.34; // size of the badger
-  const home = () => (narrow.matches ? { x: W * 0.7, y: $('.say').offsetTop - 4 } : { x: W * 0.68, y: foot * 0.94 });
+  const home = () => {
+    if (spot) {
+      const b = box(spot);
+      return { x: b.x + b.w / 2, y: b.y + b.h };
+    }
+    return narrow.matches ? { x: W * 0.7, y: $('.say').offsetTop - 4 } : { x: W * 0.68, y: foot * 0.94 };
+  };
 
   const HIT = 0.4; // seconds for one blow, the hammer lands after LAND
   const LAND = 0.14;
@@ -123,6 +132,7 @@
     foot = hero.offsetHeight;
     const wide = !narrow.matches;
     k = wide ? 0.34 : 0.24;
+    if (!sky) return;
     sky.width = hero.clientWidth;
     sky.height = foot;
     const say = $('.say');
@@ -286,7 +296,7 @@
   }
 
   page.addEventListener('click', (ev) => {
-    if (ev.target.closest('a, button, summary, header, code')) return;
+    if (ev.target.closest('a, button, summary, header, footer, code, [data-sheet]')) return;
     const el = ev.target.closest('[data-s]');
     const p = { x: ev.pageX, y: ev.pageY };
     me.idle = 0;
@@ -513,7 +523,7 @@
   }
 
   function draw(t) {
-    if (scrollY < foot) {
+    if (sky && scrollY < foot) {
       s.clearRect(0, 0, sky.width, sky.height);
       for (const p of dust) {
         s.fillStyle = p.c;
@@ -571,7 +581,8 @@
     // Opening blow, only when the visitor lands at the top.
     if (!calm && scrollY < 200) {
       setTimeout(() => {
-        const el = $('.b2');
+        const el = $('[data-first]');
+        if (!el) return;
         const b = box(el);
         if (!broken && !queue.length && !keys.size && !walk && scrollY < 200) queue.push({ el, p: { x: b.x + b.w / 2, y: b.y + b.h / 2 } });
       }, 900);

@@ -1,0 +1,62 @@
+/* The poster look, shared by the home page, the level hall and the art packs: one flat colour per section.
+   Loaded after style.css, which has the header, buttons and footer. */
+@font-face{font-family:Poster;src:url(home/smiley-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0152-0153,U+2013-2014,U+2018-201E,U+2026;font-display:swap}
+@font-face{font-family:Poster;src:url(home/smiley.woff2) format("woff2");unicode-range:U+2E80-FFFF;font-display:swap}
+:root{--dark:#1d1a24;--h1:#ffc24a;--h2:#ff9a3c;--h3:#ff7338;--h4:#ff4f38;--far:#e53d2a;--near:#c92f22;--sign:#ff8a5c;--lamp:#ffd27a;--bar:#e53d2a;
+--city:#1c49d8;--tide:#ff9cc4;--tide-ink:#1d1a24;--l1:#cf343a;--l2:#ffd400;--l2-ink:#1d1a24;--l3:#16264a;--ctl:#8fd8cf;--wear-bg:#fffaf0;--o1:#ff9d5c;--o2:#7f6bf0;--o3:#86c98d;--o4:#6dbdea;--safe:#1d1a24;--get:#ffc22e;--get-ink:#1d1a24}
+:root[data-theme=dark]{--h1:#ffb640;--h2:#8f3341;--h3:#552449;--h4:#2a1638;--far:#1d0f2b;--near:#130a1e;--sign:#ff4f38;--lamp:#ffd27a;--bar:#1d0f2b;
+--city:#10256b;--tide:#5e1f43;--tide-ink:#ffe3ef;--l1:#6e1b24;--l2:#3a3000;--l2-ink:#ffd400;--l3:#0f1a33;--ctl:#123f3c;--wear-bg:#17151c;--o1:#a8562a;--o2:#4c3da6;--o3:#3f7348;--o4:#2f7196;--safe:#221f29;--get:#4a3500;--get-ink:#ffd98a}
+html{scroll-padding-top:68px}
+h1,h2,b.big{font-family:Poster,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-weight:400;letter-spacing:0;line-height:1.02}
+h2{font-size:clamp(48px,8vw,132px);word-break:keep-all}
+:root:not(:lang(zh)) h2{font-size:clamp(46px,7.2vw,118px);line-height:.98}
+main .btn{background:var(--dark);border-color:var(--dark);color:#fff}
+main .btn:hover{background:#fff;border-color:#fff;color:var(--dark)}
+main p{max-width:27em;text-wrap:pretty}
+main :is(p,li) a{color:inherit;text-underline-offset:4px}
+
+/* Everything marked data-s breaks. The badger, the moderators and the rubble are drawn on #war. */
+#page{background:var(--bar);position:relative;overflow:clip;-webkit-user-select:none;user-select:none}
+#page.on [data-s]{cursor:crosshair}
+#war{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+[data-s]{transition:transform .12s}
+i[data-s]{font-style:normal}h1 i,.c i{display:inline-block;white-space:pre}.c>span{display:inline-block;white-space:nowrap}
+.dead{visibility:hidden!important}
+.hole{position:absolute;width:clamp(44px,13%,96px);aspect-ratio:1;translate:-50% -50%;background:var(--dark);clip-path:polygon(20% 0,45% 0,45% 10%,75% 10%,75% 22%,92% 22%,92% 50%,100% 50%,100% 72%,84% 72%,84% 90%,55% 90%,55% 100%,28% 100%,28% 86%,8% 86%,8% 58%,0 58%,0 30%,20% 30%)}
+
+/* The header lies on the poster and gets a ground once the page moves. */
+header{position:sticky;margin-bottom:-68px;background:none;color:var(--ink);transition:background .2s}
+header.solid{background:var(--bar)}
+header,header summary{--ink:#fff}
+header .drop>div{--ink:#1d1a24;--page:#fff;color:var(--ink)}
+:root[data-theme=dark] header .drop>div{--ink:#f4f1ea;--page:#17151c}
+.ban{margin-left:auto;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.ban i{display:inline-block;width:13px;height:13px;margin:0 4px;border:2px solid var(--ink);transform:rotate(45deg)}.ban i.on{background:#ffd400;border-color:#ffd400}
+#fix{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:none;color:var(--ink);font:600 15px/1.2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer}
+#fix:hover{background:#fff;color:#1d1a24}#fix:disabled{opacity:.45;pointer-events:none}
+
+/* A browser window, drawn plainly. */
+.win{background:#fff;border:3px solid var(--dark);border-top-width:26px;position:relative;box-shadow:0 22px 0 #0003}
+.win::before{content:"";position:absolute;left:10px;top:-17px;width:9px;height:9px;background:#ff5f57;box-shadow:16px 0 #febc2e,32px 0 #28c840}
+.win img,.win video{display:block;width:100%;height:auto;aspect-ratio:1088/656;object-fit:cover}
+:root[data-theme=dark] .win{border-color:#0c0b0f}
+
+/* A numbered list of steps with poster numerals. */
+.steps{list-style:none;counter-reset:n;padding:0;margin:clamp(32px,5vw,72px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(24px,4vw,64px);font-size:20px;line-height:1.5}
+.steps li{counter-increment:n}
+.steps li::before{content:counter(n);display:block;margin-bottom:12px;font:400 clamp(72px,9vw,150px)/.9 Poster,sans-serif}
+.how{background:var(--ctl);padding-block:clamp(64px,9vw,140px)}
+.how .btn{margin-top:clamp(28px,4vw,52px)}.how .tip{margin-top:18px}
+
+/* Two columns, the browser window runs off the page. */
+.mode{overflow:hidden;padding-block:clamp(64px,9vw,150px)}
+.mode .in{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,90px);align-items:center}
+.mode .win{rotate:2.5deg;margin-right:-9vw}
+.mode p{font-size:19px;margin-top:22px}
+.l1{background:var(--l1);color:#fff}.l2{background:var(--l2);color:var(--l2-ink)}.l3{background:var(--l3);color:#eef3ff}
+
+@media(max-width:800px){.mode .in{grid-template-columns:1fr}.mode .win{margin:0;order:2}.steps{grid-template-columns:1fr}
+.steps li{display:grid;grid-template-columns:64px 1fr}.steps li::before{font-size:64px;margin:0}}
+@media(max-width:760px){.ban{gap:4px}.ban>span:first-child{display:none}.ban i{margin:0 2px;width:11px;height:11px}#fix{padding:0 10px;font-size:14px}header{margin-bottom:-60px}html{scroll-padding-top:60px}}
+@media(prefers-reduced-motion:reduce){[data-s]{transition:none}}
+@media(max-width:380px){#lv{display:none}}

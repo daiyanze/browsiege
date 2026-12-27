@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" style="--h1em:4.55;--g1em:5.2">
+<html lang="de" style="--g1em:3.7">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,59 +20,65 @@
 <script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="../packs.css">
+<link rel="stylesheet" href="../poster.css">
 <link rel="stylesheet" href="../play.css">
 </head>
 <body>
+<div id="page">
 <header><div class="in">
   <a class="logo" href="./"><img src="../icon.png" alt="">Browsiege</a>
   <nav class="site" aria-label="Seitennavigation"><a href="./">Start</a><details class="drop"><summary class="here">Level</summary><div><a href="play.html" aria-current="page">Alle Level</a><a href="level-daily.html">Tagesblatt</a><a href="level-sale.html">Nachtverkauf</a><a href="level-inbox.html">Posteingang</a></div></details><a href="packs.html">Grafikpakete</a><a href="./#install">Installieren</a></nav>
-  <a class="btn back" href="./#install">Spiel holen</a>
+  <div class="ban"><span>Bannstufe</span><span id="lv" role="img" aria-label="Bannstufe 0"><i></i><i></i><i></i><i></i><i></i></span><button id="fix" type="button" disabled>Reparieren</button></div>
   <div class="tools"><details class="drop langs"><summary aria-label="Sprache: Deutsch">Deutsch</summary><div><a href="../play.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/play.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/play.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/play.html" lang="de" hreflang="de" data-lang="de" aria-current="true">Deutsch</a><a href="../pt/play.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></details><button id="theme" type="button" aria-label="Dunkelmodus" title="Dunkelmodus"></button></div>
   <details class="drop menu"><summary aria-label="Menü"></summary><div><a href="./">Start</a><a href="play.html" aria-current="page">Alle Level</a><div class="sub"><a href="level-daily.html">Tagesblatt</a><a href="level-sale.html">Nachtverkauf</a><a href="level-inbox.html">Posteingang</a></div><a href="packs.html">Grafikpakete</a><a href="./#install">Installieren</a><div class="row"><a href="../play.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/play.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/play.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/play.html" lang="de" hreflang="de" data-lang="de" aria-current="true">Deutsch</a><a href="../pt/play.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></div></details>
 </div></header>
 
 <main>
-<section class="top in">
-  <h1>Such aus.<br>Hau drauf.</h1>
-  <p>Manche Webseiten sind zu leer, andere so voll, dass du kaum durchkommst. Diese drei sind zum Spielen gemacht: breite Straßen, genug Deckung und viel zu viel Werbung.</p>
-</section>
-
-<section id="city" class="lv" style="--bg:#cf343a;--fg:#fff"><div class="in">
-  <div><h2>Tagesblatt</h2><p>Eine Morgenzeitung, die alles druckt. Breite Straßen zum Rasen, eine Anzeigenseite mit Schlägern davor und ganz unten ein Tresor.</p>
-    <dl><dt>Modus</dt><dd>Stadt</dd><dt>Karte</dt><dd>Vier Bildschirme lang, fünf Gang-Gebiete, drei Tresore</dd></dl>
-    <a class="btn" href="level-daily.html">Level spielen</a></div>
-  <a class="bd" href="level-daily.html" tabindex="-1"><img src="../play/daily-de.webp" width="1088" height="656" alt="Spielszene: der Dachs auf den Straßen vom Tagesblatt"></a>
+<section class="hero"><div class="in">
+  <div class="say"><h1 aria-label="Such aus. Hau drauf."><span aria-hidden="true">Such aus.</span><span aria-hidden="true">Hau drauf.</span></h1><p class="k">Manche Webseiten sind zu leer, andere so voll, dass du kaum durchkommst. Diese drei sind zum Spielen gemacht: breite Straßen, genug Deckung und viel zu viel Werbung.</p><p class="tip"><span class="k">Auch diese Seite geht kaputt: Klick an, was du zerlegen willst.</span> <span class="k keys-tip">WASD zum Laufen, Leertaste zum Zuschlagen.</span></p></div>
+  <div class="pile" aria-hidden="true">
+    <div class="win w1" data-s="2"><img src="../play/inbox-de.webp" width="1088" height="656" alt=""></div>
+    <div class="win w2" data-s="2"><img src="../play/sale-de.webp" width="1088" height="656" alt=""></div>
+    <div class="win w3" data-s="2" data-first><img src="../play/daily-de.webp" width="1088" height="656" alt=""></div>
+    <i class="spot"></i>
+  </div>
 </div></section>
 
-<div id="tide" class="duo">
-  <section class="lv" style="--bg:#ffbdd6;--fg:#000"><div class="in">
-    <a class="bd" href="level-sale.html" tabindex="-1"><img src="../play/sale-de.webp" width="1088" height="656" loading="lazy" alt="Spielszene: der Dachs gegen Pop-ups im Nachtverkauf"></a>
-    <div><h2>Nachtverkauf</h2><p>Die letzten drei Minuten im Ausverkauf. In der Mitte ist Platz, sechs Produkte ringsum geben Deckung. Gut für die erste Pop-up-Flut.</p>
-      <dl><dt>Modus</dt><dd>Pop-up-Flut</dd><dt>Karte</dt><dd>Ein Bildschirm, zwei Pop-up-Ausgänge</dd></dl>
-      <a class="btn" href="level-sale.html">Level spielen</a></div>
-  </div></section>
-  <section class="lv" style="--bg:#16264a;--fg:#eef3ff"><div class="in">
-    <a class="bd" href="level-inbox.html" tabindex="-1"><img src="../play/inbox-de.webp" width="1088" height="656" loading="lazy" alt="Spielszene: der Dachs gegen Pop-ups im Posteingang"></a>
-    <div><h2>Posteingang</h2><p>Die Zahl der Ungelesenen sinkt nie. Wenig Deckung, und aus allen vier Ecken kommen Pop-ups. Überleg dir, welchen Ausgang du zuerst schließt.</p>
-      <dl><dt>Modus</dt><dd>Pop-up-Flut</dd><dt>Karte</dt><dd>Ein Bildschirm, vier Pop-up-Ausgänge, schwerer</dd></dl>
-      <a class="btn" href="level-inbox.html">Level spielen</a></div>
-  </div></section>
-</div>
+<section id="city" class="mode l1"><div class="in">
+  <div><h2 class="c">Tagesblatt</h2><p class="k">Eine Morgenzeitung, die alles druckt. Breite Straßen zum Rasen, eine Anzeigenseite mit Schlägern davor und ganz unten ein Tresor.</p>
+    <dl><dt>Modus</dt><dd>Stadt</dd><dt>Karte</dt><dd>Vier Bildschirme lang, fünf Gang-Gebiete, drei Tresore</dd></dl>
+    <a class="btn" href="level-daily.html">Level spielen</a></div>
+  <div class="win" data-s="4"><video src="../home/city-de.mp4" poster="../home/city-de.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="Spielszene: der Dachs auf den Straßen vom Tagesblatt"></video></div>
+</div></section>
 
-<section id="start" class="how in">
-  <h2>So geht’s los</h2>
-  <ol>
-    <li>Installiere zuerst Browsiege. Die Pop-up-Flut braucht Version 0.6.0 oder neuer. <a href="./#install">Zur Installation</a></li>
-    <li>Öffne ein Level und klick in der Symbolleiste auf den Honigdachs.</li>
-    <li>Die Stadt startet sofort. Für die Pop-up-Flut drückst du Esc und dann B.</li>
-  </ol>
+<section id="tide" class="mode l2 flip"><div class="in">
+  <div class="win" data-s="4"><video src="../home/tide-de.mp4" poster="../home/tide-de.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="Spielszene: der Dachs gegen Pop-ups im Nachtverkauf"></video></div>
+  <div><h2 class="c">Nachtverkauf</h2><p class="k">Die letzten drei Minuten im Ausverkauf. In der Mitte ist Platz, sechs Produkte ringsum geben Deckung. Gut für die erste Pop-up-Flut.</p>
+    <dl><dt>Modus</dt><dd>Pop-up-Flut</dd><dt>Karte</dt><dd>Ein Bildschirm, zwei Pop-up-Ausgänge</dd></dl>
+    <a class="btn" href="level-sale.html">Level spielen</a></div>
+</div></section>
+
+<section id="inbox" class="mode l3"><div class="in">
+  <div><h2 class="c">Posteingang</h2><p class="k">Die Zahl der Ungelesenen sinkt nie. Wenig Deckung, und aus allen vier Ecken kommen Pop-ups. Überleg dir, welchen Ausgang du zuerst schließt.</p>
+    <dl><dt>Modus</dt><dd>Pop-up-Flut</dd><dt>Karte</dt><dd>Ein Bildschirm, vier Pop-up-Ausgänge, schwerer</dd></dl>
+    <a class="btn" href="level-inbox.html">Level spielen</a></div>
+  <div class="win" data-s="4"><img src="../play/inbox-de.webp" width="1088" height="656" loading="lazy" alt="Spielszene: der Dachs gegen Pop-ups im Posteingang"></div>
+</div></section>
+
+<section id="start" class="how"><div class="in">
+  <h2 class="c">So geht’s los</h2>
+  <ol class="steps"><li><span class="k">Installiere zuerst Browsiege. Die Pop-up-Flut braucht Version 0.6.0 oder neuer.</span></li><li><span class="k">Öffne ein Level und klick in der Symbolleiste auf den Honigdachs.</span></li><li><span class="k">Die Stadt startet sofort. Für die Pop-up-Flut drückst du Esc und dann B.</span></li></ol>
+  <a class="btn" href="./#install">Spiel holen</a>
   <p class="tip">Du brauchst einen Computer, und ein großes Fenster ist bequemer. Die Karte bleibt bei jeder Fenstergröße gleich.</p>
-</section>
+</div></section>
 </main>
 
 <footer><nav class="map-all in" aria-label="Seitennavigation"><ul><li><a href="./">Start</a></li><li><a href="./#city">Reiß die Stadt ab</a></li><li><a href="./#tide">Pop-up-Flut</a></li><li><a href="./#play">Steuerung</a></li><li><a href="./#install">Installieren</a></li></ul><ul><li><a href="play.html" aria-current="page">Alle Level</a></li><li><a href="level-daily.html">Tagesblatt</a></li><li><a href="level-sale.html">Nachtverkauf</a></li><li><a href="level-inbox.html">Posteingang</a></li></ul><ul><li><a href="packs.html">Grafikpakete</a></li><li><a href="packs.html#skins">Outfits</a></li><li><a href="packs.html#stickers">Sticker</a></li><li><a href="packs.html#walls">Hintergründe</a></li><li><a href="packs.html#make">Selbst zeichnen</a></li></ul><ul><li><b>Sprachen</b></li><li><a href="../play.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a></li><li><a href="../en/play.html" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="../fr/play.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../de/play.html" lang="de" hreflang="de" data-lang="de" aria-current="true">Deutsch</a></li><li><a href="../pt/play.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></li></ul></nav>
 <p class="in fine">Alle drei Seiten sind erfunden. Zu kaufen gibt es nichts, und glaub bloß nicht den Nachrichten.</p></footer>
+</div>
+<canvas id="war" aria-hidden="true"></canvas>
+<script type="application/json" id="words">{"level":"Bannstufe","shouts":["Stehen bleiben!","Letzte Warnung!","Du wurdest gemeldet","Hiergeblieben!"]}</script>
 <script src="../ui.js"></script>
+<script src="../poster.js"></script>
 </body>
 </html>
