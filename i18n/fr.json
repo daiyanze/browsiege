@@ -260,5 +260,6 @@
  "cF1": "Compte du coffre",
  "cF2": "Mot de passe du coffre",
  "cBtn3": "Un ticket",
- "cNext": "Bretelles d’autoroute"
+ "cNext": "Bretelles d’autoroute",
+"navHome": "Accueil", "navMenu": "Menu", "navSite": "Navigation du site", "navLangs": "Langues"
 }

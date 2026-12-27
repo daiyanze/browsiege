@@ -16,9 +16,10 @@
 <div id="page">
 <header><div class="in">
   <a class="logo" href="#top"><img src="{{root}}icon.png" alt="">Browsiege</a>
-  <nav aria-label="{{navA}}"><a href="#map">{{navMap}}</a><a href="#play">{{navPlay}}</a><a href="#install">{{navInst}}</a><a href="play.html">{{navLv}}</a><a href="packs.html">{{navPacks}}</a></nav>
+  {{nav}}
   <div class="ban"><span>{{level}}</span><span id="lv" role="img" aria-label="{{level}} 0"><i></i><i></i><i></i><i></i><i></i></span><button class="btn" id="fix" disabled>{{fix}}</button></div>
   {{tools}}
+  {{menu}}
 </div></header>
 
 <main id="top">
@@ -110,7 +111,8 @@
 </section>
 </main>
 
-<footer><div class="in"><div class="t"><h2 class="c" id="sum">{{sum0}}</h2><p>{{byeP}}</p><a class="btn" href="#top">{{byeGo}}</a></div><img src="{{root}}front.svg" alt="{{altBadger}}"></div></footer>
+<footer><div class="in bye"><div class="t"><h2 class="c" id="sum">{{sum0}}</h2><p>{{byeP}}</p><a class="btn" href="#top">{{byeGo}}</a></div><img src="{{root}}front.svg" alt="{{altBadger}}"></div>
+{{sitemap}}</footer>
 </div>
 <canvas id="war" aria-hidden="true"></canvas>
 <script type="application/json" id="words">{{words}}</script>

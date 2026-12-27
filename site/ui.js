@@ -21,17 +21,22 @@
     if (!stored('browsiege-theme')) show(e.matches ? 'dark' : 'light');
   });
 
-  const menu = document.querySelector('.langs');
-  menu.addEventListener('click', (e) => {
-    const a = e.target.closest('a');
+  // Language links, in the header and in the footer.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-lang]');
     if (!a) return;
     save('browsiege-lang', a.dataset.lang);
     a.hash = location.hash; // stay on the same section
   });
-  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
-  menu.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    menu.open = false;
-    menu.firstElementChild.focus();
+
+  // Drop-down menus: close on a click elsewhere, on a chosen link and on Escape.
+  const drops = document.querySelectorAll('.drop');
+  document.addEventListener('click', (e) => {
+    for (const d of drops) if (!d.contains(e.target) || e.target.closest('a')) d.open = false;
+  });
+  for (const d of drops) d.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !d.open) return;
+    d.open = false;
+    d.firstElementChild.focus();
   });
 })();

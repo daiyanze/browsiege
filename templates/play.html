@@ -17,9 +17,10 @@
 <body>
 <header><div class="in">
   <a class="logo" href="./"><img src="{{root}}icon.png" alt="">Browsiege</a>
-  <nav aria-label="{{navA}}"><a href="#city">{{gCity}}</a><a href="#tide">{{gTide}}</a><a href="#start">{{gHow}}</a></nav>
+  {{nav}}
   <a class="btn back" href="./#install">{{getGame}}</a>
   {{tools}}
+  {{menu}}
 </div></header>
 
 <main>
@@ -61,7 +62,8 @@
 </section>
 </main>
 
-<footer class="end"><div class="in"><p>{{gFree}}</p><a class="btn" href="./">{{home}}</a></div></footer>
+<footer>{{sitemap}}
+<p class="in fine">{{gFree}}</p></footer>
 <script src="{{root}}ui.js"></script>
 </body>
 </html>

@@ -260,5 +260,6 @@
  "cF1": "Tresorkonto",
  "cF2": "Tresorpasswort",
  "cBtn3": "Nummer",
- "cNext": "Autobahnauffahrten"
+ "cNext": "Autobahnauffahrten",
+"navHome": "Start", "navMenu": "Menü", "navSite": "Seitennavigation", "navLangs": "Sprachen"
 }

@@ -23,6 +23,29 @@ const THEME = `<script>(function(d){var s;try{s=localStorage.getItem('browsiege-
 // A choice made in the menu wins. Search engine crawlers stay, so the Chinese pages get indexed.
 const redirect = (page) => `<script>(function(){if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;var l;try{l=localStorage.getItem('browsiege-lang')}catch(e){}if(!l){var a=navigator.languages||[navigator.language||''];for(var i=0;i<a.length&&!l;i++){var c=a[i].slice(0,2).toLowerCase();if(/^(${LANGS.map((x) => x.code).join('|')})$/.test(c))l=c}l=l||'en'}if(/^(${LANGS.filter((x) => x.dir).map((x) => x.code).join('|')})$/.test(l))location.replace(l+'/${page}'+location.hash)})()</script>`;
 
+// Site navigation, the same on every page except the levels. The header, the phone menu and the footer share these lists.
+// A new page goes in here.
+const siteNav = (text, file, root, langLinks) => {
+  const link = (href, label) => `<a href="${href}"${href === file ? ' aria-current="page"' : ''}>${label}</a>`;
+  const home = file === 'index.html' ? '' : './'; // anchors on the page itself do not reload it
+  const homeLink = file === 'index.html' ? `<a href="#top" aria-current="page">${text.navHome}</a>` : link('./', text.navHome);
+  const levels = [link('play.html', text.gBack), link('level-daily.html', text.cName), link('level-sale.html', text.sName), link('level-inbox.html', text.nName)];
+  const packs = link('packs.html', text.navPacks);
+  const install = link(`${home}#install`, text.navInst);
+  const onPacks = (id, label) => link(`${file === 'packs.html' ? '' : 'packs.html'}#${id}`, label);
+  const column = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+  return {
+    nav: `<nav class="site" aria-label="${text.navSite}">${homeLink}<details class="drop"><summary${file === 'play.html' ? ' class="here"' : ''}>${text.navLv}</summary><div>${levels.join('')}</div></details>${packs}${install}</nav>`,
+    menu: `<details class="drop menu"><summary aria-label="${text.navMenu}"></summary><div>${homeLink}${levels[0]}<div class="sub">${levels.slice(1).join('')}</div>${packs}${install}<div class="row">${langLinks.join('')}</div></div></details>`,
+    sitemap: `<nav class="map-all in" aria-label="${text.navSite}">${[
+      [homeLink, link(`${home}#map`, text.navMap), link(`${home}#play`, text.navPlay), install],
+      levels,
+      [packs, onPacks('skins', text.skins), onPacks('stickers', text.stickers), onPacks('walls', text.walls), onPacks('make', text.navMake)],
+      [`<b>${text.navLangs}</b>`, ...langLinks],
+    ].map(column).join('')}</nav>`,
+  };
+};
+
 for (const lang of LANGS) {
   const text = JSON.parse(read(`i18n/${lang.code}.json`));
   const missing = keys.filter((k) => !(k in text));
@@ -31,7 +54,7 @@ for (const lang of LANGS) {
   mkdirSync(new URL(`site/${lang.dir}`, import.meta.url), { recursive: true });
 
   for (const [file, path] of Object.entries(PAGES)) {
-    const links = LANGS.map((l) => `<a href="${root}${l.dir}${path || (root || l.dir ? '' : './')}" lang="${l.html}" hreflang="${l.html}" data-lang="${l.code}"${l === lang ? ' aria-current="true"' : ''}>${l.name}</a>`).join('');
+    const links = LANGS.map((l) => `<a href="${root}${l.dir}${path || (root || l.dir ? '' : './')}" lang="${l.html}" hreflang="${l.html}" data-lang="${l.code}"${l === lang ? ' aria-current="true"' : ''}>${l.name}</a>`);
     const values = {
       ...text,
       root,
@@ -53,7 +76,8 @@ for (const lang of LANGS) {
         ...(lang.dir ? [] : [redirect(path)]),
         THEME,
       ].join('\n'),
-      tools: `<div class="tools"><details class="langs"><summary aria-label="${text.lang}: ${lang.name}">${lang.name}</summary><div>${links}</div></details><button id="theme" type="button" aria-label="${text.dark}" title="${text.dark}"></button></div>`,
+      tools: `<div class="tools"><details class="drop langs"><summary aria-label="${text.lang}: ${lang.name}">${lang.name}</summary><div>${links.join('')}</div></details><button id="theme" type="button" aria-label="${text.dark}" title="${text.dark}"></button></div>`,
+      ...siteNav(text, file, root, links),
       words: JSON.stringify(Object.fromEntries(['level', 'sum0', 'sumOne', 'sumMany', 'sumAll', 'shouts'].map((k) => [k, text[k]]))),
     };
     const page = read(`templates/${file}`).replace(/\{\{(\w+)\}\}/g, (_, k) => {

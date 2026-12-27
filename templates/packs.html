@@ -16,15 +16,17 @@
 <body>
 <header><div class="in">
   <a class="logo" href="./"><img src="{{root}}icon.png" alt="">Browsiege</a>
-  <nav aria-label="{{navA}}"><a href="#skins">{{skins}}</a><a href="#stickers">{{stickers}}</a><a href="#walls">{{walls}}</a><a href="#make">{{navMake}}</a></nav>
+  {{nav}}
   <a class="btn back" href="./#install">{{getGame}}</a>
   {{tools}}
+  {{menu}}
 </div></header>
 
 <main>
 <section class="top in">
   <h1>{{pH1}}</h1>
   <p>{{pIntro}}</p>
+  <nav class="jump" aria-label="{{navA}}"><a href="#skins">{{skins}}</a><a href="#stickers">{{stickers}}</a><a href="#walls">{{walls}}</a><a href="#make">{{navMake}}</a></nav>
 </section>
 
 <section id="skins" class="skins" aria-label="{{skins}}">
@@ -82,7 +84,8 @@
 </div></section>
 </main>
 
-<footer class="end"><div class="in"><p>{{lic}}</p><a class="btn" href="./">{{home}}</a></div></footer>
+<footer>{{sitemap}}
+<p class="in fine">{{lic}}</p></footer>
 <script src="{{root}}ui.js"></script>
 <script src="{{root}}packs.js"></script>
 </body>

@@ -6,6 +6,7 @@ header .back:hover{text-decoration:none}
 .top{padding-block:clamp(40px,6vw,88px) clamp(36px,5vw,72px);display:grid;grid-template-columns:7fr 3fr;gap:24px clamp(24px,4vw,64px);align-items:end}
 .top h1{font-size:clamp(44px,62vw/var(--p1em),196px)}
 .top p{font-size:19px;padding-bottom:.6em}
+.jump{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 28px}.jump a{color:var(--text-link);text-underline-offset:5px;padding-block:9px}
 
 :root[data-theme=dark] .skins article{background:color-mix(in srgb,var(--bg) 42%,#0c0b0f);color:#fff}
 :root:not(:lang(zh)) .skins h2{font-size:clamp(26px,2.7vw,44px)}
@@ -19,7 +20,7 @@ canvas[data-sheet]{display:block;image-rendering:pixelated;cursor:pointer}
 .skins p{margin:8px 0 20px}.skins .btn{margin-top:auto}
 
 .how{padding-block:clamp(40px,5vw,72px);display:grid;grid-template-columns:3fr 7fr;gap:20px clamp(24px,4vw,64px)}
-.how h2{font-size:clamp(30px,3.4vw,54px)}
+.how h2{font-size:clamp(30px,3.4vw,54px)}:root:not(:lang(zh)) .how h2{font-size:clamp(28px,3vw,48px)}
 .how ol{margin:0;padding-left:1.4em;font-size:19px}.how li{padding:5px 0 5px 6px}.how li::marker{font-weight:700;color:var(--del)}
 .how a{color:var(--text-link);text-underline-offset:4px}
 
@@ -40,8 +41,6 @@ canvas[data-sheet]{display:block;image-rendering:pixelated;cursor:pointer}
 .make .in{display:grid;grid-template-columns:3fr 7fr;gap:24px clamp(24px,4vw,64px);align-items:center}
 .make canvas{width:100%;max-width:348px;margin-inline:auto}
 .make h2{margin-bottom:18px}.make p+p{margin-top:10px}.make .btn{margin-top:24px}
-
-.end .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;padding-block:44px}
 
 @media(max-width:1000px){.skins{grid-template-columns:1fr 1fr}.skins canvas{max-width:232px}}
 @media(max-width:760px){.top,.how,.make .in{grid-template-columns:1fr}.top h1{font-size:calc(88vw/var(--p1em))}.walls>div{grid-template-columns:1fr}.stickers ul{grid-template-columns:repeat(2,1fr)}.make canvas{max-width:232px}}

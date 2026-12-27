@@ -25,15 +25,17 @@
 <body>
 <header><div class="in">
   <a class="logo" href="./"><img src="../icon.png" alt="">Browsiege</a>
-  <nav aria-label="Sur cette page"><a href="#skins">Tenues</a><a href="#stickers">Autocollants</a><a href="#walls">Fonds d’écran</a><a href="#make">Dessiner</a></nav>
+  <nav class="site" aria-label="Navigation du site"><a href="./">Accueil</a><details class="drop"><summary>Niveaux</summary><div><a href="play.html">Tous les niveaux</a><a href="level-daily.html">La Page du jour</a><a href="level-sale.html">Soldes de minuit</a><a href="level-inbox.html">Notifications</a></div></details><a href="packs.html" aria-current="page">Packs</a><a href="./#install">Installer</a></nav>
   <a class="btn back" href="./#install">Obtenir le jeu</a>
-  <div class="tools"><details class="langs"><summary aria-label="Langue: Français">Français</summary><div><a href="../packs.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/packs.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/packs.html" lang="fr" hreflang="fr" data-lang="fr" aria-current="true">Français</a><a href="../de/packs.html" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../pt/packs.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></details><button id="theme" type="button" aria-label="Mode sombre" title="Mode sombre"></button></div>
+  <div class="tools"><details class="drop langs"><summary aria-label="Langue: Français">Français</summary><div><a href="../packs.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/packs.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/packs.html" lang="fr" hreflang="fr" data-lang="fr" aria-current="true">Français</a><a href="../de/packs.html" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../pt/packs.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></details><button id="theme" type="button" aria-label="Mode sombre" title="Mode sombre"></button></div>
+  <details class="drop menu"><summary aria-label="Menu"></summary><div><a href="./">Accueil</a><a href="play.html">Tous les niveaux</a><div class="sub"><a href="level-daily.html">La Page du jour</a><a href="level-sale.html">Soldes de minuit</a><a href="level-inbox.html">Notifications</a></div><a href="packs.html" aria-current="page">Packs</a><a href="./#install">Installer</a><div class="row"><a href="../packs.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/packs.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/packs.html" lang="fr" hreflang="fr" data-lang="fr" aria-current="true">Français</a><a href="../de/packs.html" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../pt/packs.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></div></details>
 </div></header>
 
 <main>
 <section class="top in">
   <h1>Habille<br>ton ratel.</h1>
   <p>Quatre tenues, une planche d’autocollants et huit fonds d’écran, gratuits pour l’instant. Les tenues changent le look, pas les règles.</p>
+  <nav class="jump" aria-label="Sur cette page"><a href="#skins">Tenues</a><a href="#stickers">Autocollants</a><a href="#walls">Fonds d’écran</a><a href="#make">Dessiner</a></nav>
 </section>
 
 <section id="skins" class="skins" aria-label="Tenues">
@@ -91,7 +93,8 @@
 </div></section>
 </main>
 
-<footer class="end"><div class="in"><p>Tenues, autocollants et fonds d’écran sont réservés à un usage personnel. Ils peuvent apparaître dans des streams, vidéos et captures. Merci de ne pas les revendre ni d’en faire des produits dérivés.</p><a class="btn" href="./">Retour à l’accueil</a></div></footer>
+<footer><nav class="map-all in" aria-label="Navigation du site"><ul><li><a href="./">Accueil</a></li><li><a href="./#map">À casser</a></li><li><a href="./#play">Commandes</a></li><li><a href="./#install">Installer</a></li></ul><ul><li><a href="play.html">Tous les niveaux</a></li><li><a href="level-daily.html">La Page du jour</a></li><li><a href="level-sale.html">Soldes de minuit</a></li><li><a href="level-inbox.html">Notifications</a></li></ul><ul><li><a href="packs.html" aria-current="page">Packs</a></li><li><a href="#skins">Tenues</a></li><li><a href="#stickers">Autocollants</a></li><li><a href="#walls">Fonds d’écran</a></li><li><a href="#make">Dessiner</a></li></ul><ul><li><b>Langues</b></li><li><a href="../packs.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a></li><li><a href="../en/packs.html" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="../fr/packs.html" lang="fr" hreflang="fr" data-lang="fr" aria-current="true">Français</a></li><li><a href="../de/packs.html" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="../pt/packs.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></li></ul></nav>
+<p class="in fine">Tenues, autocollants et fonds d’écran sont réservés à un usage personnel. Ils peuvent apparaître dans des streams, vidéos et captures. Merci de ne pas les revendre ni d’en faire des produits dérivés.</p></footer>
 <script src="../ui.js"></script>
 <script src="../packs.js"></script>
 </body>

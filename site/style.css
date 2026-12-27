@@ -15,16 +15,28 @@ header{position:sticky;top:0;z-index:5;background:var(--page)}
 header .in{display:flex;align-items:center;gap:28px;height:68px;font-size:16px}
 header a{color:inherit;text-decoration:none;padding-block:12px}header a:hover{text-decoration:underline;text-underline-offset:5px}
 header .logo{display:flex;align-items:center;gap:10px;font:900 20px/1 Site,sans-serif}.logo img{width:32px;height:32px}
-/* Language menu and dark mode switch. */
+/* Drop-down menus (levels, language, phone menu) and dark mode switch. */
 .tools{display:flex;align-items:center;gap:4px;margin-left:-12px}
-.langs{position:relative}
-.langs summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;white-space:nowrap}
-.langs summary::-webkit-details-marker{display:none}
-.langs summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-.langs[open] summary::after{transform:translateY(2px) rotate(225deg)}
-.langs>div{position:absolute;right:0;top:100%;min-width:160px;background:var(--page);border:2px solid var(--ink)}
-.langs a{display:block;padding:9px 16px}.langs a[aria-current]{font-weight:700}
-.langs a:hover{background:var(--ink);color:var(--page);text-decoration:none}
+.drop{position:relative}
+.drop summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap}
+.drop summary::-webkit-details-marker{display:none}
+.drop summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.drop[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.drop>div{position:absolute;left:-18px;top:100%;min-width:180px;background:var(--page);border:2px solid var(--ink)}
+.drop a{display:block;padding:9px 16px;white-space:nowrap}
+.drop a:hover{background:var(--ink);color:var(--page);text-decoration:none}
+header [aria-current],.here{font-weight:700}
+.langs summary{padding:0 10px}.langs>div{left:auto;right:0}
+.site{display:flex;align-items:center;gap:28px}
+
+/* Phone menu: the same links as the header, opened from the three bars. */
+.menu{display:none;position:static}
+.menu{flex:none}.menu .row{display:none}
+.menu summary{width:44px;justify-content:center}
+.menu summary::after,.menu[open] summary::after{width:22px;height:16px;border:solid var(--ink);border-width:2px 0;background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat;transform:none}
+.menu>div{left:0;right:0;border-width:2px 0;padding:8px 0 16px;max-height:calc(100dvh - 60px);overflow:auto}
+.menu a{padding:11px clamp(16px,4vw,56px);font-size:18px}.menu .sub a{padding-left:calc(clamp(16px,4vw,56px) + 20px)}
+
 #theme{width:44px;height:44px;flex:none;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 #theme::before{content:"";width:20px;height:20px;border:2px solid var(--ink);border-radius:50%;background:linear-gradient(90deg,var(--ink) 50%,#0000 50%)}
 :root[data-theme=dark] #theme::before{transform:rotate(180deg)}
@@ -105,18 +117,28 @@ code{font:600 .92em ui-monospace,Menlo,Consolas,monospace;background:var(--soft)
 .get{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:40px}
 
 footer{background:var(--foot);color:#fff;overflow:hidden}
-footer .in{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding-top:clamp(48px,7vw,100px)}
-footer .t{padding-bottom:clamp(40px,6vw,80px)}footer .t p{margin:18px 0 26px}
-footer img{display:block;height:clamp(220px,32vw,460px);margin-bottom:-3%}
+.bye{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding-top:clamp(48px,7vw,100px)}
+.bye .t{padding-bottom:clamp(40px,6vw,80px)}.bye .t p{margin:18px 0 26px}
+.bye img{display:block;height:clamp(220px,32vw,460px);margin-bottom:-3%}
+
+/* Every page of the site, in columns. The first link of a column is a page, the rest are its parts. */
+.map-all{display:grid;grid-template-columns:repeat(4,1fr);gap:36px clamp(20px,3vw,48px);padding-block:clamp(36px,5vw,64px);background:var(--foot);position:relative}
+.bye+.map-all{border-top:2px solid #77718a}
+.map-all ul{list-style:none;margin:0;padding:0}
+.map-all a,.map-all b{display:inline-block;padding-block:7px;color:#fff;text-decoration:none}
+.map-all a:hover{text-decoration:underline;text-underline-offset:5px}
+.map-all li:first-child,.map-all b{font-weight:700}.map-all li:first-child{font-size:19px}
+.fine{color:#b9b4c4;padding-bottom:44px}
 
 @media(max-width:1000px){.wear .in{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}#install ol,.keys{grid-template-columns:1fr 1fr}.band .in,.ride .in{grid-template-columns:1fr}.ride .bd{order:0}}
-@media(max-width:760px){header .in{gap:8px;height:60px}.tools{margin-left:-4px;gap:0}.langs summary{padding:0 6px;font-size:15px}#theme{width:40px}.ban .btn{padding:0 10px;font-size:14px}.ban{gap:4px}header nav,.ban>span:first-child{display:none}.ban i{margin:0 2px;width:11px;height:11px}
+@media(max-width:760px){header .in{gap:8px;height:60px}.tools{margin-left:-4px;gap:0}.langs summary{padding:0 6px;font-size:15px}#theme{width:40px}.ban .btn{padding:0 10px;font-size:14px}.ban{gap:4px}.ban>span:first-child{display:none}.ban i{margin:0 2px;width:11px;height:11px}
 h1{font-size:calc(91vw/var(--h1em))}.low{grid-template-columns:1fr 1fr;gap:20px}.low .t{grid-column:1/-1}.low .bd{height:150px}
 .map{gap:32px 20px}.map>div>div:first-child{height:140px;margin-bottom:10px}.map .big{font-size:40px}
 .jobs li{grid-template-columns:1fr;gap:4px}.safe .g{grid-template-columns:1fr}.safe img{max-width:180px}.safe dl{grid-template-columns:1fr}
-.keys{grid-template-columns:1fr;gap:24px}#install ol{gap:28px 20px}footer .in{grid-template-columns:1fr}footer .t{padding-bottom:0}footer img{margin-inline:auto}}
-@media(max-width:480px){header .logo{font-size:0;gap:0}#install ol{grid-template-columns:1fr}#install li{display:grid;grid-template-columns:52px 1fr}#install li::before{font-size:52px;margin:0}}
-header nav{display:flex;gap:28px}@media(max-width:900px){header nav{display:none}}
+.keys{grid-template-columns:1fr;gap:24px}#install ol{gap:28px 20px}.bye{grid-template-columns:1fr}.bye .t{padding-bottom:0}.bye img{margin-inline:auto}.map-all{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){header .logo{font-size:0;gap:0}header .back{display:none}.logo+.site+.back+.tools{margin-left:auto}
+/* No room for the language menu in the header, so it moves into the phone menu. */
+.langs{display:none}.menu .row{display:flex;flex-wrap:wrap;margin-top:8px;padding:8px 6px 0;border-top:2px solid var(--key)}.menu .row a{padding:11px 10px;font-size:16px}#install ol{grid-template-columns:1fr}#install li{display:grid;grid-template-columns:52px 1fr}#install li::before{font-size:52px;margin:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-s]{transition:none}}
 
 /* Latin scripts need more room per word than Chinese. */
@@ -125,7 +147,7 @@ header nav{display:flex;gap:28px}@media(max-width:900px){header nav{display:none
 :root:not(:lang(zh)) .jobs b{font-size:clamp(28px,3.2vw,50px)}
 :root:not(:lang(zh)) :is(body,p,dd){line-height:1.55}
 :root:not(:lang(zh)) .map .big{font-size:clamp(32px,3.4vw,50px)}
-@media(max-width:1180px){header nav{display:none}}
+@media(max-width:1180px){.site{display:none}.menu{display:block}}
 :root:not(:lang(zh)) h2{text-wrap:balance}
 @media(max-width:760px){
   :root:not(:lang(zh)) .map h3{font-size:19px;line-height:1.25;hyphens:auto}
@@ -135,5 +157,4 @@ header nav{display:flex;gap:28px}@media(max-width:900px){header nav{display:none
 @media(max-width:380px){#lv{display:none}}
 
 /* The badger is nearly black, so dark sections give it a light outline. */
-:root[data-theme=dark] .safe img,footer img{filter:drop-shadow(1.5px 0 #77718a) drop-shadow(-1.5px 0 #77718a) drop-shadow(0 1.5px #77718a) drop-shadow(0 -1.5px #77718a)}
-@media(max-width:1330px){:root:not(:lang(zh)) header nav{display:none}}
+:root[data-theme=dark] .safe img,.bye img{filter:drop-shadow(1.5px 0 #77718a) drop-shadow(-1.5px 0 #77718a) drop-shadow(0 1.5px #77718a) drop-shadow(0 -1.5px #77718a)}

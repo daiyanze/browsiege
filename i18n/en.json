@@ -260,5 +260,6 @@
  "cF1": "Vault account",
  "cF2": "Vault password",
  "cBtn3": "Take a number",
- "cNext": "Highway ramps"
+ "cNext": "Highway ramps",
+"navHome": "Home", "navMenu": "Menu", "navSite": "Site", "navLangs": "Languages"
 }
