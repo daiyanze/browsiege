@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{htmlLang}}" style="--h1em:{{h1em}};--p1em:{{p1em}}">
+<html lang="{{htmlLang}}" style="--h1em:{{h1em}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,112 +11,98 @@
 {{head}}
 <link rel="icon" href="{{root}}icon.png">
 <link rel="stylesheet" href="{{root}}style.css">
+<link rel="stylesheet" href="{{root}}home.css">
 </head>
 <body>
 <div id="page">
 <header><div class="in">
   <a class="logo" href="#top"><img src="{{root}}icon.png" alt="">Browsiege</a>
   {{nav}}
-  <div class="ban"><span>{{level}}</span><span id="lv" role="img" aria-label="{{level}} 0"><i></i><i></i><i></i><i></i><i></i></span><button class="btn" id="fix" disabled>{{fix}}</button></div>
+  <div class="ban"><span>{{level}}</span><span id="lv" role="img" aria-label="{{level}} 0"><i></i><i></i><i></i><i></i><i></i></span><button id="fix" type="button" disabled>{{fix}}</button></div>
   {{tools}}
   {{menu}}
 </div></header>
 
 <main id="top">
-<section class="hero in">
-  <h1 aria-label="{{h1}}"><div>{{h1a}}</div><div>{{h1b}}</div></h1>
-  <div class="low">
-    <div class="t"><p class="k">{{intro}}</p>
-      <a class="btn go" href="#install">{{cta}}</a></div>
-    <div class="bd" data-s="3"><img src="{{root}}smash.webp" alt="{{altSmash}}"></div>
-    <div class="bd ad" data-s="3">{{ad1}}</div>
-  </div>
+<section class="hero">
+  <svg class="sky" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="far" d="M0 250h190v-60h150v120h110v-150h200v110h130v-70h180v150h90v-210h210v130h180v360H0z"/><path class="near" d="M0 370h130v-70h170v110h150v-60h180v90h170v-120h150v100h140v-60h190v90h160v170H0z"/><path class="sign" d="M474 178h150v8H474zM1074 118h170v8h-170zM804 218h130v8H804z"/><path class="lamp" d="M496 208h28v20h-28zM548 208h28v20h-28zM1096 150h30v20h-30zM1150 150h30v20h-30zM1204 150h30v20h-30zM1096 194h30v20h-30zM826 250h28v20h-28zM880 250h28v20h-28z"/></svg>
+  <div class="bit b1" data-s="1" aria-hidden="true"><img src="{{root}}picture.svg" alt=""></div>
+  <div class="bit b5" data-s="1" aria-hidden="true">{{lnkX}}</div>
+  <div class="bit b2" data-s="1" aria-hidden="true">{{adX}}</div>
+  <div class="bit b3" data-s="1" aria-hidden="true">{{btnX}}</div>
+  <div class="bit b4" data-s="1" aria-hidden="true">{{fldX}}</div>
+  <div class="say"><h1 aria-label="{{h1}}"><span aria-hidden="true">{{h1a}}</span><span aria-hidden="true">{{h1b}}</span></h1><p class="k">{{intro}}</p><p class="tip"><span class="k">{{tip}}</span> <span class="k keys-tip">{{tipKeys}}</span></p><a class="btn" href="#install">{{cta}}</a></div>
+  <canvas id="bits" aria-hidden="true"></canvas>
 </section>
 
-<section id="map" class="in">
-  <h2 class="c">{{map}}</h2>
-  <div class="map">
-    <div><div><div class="bd" data-s="3"><img src="{{root}}picture.svg" alt=""></div></div><h3>{{imgH}}</h3><p class="k">{{imgP}}</p></div>
-    <div><div><span class="fake" data-s="2">{{btnX}}</span></div><h3>{{btnH}}</h3><p class="k">{{btnP}}</p></div>
-    <div><div><span class="field" data-s="2">{{fldX}}</span></div><h3>{{fldH}}</h3><p class="k">{{fldP}}</p></div>
-    <div><div><div class="bd ad" data-s="3">{{adX}}</div></div><h3>{{adH}}</h3><p class="k">{{adP}}</p></div>
-    <div><div><span class="big c">{{ttlX}}</span></div><h3>{{ttlH}}</h3><p class="k">{{ttlP}}</p></div>
-    <div><div><span class="lnk" data-s="1">{{lnkX}}</span></div><h3>{{lnkH}}</h3><p class="k">{{lnkP}}</p></div>
-    <div class="wide"><div><p class="k">{{txtX}}</p></div><h3>{{txtH}}</h3><p class="k">{{txtP}}</p></div>
-  </div>
+<section class="mode city" id="city"><div class="in">
+  <div><h2 class="c">{{city}}</h2><p class="k">{{cityP}}</p>
+    <div class="nums"><span><b data-s="1">5</b>{{n1}}</span><span><b data-s="1">5</b>{{n2}}</span></div></div>
+  <div class="win" data-s="4"><video src="{{root}}home/city-{{shot}}.mp4" poster="{{root}}home/city-{{shot}}.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="{{altCity}}"></video></div>
+</div></section>
+
+<section class="mode tide" id="tide"><div class="in">
+  <div class="win" data-s="4"><video src="{{root}}home/tide-{{shot}}.mp4" poster="{{root}}home/tide-{{shot}}.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="{{altTide}}"></video></div>
+  <div><h2 class="c">{{gTide}}</h2><p class="k">{{tideP}}</p>
+    <div class="nums"><span><b data-s="1">10</b>{{n3}}</span><span><b data-s="1">6</b>{{n4}}</span><span><b data-s="1">12</b>{{n5}}</span></div></div>
+</div></section>
+
+<section class="levels" aria-label="{{navLv}}">
+  <a class="l1" href="level-daily.html"><div><h2>{{cName}}</h2><p>{{lvC}}</p></div><div class="win"><img src="{{root}}play/daily-{{shot}}.webp" width="1088" height="656" loading="lazy" alt="{{gCityA}}"></div></a>
+  <a class="l2" href="level-sale.html"><div><h2>{{sName}}</h2><p>{{lvS}}</p></div><div class="win"><img src="{{root}}play/sale-{{shot}}.webp" width="1088" height="656" loading="lazy" alt="{{gSaleA}}"></div></a>
+  <a class="l3" href="level-inbox.html"><div><h2>{{nName}}</h2><p>{{lvN}}</p></div><div class="win"><img src="{{root}}play/inbox-{{shot}}.webp" width="1088" height="656" loading="lazy" alt="{{gInboxA}}"></div></a>
 </section>
 
-<section class="band heat"><div class="in">
-  <div><h2 class="c">{{heat}}</h2><p class="k">{{heat1}}</p><p class="k">{{heat2}}</p></div>
-  <div class="bd" data-s="4"><img src="{{root}}chase.webp" alt="{{altChase}}"></div>
-</div></section>
-
-<section class="band ride"><div class="in">
-  <div><h2 class="c">{{ride}}</h2><p class="k">{{rideP}}</p></div>
-  <div class="bd" data-s="4"><img src="{{root}}drive.webp" alt="{{altDrive}}"></div>
-</div></section>
-
-<section class="jobs"><div class="in">
-  <h2 class="c">{{jobs}}</h2>
-  <ul>
-    <li><b class="c">{{j1}}</b><p class="k">{{j1p}}</p></li>
-    <li><b class="c">{{j2}}</b><p class="k">{{j2p}}</p></li>
-    <li><b class="c">{{j3}}</b><p class="k">{{j3p}}</p></li>
-    <li><b class="c">{{j4}}</b><p class="k">{{j4p}}</p></li>
-    <li><b class="c">{{j5}}</b><p class="k">{{j5p}}</p></li>
-  </ul>
-  <p class="k n">{{jobsN}}</p>
-</div></section>
-
-<section id="play" class="in">
+<section class="ctl" id="play"><div class="in">
   <h2 class="c">{{play}}</h2>
   <div class="keys">
-    <div><span><kbd data-s="1">W</kbd><kbd data-s="1">A</kbd><kbd data-s="1">S</kbd><kbd data-s="1">D</kbd></span><span>{{kWalk}}</span></div>
-    <div><span><kbd data-s="1">{{kClick}}</kbd></span><span>{{kAim}}</span></div>
-    <div><span><kbd data-s="1">1</kbd><kbd data-s="1">2</kbd><kbd data-s="1">3</kbd></span><span>{{kArms}}</span></div>
-    <div><span><kbd data-s="1">Shift</kbd></span><span>{{kRun}}</span></div>
-    <div><span><kbd data-s="1">F</kbd></span><span>{{kCar}}</span></div>
-    <div><span><kbd data-s="1">E</kbd></span><span>{{kUse}}</span></div>
-    <div><span><kbd data-s="1">T</kbd></span><span>{{kMail}}</span></div>
-    <div><span><kbd data-s="1">{{kSpace}}</kbd></span><span>{{kBrake}}</span></div>
-    <div><span><kbd data-s="1">Esc</kbd></span><span>{{kPause}}</span></div>
+    <div><span><kbd data-s="1">W</kbd><kbd data-s="1">A</kbd><kbd data-s="1">S</kbd><kbd data-s="1">D</kbd></span>{{kWalk}}</div>
+    <div><span><kbd data-s="1">{{kClick}}</kbd></span>{{kAim}}</div>
+    <div><span><kbd data-s="1">1</kbd><kbd data-s="1">2</kbd><kbd data-s="1">3</kbd></span>{{kArms}}</div>
+    <div><span><kbd data-s="1">Shift</kbd></span>{{kRun}}</div>
+    <div><span><kbd data-s="1">F</kbd></span>{{kCar}}</div>
+    <div><span><kbd data-s="1">E</kbd></span>{{kUse}}</div>
+    <div><span><kbd data-s="1">T</kbd></span>{{kMail}}</div>
+    <div><span><kbd data-s="1">{{kSpace}}</kbd></span>{{kBrake}}</div>
+    <div><span><kbd data-s="1">Esc</kbd></span>{{kPause}}</div>
   </div>
-</section>
-
-<section class="wear"><div class="in">
-  <div><h2 class="c">{{wear}}</h2><p class="k">{{wearP}}</p><a class="btn" href="packs.html">{{wearGo}}</a></div>
-  <div class="row"><img src="{{root}}packs/badger-crime.png" alt=""><img src="{{root}}packs/badger-cyber.png" alt=""><img src="{{root}}packs/badger-knight.png" alt=""><img src="{{root}}packs/badger-odyssey.png" alt=""></div>
 </div></section>
 
-<section class="safe"><div class="in g">
-  <img src="{{root}}face-win.svg" alt="" data-s="4">
-  <div><h2 class="c">{{safe}}</h2>
+<section class="wear"><div class="in hd"><h2 class="c">{{wear}}</h2><a class="btn" href="packs.html">{{wearGo}}</a></div>
+  <div class="four"><div><img src="{{root}}home/outfit-crime.svg" data-s="2" loading="lazy" alt="{{crime}}"></div><div><img src="{{root}}home/outfit-cyber.svg" data-s="2" loading="lazy" alt="{{cyber}}"></div><div><img src="{{root}}home/outfit-knight.svg" data-s="2" loading="lazy" alt="{{knight}}"></div><div><img src="{{root}}home/outfit-odyssey.svg" data-s="2" loading="lazy" alt="{{odyssey}}"></div></div>
+</section>
+
+<section class="back-to"><div class="in">
+  <h2 class="c">{{safe}}</h2>
+  <div class="ba">
+    <div><div class="win" data-s="4"><img src="{{root}}home/after-{{shot}}.webp" width="1088" height="656" loading="lazy" alt="{{altBad}}"></div><p class="k">{{bad}}</p></div>
+    <div><div class="win" data-s="4"><img src="{{root}}home/before-{{shot}}.webp" width="1088" height="656" loading="lazy" alt="{{altGood}}"></div><p class="k">{{good}}</p></div>
+  </div>
   <dl>
-    <div><dt>{{s1}}</dt><dd class="k">{{s1p}}</dd></div>
     <div><dt>{{s2}}</dt><dd class="k">{{s2p}}</dd></div>
     <div><dt>{{s3}}</dt><dd class="k">{{s3p}}</dd></div>
     <div><dt>{{s4}}</dt><dd class="k">{{s4p}}</dd></div>
-  </dl></div>
+  </dl>
 </div></section>
 
-<section id="install" class="in">
-  <h2 class="c">{{inst}}</h2>
-  <ol>
-    <li><div><h3>{{i1}}</h3><p>{{i1p}}</p></div></li>
-    <li><div><h3>{{i2}}</h3><p>{{i2p}}</p></div></li>
-    <li><div><h3>{{i3}}</h3><p>{{i3p}}</p></div></li>
-    <li><div><h3>{{i4}}</h3><p>{{i4p}} <a href="play.html">{{instGo}}</a></p></div></li>
-  </ol>
-  <div class="get"><a class="btn go" id="dl" href="{{root}}browsiege-0.8.0.zip" download>{{dl}}</a><p>{{dlP}}</p></div>
-</section>
+<section class="get" id="install"><div class="in">
+  <div><h2 class="c">{{inst}}</h2>
+    <ol>
+      <li><b>{{i1}}</b><p>{{i1p}}</p></li>
+      <li><b>{{i2}}</b><p>{{i2p}}</p></li>
+      <li><b>{{i3}}</b><p>{{i3p}}</p></li>
+      <li><b>{{i4}}</b><p>{{i4p}} <a href="play.html">{{instGo}}</a></p></li>
+    </ol>
+    <a class="btn" id="dl" href="{{root}}browsiege-0.8.0.zip" download>{{dl}}</a><p class="note">{{dlP}}</p></div>
+  <img src="{{root}}home/front.svg" data-s="3" loading="lazy" alt="{{altBadger}}">
+</div></section>
 </main>
 
-<footer><div class="in bye"><div class="t"><h2 class="c" id="sum">{{sum0}}</h2><p>{{byeP}}</p><a class="btn" href="#top">{{byeGo}}</a></div><img src="{{root}}front.svg" alt="{{altBadger}}"></div>
-{{sitemap}}</footer>
+<footer>{{sitemap}}</footer>
 </div>
 <canvas id="war" aria-hidden="true"></canvas>
 <script type="application/json" id="words">{{words}}</script>
 <script src="{{root}}ui.js"></script>
-<script src="{{root}}siege.js"></script>
+<script src="{{root}}home.js"></script>
 </body>
 </html>
