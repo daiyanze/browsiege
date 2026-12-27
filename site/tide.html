@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>弹窗潮：打开网页就能玩 | Browsiege</title>
+<meta name="description" content="不用装插件，手机打开就能玩。一根拇指走位，武器自动开火，守住十波弹窗。">
+<meta property="og:title" content="弹窗潮：打开网页就能玩 | Browsiege">
+<meta property="og:description" content="不用装插件，手机打开就能玩。一根拇指走位，武器自动开火，守住十波弹窗。">
+<meta property="og:image" content="https://daiyanze.github.io/browsiege/og.png">
+<meta property="og:url" content="https://daiyanze.github.io/browsiege/tide.html">
+<meta property="og:locale" content="zh_CN">
+<link rel="canonical" href="https://daiyanze.github.io/browsiege/tide.html">
+<link rel="alternate" hreflang="zh-CN" href="https://daiyanze.github.io/browsiege/tide.html">
+<link rel="alternate" hreflang="en" href="https://daiyanze.github.io/browsiege/en/tide.html">
+<link rel="alternate" hreflang="fr" href="https://daiyanze.github.io/browsiege/fr/tide.html">
+<link rel="alternate" hreflang="de" href="https://daiyanze.github.io/browsiege/de/tide.html">
+<link rel="alternate" hreflang="pt-BR" href="https://daiyanze.github.io/browsiege/pt/tide.html">
+<link rel="alternate" hreflang="x-default" href="https://daiyanze.github.io/browsiege/en/tide.html">
+<script>(function(){if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;var l;try{l=localStorage.getItem('browsiege-lang')}catch(e){}if(!l){var a=navigator.languages||[navigator.language||''];for(var i=0;i<a.length&&!l;i++){var c=a[i].slice(0,2).toLowerCase();if(/^(zh|en|fr|de|pt)$/.test(c))l=c}l=l||'en'}if(/^(en|fr|de|pt)$/.test(l))location.replace(l+'/tide.html'+location.hash)})()</script>
+<script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
+<link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{height:100%;margin:0;overflow:hidden;background:#0b0f1a;touch-action:none;overscroll-behavior:none}
+iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#ffbdd6}
+</style>
+</head>
+<body>
+<iframe id="stage" src="tide-field.html" title="弹窗潮：打开网页就能玩 | Browsiege" allow="autoplay"></iframe>
+<script>{
+// The game needs a field of at least 520 by 860 to be fair, which is more than a phone has. So
+// the level gets a window of that size and is drawn smaller. In a wide window it stays upright.
+const stage = document.getElementById('stage');
+const fit = () => {
+  const w = innerWidth, h = innerHeight;
+  const k = Math.min(w / 520, h / 860);
+  const W = Math.round(Math.min(w / k, 660)), H = Math.round(h / k);
+  stage.style.cssText = `width:${W}px;height:${H}px;transform:translateX(${Math.max(0, (w - W * k) / 2)}px) scale(${k})`;
+};
+fit();
+addEventListener('resize', fit);
+}</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="{{htmlLang}}">
+<head>
+<meta charset="utf-8">
+<title>{{mTitle}}</title>
+<meta name="description" content="{{mDesc}}">
+<meta property="og:title" content="{{mTitle}}">
+<meta property="og:description" content="{{mDesc}}">
+<meta property="og:image" content="https://daiyanze.github.io/browsiege/og{{ogSuffix}}.png">
+{{head}}
+<link rel="icon" href="{{root}}icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{height:100%;margin:0;overflow:hidden;background:#0b0f1a;touch-action:none;overscroll-behavior:none}
+iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#ffbdd6}
+</style>
+</head>
+<body>
+<iframe id="stage" src="tide-field.html" title="{{mTitle}}" allow="autoplay"></iframe>
+<script>{
+// The game needs a field of at least 520 by 860 to be fair, which is more than a phone has. So
+// the level gets a window of that size and is drawn smaller. In a wide window it stays upright.
+const stage = document.getElementById('stage');
+const fit = () => {
+  const w = innerWidth, h = innerHeight;
+  const k = Math.min(w / 520, h / 860);
+  const W = Math.round(Math.min(w / k, 660)), H = Math.round(h / k);
+  stage.style.cssText = `width:${W}px;height:${H}px;transform:translateX(${Math.max(0, (w - W * k) / 2)}px) scale(${k})`;
+};
+fit();
+addEventListener('resize', fit);
+}</script>
+</body>
+</html>

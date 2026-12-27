@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Maré de pop-ups: jogue direto no navegador | Browsiege</title>
+<meta name="description" content="Nada para instalar, é só abrir no celular. Um polegar para andar, suas armas atiram sozinhas: segure dez ondas de pop-ups.">
+<meta property="og:title" content="Maré de pop-ups: jogue direto no navegador | Browsiege">
+<meta property="og:description" content="Nada para instalar, é só abrir no celular. Um polegar para andar, suas armas atiram sozinhas: segure dez ondas de pop-ups.">
+<meta property="og:image" content="https://daiyanze.github.io/browsiege/og-pt.png">
+<meta property="og:url" content="https://daiyanze.github.io/browsiege/pt/tide.html">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://daiyanze.github.io/browsiege/pt/tide.html">
+<link rel="alternate" hreflang="zh-CN" href="https://daiyanze.github.io/browsiege/tide.html">
+<link rel="alternate" hreflang="en" href="https://daiyanze.github.io/browsiege/en/tide.html">
+<link rel="alternate" hreflang="fr" href="https://daiyanze.github.io/browsiege/fr/tide.html">
+<link rel="alternate" hreflang="de" href="https://daiyanze.github.io/browsiege/de/tide.html">
+<link rel="alternate" hreflang="pt-BR" href="https://daiyanze.github.io/browsiege/pt/tide.html">
+<link rel="alternate" hreflang="x-default" href="https://daiyanze.github.io/browsiege/en/tide.html">
+<script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
+<link rel="icon" href="../icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{height:100%;margin:0;overflow:hidden;background:#0b0f1a;touch-action:none;overscroll-behavior:none}
+iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#ffbdd6}
+</style>
+</head>
+<body>
+<iframe id="stage" src="tide-field.html" title="Maré de pop-ups: jogue direto no navegador | Browsiege" allow="autoplay"></iframe>
+<script>{
+// The game needs a field of at least 520 by 860 to be fair, which is more than a phone has. So
+// the level gets a window of that size and is drawn smaller. In a wide window it stays upright.
+const stage = document.getElementById('stage');
+const fit = () => {
+  const w = innerWidth, h = innerHeight;
+  const k = Math.min(w / 520, h / 860);
+  const W = Math.round(Math.min(w / k, 660)), H = Math.round(h / k);
+  stage.style.cssText = `width:${W}px;height:${H}px;transform:translateX(${Math.max(0, (w - W * k) / 2)}px) scale(${k})`;
+};
+fit();
+addEventListener('resize', fit);
+}</script>
+</body>
+</html>
