@@ -12,10 +12,18 @@ const LANGS = [
   { code: 'de', dir: 'de/', html: 'de', og: 'de_DE', name: 'Deutsch', h1em: 4.55, p1em: 3.55, g1em: 3.7, o1em: 4.05, sEm: 6.9, nEm: 6.3, cEm: 5.4 },
   { code: 'pt', dir: 'pt/', html: 'pt-BR', og: 'pt_BR', name: 'Português', h1em: 4.7, p1em: 2.8, g1em: 3.05, o1em: 3.6, sEm: 8.3, nEm: 6.2, cEm: 6.8 },
 ];
-const PAGES = { 'index.html': '', ...Object.fromEntries(['games.html', 'mods.html', 'packs.html', 'level-daily.html', 'level-sale.html', 'level-inbox.html', 'tide.html', 'tide-field.html'].map((f) => [f, f])) };
+const PAGES = { 'index.html': '', ...Object.fromEntries(['games.html', 'mods.html', 'mod.html', 'packs.html', 'level-daily.html', 'level-sale.html', 'level-inbox.html', 'tide.html', 'tide-field.html', 'tide-wide.html'].map((f) => [f, f])) };
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const keys = Object.keys(JSON.parse(read('i18n/zh.json')));
+
+// The mods that can be played, as the game repository builds them: BROWSIEGE_MODS = [...];
+const MODS = JSON.parse(read('site/play/mods.js').match(/BROWSIEGE_MODS = (.*);/s)[1]);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const modCards = (text, code, root) => MODS.map((m) => {
+  const name = esc(m.name[code]);
+  return `<li><a href="mod.html#${m.id}"><span class="win"><img src="${root}mods/${m.id}-${code}.webp" width="1080" height="608" loading="lazy" alt="${text.oPlayA.replace('{name}', name)}"></span><h3>${name}</h3><p>${esc(m.about[code])}</p></a></li>`;
+}).join('');
 
 // Runs before the first paint, so the theme never flashes.
 const THEME = `<script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>`;
@@ -39,7 +47,7 @@ const siteNav = (text, file, root, langLinks) => {
   const packs = link('packs.html', text.navPacks);
   const install = link(`${home}#install`, text.navInst);
   const onPacks = (id, label) => link(`${file === 'packs.html' ? '' : 'packs.html'}#${id}`, label);
-  const mods = [link('mods.html', text.oAll), packs, onPacks('make', text.navMake)];
+  const mods = [link('mods.html', text.oAll), link(`${file === 'mods.html' ? '' : 'mods.html'}#play`, text.oPlay), packs, onPacks('make', text.navMake)];
   const drop = (label, items, files) => `<details class="drop"><summary${files.includes(file) ? ' class="here"' : ''}>${label}</summary><div>${items.join('')}</div></details>`;
   const column = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
   return {
@@ -48,7 +56,7 @@ const siteNav = (text, file, root, langLinks) => {
     sitemap: `<nav class="map-all in" aria-label="${text.navSite}">${[
       [homeLink, link(`${home}#city`, text.city), link(`${home}#tide`, text.gTide), link(`${home}#play`, text.navPlay), install],
       games,
-      [mods[0], packs, onPacks('skins', text.skins), onPacks('stickers', text.stickers), onPacks('walls', text.walls), onPacks('make', text.navMake)],
+      [mods[0], mods[1], packs, onPacks('skins', text.skins), onPacks('stickers', text.stickers), onPacks('walls', text.walls), onPacks('make', text.navMake)],
       [`<b>${text.navLangs}</b>`, ...langLinks],
     ].map(column).join('')}</nav>`,
   };
@@ -86,6 +94,7 @@ for (const lang of LANGS) {
         THEME,
       ].join('\n'),
       tools: `<div class="tools"><details class="drop langs"><summary aria-label="${text.lang}: ${lang.name}">${lang.name}</summary><div>${links.join('')}</div></details><button id="theme" type="button" aria-label="${text.dark}" title="${text.dark}"></button></div>`,
+      modCards: modCards(text, lang.code, root),
       ...siteNav(text, file, root, links),
       ...titleLines(text, 'pH1'),
       ...titleLines(text, 'gH1'),

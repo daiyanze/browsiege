@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Pop-up-Flut: direkt im Browser spielen | Browsiege</title>
-<meta name="description" content="Nichts installieren, einfach auf dem Handy öffnen. Ein Daumen steuert, deine Waffen feuern von selbst: Halte zehn Wellen Pop-ups auf.">
+<meta name="description" content="Nichts installieren, einfach am Handy oder Computer öffnen. Du steuerst, deine Waffen feuern von selbst: Halte zehn Wellen Pop-ups auf.">
 <meta property="og:title" content="Pop-up-Flut: direkt im Browser spielen | Browsiege">
-<meta property="og:description" content="Nichts installieren, einfach auf dem Handy öffnen. Ein Daumen steuert, deine Waffen feuern von selbst: Halte zehn Wellen Pop-ups auf.">
+<meta property="og:description" content="Nichts installieren, einfach am Handy oder Computer öffnen. Du steuerst, deine Waffen feuern von selbst: Halte zehn Wellen Pop-ups auf.">
 <meta property="og:image" content="https://daiyanze.github.io/browsiege/og-de.png">
 <meta property="og:url" content="https://daiyanze.github.io/browsiege/de/tide.html">
 <meta property="og:locale" content="de_DE">
@@ -25,19 +25,27 @@ iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#
 </style>
 </head>
 <body>
-<iframe id="stage" src="tide-field.html" title="Pop-up-Flut: direkt im Browser spielen | Browsiege" allow="autoplay"></iframe>
+<iframe id="stage" title="Pop-up-Flut: direkt im Browser spielen | Browsiege" allow="autoplay"></iframe>
 <script>{
-// The game needs a field of at least 520 by 860 to be fair, which is more than a phone has. So
-// the level gets a window of that size and is drawn smaller. In a wide window it stays upright.
+// The game needs a fair field, which a phone does not have: at least 520 by 860 upright, or 1100
+// by 680 wide. So the level gets a window of that size and is drawn smaller. A computer with a
+// mouse gets the wide level, everyone else the upright one.
 const stage = document.getElementById('stage');
+const touch = !matchMedia('(hover:hover) and (pointer:fine)').matches || innerWidth < innerHeight;
 const fit = () => {
   const w = innerWidth, h = innerHeight;
-  const k = Math.min(w / 520, h / 860);
-  const W = Math.round(Math.min(w / k, 660)), H = Math.round(h / k);
+  const k = touch ? Math.min(w / 520, h / 860) : Math.max(Math.min(1, w / 1100, h / 680), w / 1900);
+  const W = Math.round(touch ? Math.min(w / k, 660) : w / k), H = Math.round(h / k);
   stage.style.cssText = `width:${W}px;height:${H}px;transform:translateX(${Math.max(0, (w - W * k) / 2)}px) scale(${k})`;
 };
 fit();
 addEventListener('resize', fit);
+stage.src = touch ? 'tide-field.html' : 'tide-wide.html';
+// Keys go to the frame that has the focus.
+if (!touch) {
+  stage.onload = () => stage.focus();
+  addEventListener('focus', () => stage.focus());
+}
 }</script>
 </body>
 </html>

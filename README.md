@@ -27,7 +27,9 @@
 
 - `games.html` 是我们做的游戏库，一个游戏一段，关卡列在各自的游戏下面。触屏设备上，能直接玩的弹窗潮排在最前。加一个游戏：在 `templates/games.html` 加一段，在 `siteNav` 的 `games` 里加链接。
 - 旧的关卡大厅 `play.html` 由 `build.mjs` 生成跳转页，指向 `games.html`。
-- `mods.html` 是用户能改的内容。美术包已经能用；改数值和写代码的 Mod 还没做，标着“正在做”，页上的数值表只是示意。开放仓库建好后，在“谁都能提交”那里放入口。
+- `mods.html` 是用户能改的内容。“点开就玩”的卡片由 `build.mjs` 按 `site/play/mods.js` 生成，点了去 `mod.html#<编号>`。不带编号的 `mod.html` 用来打开自己的 Mod 文件。开放仓库建好后，在“谁都能提交”那里放入口。
+- `site/play/arcade.js` 和 `mods.js` 由私有的游戏仓库用 `node build.mjs --web` 生成。游戏和 Mod 跑在 `sandbox="allow-scripts"` 的框里，不能联网，也读不到网站的存储。`play()` 会给所在页面加 `frame-src 'none'`，所以 `mod.html` 里不要再嵌别的框。
+- 加一个 Mod：在游戏仓库的 `mods/` 加好并构建，复制 `arcade.js`、`mods.js`，再放五张 1080×608 的截图 `site/mods/<编号>-<语言>.webp`。`site/mods/` 里还有样例的源文件和接口说明 `browsiege-mod.d.ts`，给写 Mod 的人看。
 
 ## 关卡
 
@@ -40,12 +42,12 @@
 - `site/play/<关卡>-<语言>.webp` 是 Games 页用的游戏截图，1088×656。
 - 弹窗潮要插件 0.6.0 或更新版本，网站提供的 zip 不能比这个旧。
 
-## 手机版弹窗潮
+## 免安装版弹窗潮
 
-`tide.html` 不用装插件，打开就能玩，主要给手机用。它把关卡 `tide-field.html` 放进至少 520×860 的窗口再缩小显示。
+`tide.html` 不用装插件，打开就能玩。手机用竖屏关卡 `tide-field.html`，电脑用宽屏关卡 `tide-wide.html`（`<html data-keys>`，W A S D 走位），放进至少 520×860 或 1100×680 的窗口再缩小显示。
 
 - `site/play/tide.js` 是游戏，由私有的游戏仓库用 `node build.mjs --web` 生成（`dist-web/game.js`），只放压缩后的文件，不放源码和 source map。
-- 关卡的摆法和其他弹窗潮关一样，单位是窗口宽度的 1% 和操作区以上高度的 1%。`<html data-hall>` 写游戏里“回到关卡大厅”去的地址。
+- 关卡的摆法和其他弹窗潮关一样，单位是窗口宽度的 1% 和操作区以上高度的 1%。`<html data-hall>` 写游戏里“返回列表”去的地址。
 - `site/play/phone-<语言>.webp` 是 Games 页用的手机截图，780×1328。
 
 ## 其他
