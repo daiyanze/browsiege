@@ -1,4 +1,4 @@
-/* The poster look, shared by the home page, the level hall and the art packs: one flat colour per section.
+/* The poster look, shared by the home page, the games, the mods and the art packs: one flat colour per section.
    Loaded after style.css, which has the header, buttons and footer. */
 @font-face{font-family:Poster;src:url(home/smiley-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0152-0153,U+2013-2014,U+2018-201E,U+2026;font-display:swap}
 @font-face{font-family:Poster;src:url(home/smiley.woff2) format("woff2");unicode-range:U+2E80-FFFF;font-display:swap}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="{{htmlLang}}" style="--o1em:{{o1em}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{oTitle}}</title>
+<meta name="description" content="{{oDesc}}">
+<meta property="og:title" content="{{oTitle}}">
+<meta property="og:description" content="{{oDesc}}">
+<meta property="og:image" content="https://daiyanze.github.io/browsiege/og{{ogSuffix}}.png">
+{{head}}
+<link rel="icon" href="{{root}}icon.png">
+<link rel="stylesheet" href="{{root}}style.css">
+<link rel="stylesheet" href="{{root}}poster.css">
+<link rel="stylesheet" href="{{root}}mods.css">
+</head>
+<body>
+<div id="page">
+<header><div class="in">
+  <a class="logo" href="./"><img src="{{root}}icon.png" alt="">Browsiege</a>
+  {{nav}}
+  <div class="ban"><span>{{level}}</span><span id="lv" role="img" aria-label="{{level}} 0"><i></i><i></i><i></i><i></i><i></i></span><button id="fix" type="button" disabled>{{fix}}</button></div>
+  {{tools}}
+  {{menu}}
+</div></header>
+
+<main>
+<section class="hero"><div class="in">
+  <div class="say"><h1 aria-label="{{oH1Text}}">{{oH1Lines}}</h1><p class="k">{{oIntro}}</p><p class="tip"><span class="k">{{tip}}</span> <span class="k keys-tip">{{tipKeys}}</span></p><i class="spot"></i></div>
+  <div class="crew" aria-hidden="true"><img src="{{root}}home/outfit-crime.svg" data-s="2" data-first width="500" height="644" alt=""><img src="{{root}}home/outfit-cyber.svg" data-s="2" width="500" height="644" alt=""><img src="{{root}}home/outfit-knight.svg" data-s="2" width="500" height="644" alt=""><img src="{{root}}home/outfit-odyssey.svg" data-s="2" width="500" height="644" alt=""></div>
+</div></section>
+
+<section id="art" class="kind k1"><div class="in">
+  <div><p class="state on">{{oNow}}</p><h2 class="c">{{oArt}}</h2><p class="k">{{oArtP}}</p>
+    <div class="go"><a class="btn" href="packs.html">{{wearGo}}</a><a class="btn ghost" href="{{root}}packs/browsiege-template.zip" download>{{makeGo}}</a></div></div>
+  <div class="four"><canvas data-sheet="{{root}}packs/badger-crime.png" width="58" height="68" role="img" aria-label="{{aCrime}}"></canvas><canvas data-sheet="{{root}}packs/badger-cyber.png" width="58" height="68" role="img" aria-label="{{aCyber}}"></canvas><canvas data-sheet="{{root}}packs/badger-knight.png" width="58" height="68" role="img" aria-label="{{aKnight}}"></canvas><canvas data-sheet="{{root}}packs/badger-odyssey.png" width="58" height="68" role="img" aria-label="{{aOdyssey}}"></canvas></div>
+</div></section>
+
+<section id="numbers" class="kind k2"><div class="in">
+  <div><p class="state">{{oSoon}}</p><h2 class="c">{{oNum}}</h2><p class="k">{{oNumP}}</p></div>
+  <figure><div class="win" data-s="4"><table><tr><td>{{oN1}}</td><td><s>92</s></td><td>30</td></tr><tr><td>{{oN2}}</td><td><s>20</s></td><td>200</td></tr><tr><td>{{oN3}}</td><td><s>24</s></td><td>240</td></tr></table></div><figcaption>{{oNumA}}</figcaption></figure>
+</div></section>
+
+<section id="code" class="kind k3"><div class="in">
+  <div><p class="state">{{oSoon}}</p><h2 class="c">{{oCode}}</h2><p class="k">{{oCodeP}}</p></div>
+  <dl><div><dt>{{oC1}}</dt><dd class="k">{{oC1p}}</dd></div><div><dt>{{oC2}}</dt><dd class="k">{{oC2p}}</dd></div><div><dt>{{oC3}}</dt><dd class="k">{{oC3p}}</dd></div></dl>
+</div></section>
+</main>
+
+<footer>{{sitemap}}
+<p class="in fine">{{lic}}</p></footer>
+</div>
+<canvas id="war" aria-hidden="true"></canvas>
+<script type="application/json" id="words">{{words}}</script>
+<script src="{{root}}ui.js"></script>
+<script src="{{root}}poster.js"></script>
+<script src="{{root}}packs.js"></script>
+</body>
+</html>

@@ -1,91 +1,11 @@
 <!DOCTYPE html>
-<html lang="de" style="--g1em:3.7">
+<html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Browsiege-Level: Webseiten zum Draufhauen</title>
-<meta name="description" content="Drei Webseiten, eigens für Browsiege gebaut: eine Stadt zum Durchfahren und zwei Arenen für die Pop-up-Flut.">
-<meta property="og:title" content="Browsiege-Level: Webseiten zum Draufhauen">
-<meta property="og:description" content="Drei Webseiten, eigens für Browsiege gebaut: eine Stadt zum Durchfahren und zwei Arenen für die Pop-up-Flut.">
-<meta property="og:image" content="https://daiyanze.github.io/browsiege/og-de.png">
-<meta property="og:url" content="https://daiyanze.github.io/browsiege/de/play.html">
-<meta property="og:locale" content="de_DE">
-<link rel="canonical" href="https://daiyanze.github.io/browsiege/de/play.html">
-<link rel="alternate" hreflang="zh-CN" href="https://daiyanze.github.io/browsiege/play.html">
-<link rel="alternate" hreflang="en" href="https://daiyanze.github.io/browsiege/en/play.html">
-<link rel="alternate" hreflang="fr" href="https://daiyanze.github.io/browsiege/fr/play.html">
-<link rel="alternate" hreflang="de" href="https://daiyanze.github.io/browsiege/de/play.html">
-<link rel="alternate" hreflang="pt-BR" href="https://daiyanze.github.io/browsiege/pt/play.html">
-<link rel="alternate" hreflang="x-default" href="https://daiyanze.github.io/browsiege/en/play.html">
-<script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
-<link rel="icon" href="../icon.png">
-<link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="../poster.css">
-<link rel="stylesheet" href="../play.css">
+<title>Browsiege</title>
+<link rel="canonical" href="https://daiyanze.github.io/browsiege/de/games.html">
+<script>location.replace('games.html' + location.hash)</script>
+<meta http-equiv="refresh" content="0;url=games.html">
 </head>
-<body>
-<div id="page">
-<header><div class="in">
-  <a class="logo" href="./"><img src="../icon.png" alt="">Browsiege</a>
-  <nav class="site" aria-label="Seitennavigation"><a href="./">Start</a><details class="drop"><summary class="here">Level</summary><div><a href="play.html" aria-current="page">Alle Level</a><a href="level-daily.html">Tagesblatt</a><a href="level-sale.html">Nachtverkauf</a><a href="level-inbox.html">Posteingang</a><a href="tide.html">Pop-up-Flut fürs Handy</a></div></details><a href="packs.html">Grafikpakete</a><a href="./#install">Installieren</a></nav>
-  <div class="ban"><span>Bannstufe</span><span id="lv" role="img" aria-label="Bannstufe 0"><i></i><i></i><i></i><i></i><i></i></span><button id="fix" type="button" disabled>Reparieren</button></div>
-  <div class="tools"><details class="drop langs"><summary aria-label="Sprache: Deutsch">Deutsch</summary><div><a href="../play.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/play.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/play.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/play.html" lang="de" hreflang="de" data-lang="de" aria-current="true">Deutsch</a><a href="../pt/play.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></details><button id="theme" type="button" aria-label="Dunkelmodus" title="Dunkelmodus"></button></div>
-  <details class="drop menu"><summary aria-label="Menü"></summary><div><a href="./">Start</a><a href="play.html" aria-current="page">Alle Level</a><div class="sub"><a href="level-daily.html">Tagesblatt</a><a href="level-sale.html">Nachtverkauf</a><a href="level-inbox.html">Posteingang</a><a href="tide.html">Pop-up-Flut fürs Handy</a></div><a href="packs.html">Grafikpakete</a><a href="./#install">Installieren</a><div class="row"><a href="../play.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/play.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/play.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/play.html" lang="de" hreflang="de" data-lang="de" aria-current="true">Deutsch</a><a href="../pt/play.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></div></details>
-</div></header>
-
-<main>
-<section class="hero"><div class="in">
-  <div class="say"><h1 aria-label="Such aus. Hau drauf."><span aria-hidden="true">Such aus.</span><span aria-hidden="true">Hau drauf.</span></h1><p class="k">Manche Webseiten sind zu leer, andere so voll, dass du kaum durchkommst. Diese drei sind zum Spielen gemacht: breite Straßen, genug Deckung und viel zu viel Werbung.</p><p class="tip"><span class="k">Auch diese Seite geht kaputt: Klick an, was du zerlegen willst.</span> <span class="k keys-tip">WASD zum Laufen, Leertaste zum Zuschlagen.</span></p></div>
-  <div class="pile" aria-hidden="true">
-    <div class="win w1" data-s="2"><img src="../play/inbox-de.webp" width="1088" height="656" alt=""></div>
-    <div class="win w2" data-s="2"><img src="../play/sale-de.webp" width="1088" height="656" alt=""></div>
-    <div class="win w3" data-s="2" data-first><img src="../play/daily-de.webp" width="1088" height="656" alt=""></div>
-    <i class="spot"></i>
-  </div>
-</div></section>
-
-<section id="phone" class="mode l4"><div class="in">
-  <div><h2 class="c">Pop-up-Flut</h2><p class="k">Nichts installieren, einfach auf dem Handy öffnen. Halten und ziehen zum Laufen, deine Waffen feuern von selbst, und zwischen den Wellen wählst du Waffen und Upgrades.</p>
-    <dl><dt>Steuerung</dt><dd>Ein Daumen, Handy hochkant</dd><dt>Karte</dt><dd>Nachtverkauf im Hochformat, zehn Wellen</dd></dl>
-    <a class="btn" href="tide.html">Jetzt spielen</a></div>
-  <div class="tel" data-s="4"><img src="../play/phone-de.webp" width="780" height="1328" loading="lazy" alt="Im Spiel: Pop-up-Flut auf dem Handy, unten der Daumenstick"></div>
-</div></section>
-
-<section id="city" class="mode l1"><div class="in">
-  <div><h2 class="c">Tagesblatt</h2><p class="k">Eine Morgenzeitung, die alles druckt. Breite Straßen zum Rasen, eine Anzeigenseite mit Schlägern davor und ganz unten ein Tresor.</p>
-    <dl><dt>Modus</dt><dd>Stadt</dd><dt>Karte</dt><dd>Vier Bildschirme lang, fünf Gang-Gebiete, drei Tresore</dd></dl>
-    <a class="btn" href="level-daily.html">Level spielen</a></div>
-  <div class="win" data-s="4"><video src="../home/city-de.mp4" poster="../home/city-de.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="Spielszene: der Dachs auf den Straßen vom Tagesblatt"></video></div>
-</div></section>
-
-<section id="tide" class="mode l2 flip"><div class="in">
-  <div class="win" data-s="4"><video src="../home/tide-de.mp4" poster="../home/tide-de.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="Spielszene: der Dachs gegen Pop-ups im Nachtverkauf"></video></div>
-  <div><h2 class="c">Nachtverkauf</h2><p class="k">Die letzten drei Minuten im Ausverkauf. In der Mitte ist Platz, sechs Produkte ringsum geben Deckung. Gut für die erste Pop-up-Flut.</p>
-    <dl><dt>Modus</dt><dd>Pop-up-Flut</dd><dt>Karte</dt><dd>Ein Bildschirm, zwei Pop-up-Ausgänge</dd></dl>
-    <a class="btn" href="level-sale.html">Level spielen</a></div>
-</div></section>
-
-<section id="inbox" class="mode l3"><div class="in">
-  <div><h2 class="c">Posteingang</h2><p class="k">Die Zahl der Ungelesenen sinkt nie. Wenig Deckung, und aus allen vier Ecken kommen Pop-ups. Überleg dir, welchen Ausgang du zuerst schließt.</p>
-    <dl><dt>Modus</dt><dd>Pop-up-Flut</dd><dt>Karte</dt><dd>Ein Bildschirm, vier Pop-up-Ausgänge, schwerer</dd></dl>
-    <a class="btn" href="level-inbox.html">Level spielen</a></div>
-  <div class="win" data-s="4"><img src="../play/inbox-de.webp" width="1088" height="656" loading="lazy" alt="Spielszene: der Dachs gegen Pop-ups im Posteingang"></div>
-</div></section>
-
-<section id="start" class="how"><div class="in">
-  <h2 class="c">So geht’s los</h2>
-  <ol class="steps"><li><span class="k">Installiere zuerst Browsiege. Die Pop-up-Flut braucht Version 0.6.0 oder neuer.</span></li><li><span class="k">Öffne ein Level und klick in der Symbolleiste auf den Honigdachs.</span></li><li><span class="k">Die Stadt startet sofort. Für die Pop-up-Flut drückst du Esc und dann B.</span></li></ol>
-  <a class="btn" href="./#install">Spiel holen</a>
-  <p class="tip">Die Pop-up-Flut gibt es fürs Handy, ganz ohne Installation. Für die anderen Level brauchst du einen Computer, und ein großes Fenster ist bequemer.</p>
-</div></section>
-</main>
-
-<footer><nav class="map-all in" aria-label="Seitennavigation"><ul><li><a href="./">Start</a></li><li><a href="./#city">Reiß die Stadt ab</a></li><li><a href="./#tide">Pop-up-Flut</a></li><li><a href="./#play">Steuerung</a></li><li><a href="./#install">Installieren</a></li></ul><ul><li><a href="play.html" aria-current="page">Alle Level</a></li><li><a href="level-daily.html">Tagesblatt</a></li><li><a href="level-sale.html">Nachtverkauf</a></li><li><a href="level-inbox.html">Posteingang</a></li><li><a href="tide.html">Pop-up-Flut fürs Handy</a></li></ul><ul><li><a href="packs.html">Grafikpakete</a></li><li><a href="packs.html#skins">Outfits</a></li><li><a href="packs.html#stickers">Sticker</a></li><li><a href="packs.html#walls">Hintergründe</a></li><li><a href="packs.html#make">Selbst zeichnen</a></li></ul><ul><li><b>Sprachen</b></li><li><a href="../play.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a></li><li><a href="../en/play.html" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="../fr/play.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../de/play.html" lang="de" hreflang="de" data-lang="de" aria-current="true">Deutsch</a></li><li><a href="../pt/play.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></li></ul></nav>
-<p class="in fine">Alle drei Seiten sind erfunden. Zu kaufen gibt es nichts, und glaub bloß nicht den Nachrichten.</p></footer>
-</div>
-<canvas id="war" aria-hidden="true"></canvas>
-<script type="application/json" id="words">{"level":"Bannstufe","shouts":["Stehen bleiben!","Letzte Warnung!","Du wurdest gemeldet","Hiergeblieben!"]}</script>
-<script src="../ui.js"></script>
-<script src="../poster.js"></script>
-</body>
+<body><a href="games.html">Browsiege</a></body>
 </html>

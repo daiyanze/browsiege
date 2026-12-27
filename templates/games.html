@@ -12,7 +12,7 @@
 <link rel="icon" href="{{root}}icon.png">
 <link rel="stylesheet" href="{{root}}style.css">
 <link rel="stylesheet" href="{{root}}poster.css">
-<link rel="stylesheet" href="{{root}}play.css">
+<link rel="stylesheet" href="{{root}}games.css">
 </head>
 <body>
 <div id="page">
@@ -24,7 +24,7 @@
   {{menu}}
 </div></header>
 
-<main>
+<main class="shelf">
 <section class="hero"><div class="in">
   <div class="say"><h1 aria-label="{{gH1Text}}">{{gH1Lines}}</h1><p class="k">{{gIntro}}</p><p class="tip"><span class="k">{{tip}}</span> <span class="k keys-tip">{{tipKeys}}</span></p></div>
   <div class="pile" aria-hidden="true">
@@ -35,33 +35,27 @@
   </div>
 </div></section>
 
-<section id="phone" class="mode l4"><div class="in">
-  <div><h2 class="c">{{gTide}}</h2><p class="k">{{mP}}</p>
-    <dl><dt>{{mCtl}}</dt><dd>{{mHow}}</dd><dt>{{gSize}}</dt><dd>{{mMap}}</dd></dl>
-    <a class="btn" href="tide.html">{{mGo}}</a></div>
-  <div class="tel" data-s="4"><img src="{{root}}play/phone-{{shot}}.webp" width="780" height="1328" loading="lazy" alt="{{mA}}"></div>
-</div></section>
+<section id="city" class="mode game g1"><div class="in">
+  <div><h2 class="c">{{city}}</h2><p class="k">{{cityP}}</p>
+    <dl><dt>{{gWhere}}</dt><dd>{{gWherePc}}</dd><dt>{{gBegin}}</dt><dd>{{gBeginPc}}</dd></dl>
+    <a class="btn" href="./#install">{{getGame}}</a></div>
+  <div class="win" data-s="4"><video src="{{root}}home/city-{{shot}}.mp4" poster="{{root}}home/city-{{shot}}.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="{{altCity}}"></video></div>
+</div>
+<div class="in lv"><h3>{{gLv}}</h3><ul>
+  <li><a href="level-daily.html"><span class="win"><img src="{{root}}play/daily-{{shot}}.webp" width="1088" height="656" loading="lazy" alt="{{gCityA}}"></span><b>{{cName}}</b></a><p>{{gCityP}}</p></li>
+</ul></div></section>
 
-<section id="city" class="mode l1"><div class="in">
-  <div><h2 class="c">{{cName}}</h2><p class="k">{{gCityP}}</p>
-    <dl><dt>{{gMode}}</dt><dd>{{gCity}}</dd><dt>{{gSize}}</dt><dd>{{gCityS}}</dd></dl>
-    <a class="btn" href="level-daily.html">{{gGo}}</a></div>
-  <div class="win" data-s="4"><video src="{{root}}home/city-{{shot}}.mp4" poster="{{root}}home/city-{{shot}}.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="{{gCityA}}"></video></div>
-</div></section>
-
-<section id="tide" class="mode l2 flip"><div class="in">
-  <div class="win" data-s="4"><video src="{{root}}home/tide-{{shot}}.mp4" poster="{{root}}home/tide-{{shot}}.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="{{gSaleA}}"></video></div>
-  <div><h2 class="c">{{sName}}</h2><p class="k">{{gSaleP}}</p>
-    <dl><dt>{{gMode}}</dt><dd>{{gTide}}</dd><dt>{{gSize}}</dt><dd>{{gSaleS}}</dd></dl>
-    <a class="btn" href="level-sale.html">{{gGo}}</a></div>
-</div></section>
-
-<section id="inbox" class="mode l3"><div class="in">
-  <div><h2 class="c">{{nName}}</h2><p class="k">{{gInboxP}}</p>
-    <dl><dt>{{gMode}}</dt><dd>{{gTide}}</dd><dt>{{gSize}}</dt><dd>{{gInboxS}}</dd></dl>
-    <a class="btn" href="level-inbox.html">{{gGo}}</a></div>
-  <div class="win" data-s="4"><img src="{{root}}play/inbox-{{shot}}.webp" width="1088" height="656" loading="lazy" alt="{{gInboxA}}"></div>
-</div></section>
+<section id="tide" class="mode game g2"><div class="in">
+  <div><h2 class="c">{{gTide}}</h2><p class="k">{{tideP}}</p>
+    <dl><dt>{{gWhere}}</dt><dd>{{gWhereTide}}</dd><dt>{{gBegin}}</dt><dd>{{gBeginTide}}</dd></dl>
+    <div class="go"><a class="btn" href="tide.html">{{gPhone}}</a><a class="btn ghost" href="./#install">{{gPc}}</a></div></div>
+  <div class="duo"><div class="win" data-s="4"><video src="{{root}}home/tide-{{shot}}.mp4" poster="{{root}}home/tide-{{shot}}.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="{{altTide}}"></video></div>
+  <div class="tel" data-s="3"><img src="{{root}}play/phone-{{shot}}.webp" width="780" height="1328" loading="lazy" alt="{{mA}}"></div></div>
+</div>
+<div class="in lv"><h3>{{gLv}}</h3><ul>
+  <li><a href="level-sale.html"><span class="win"><img src="{{root}}play/sale-{{shot}}.webp" width="1088" height="656" loading="lazy" alt="{{gSaleA}}"></span><b>{{sName}}</b></a><p>{{gSaleP}}</p></li>
+  <li><a href="level-inbox.html"><span class="win"><img src="{{root}}play/inbox-{{shot}}.webp" width="1088" height="656" loading="lazy" alt="{{gInboxA}}"></span><b>{{nName}}</b></a><p>{{gInboxP}}</p></li>
+</ul></div></section>
 
 <section id="start" class="how"><div class="in">
   <h2 class="c">{{gHow}}</h2>

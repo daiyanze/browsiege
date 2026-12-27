@@ -1,0 +1,35 @@
+/* The mods. The poster look itself is in poster.css. */
+:root{--top:#5b3fd6;--bar:#4730ad}
+:root[data-theme=dark]{--top:#30207a;--bar:#241760}
+.hero{background:var(--top);color:#fff;overflow:hidden}
+.hero .in{position:relative;display:grid;grid-template-rows:auto 1fr;min-height:clamp(640px,100svh,980px);padding-top:110px}
+.say{position:relative}
+h1{font-size:min(62vw/var(--o1em),17vw,max(112px,19svh),230px);line-height:.94}h1>span{display:block;white-space:nowrap}
+.say p{font-size:19px;margin-top:22px;max-width:34em}.say .tip{font-weight:700;margin-top:10px}
+.spot{position:absolute;right:6%;top:42%;width:12%;height:1px}
+.crew{display:grid;grid-template-columns:repeat(4,1fr);align-self:end;margin-top:20px}
+.crew img{display:block;width:112%;margin-left:-6%;height:clamp(200px,37svh,430px);object-fit:cover;object-position:50% 0}
+
+.kind{padding-block:clamp(64px,9vw,150px);overflow:hidden}
+.kind .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,100px);align-items:center}
+.kind .k{font-size:19px;margin-top:22px}
+.k1{background:var(--l2);color:var(--l2-ink)}.k2{background:var(--city);color:#fff}.k3{background:var(--ctl)}
+.state{display:inline-block;margin:0 0 20px;padding:5px 14px;border:2px solid currentColor;font-weight:700;font-size:16px}
+.state.on{background:var(--dark);border-color:var(--dark);color:#fff}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+main .ghost{background:none;border-color:currentColor;color:inherit}
+canvas[data-sheet]{display:block;width:100%;max-width:232px;margin-inline:auto;image-rendering:pixelated;cursor:pointer}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px)}
+/* The numbers of a mod, old and new. */
+.kind figure{margin:0}.k2 .win{rotate:2deg;color:#1d1a24}
+.k2 table{width:100%;border-collapse:collapse;font-size:clamp(18px,1.7vw,24px)}
+.k2 td{padding:.9em .8em;border-top:2px solid #1d1a2420;font-variant-numeric:tabular-nums}.k2 tr:first-child td{border:0}
+.k2 td+td{text-align:right}.k2 s{color:#6b6772}
+.k2 td:last-child{font:400 2em/1 Poster,sans-serif;color:#0b57ff}
+figcaption{margin-top:44px;font-size:16px}
+.k3 dl{margin:0;display:grid;gap:32px}
+.k3 dt{font:400 clamp(30px,3vw,46px)/1.05 Poster,system-ui,sans-serif}.k3 dd{margin:0}.k3 dd.k{margin-top:10px;max-width:28em}
+@media(hover:none){.keys-tip{display:none}}
+@media(max-width:800px){.kind .in{grid-template-columns:1fr}h1{font-size:min(84vw/var(--o1em),26vw)}
+ .hero .in{min-height:0;padding-top:92px}.say .tip{padding-right:110px;min-height:110px}.spot{top:auto;bottom:-26px;right:10px;width:80px}
+ .crew{grid-template-columns:1fr 1fr;row-gap:0}.crew img{height:58vw}.crew img:nth-child(n+3){display:none}}
