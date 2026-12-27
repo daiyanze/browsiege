@@ -36,5 +36,5 @@
 
 - `siege.js` 是砸页面的效果。想让一个元素能砸，加 `data-s="次数"`。正文加 `class="k"`（按句拆），标题加 `class="c"`（按字拆）。
 - `packs.html` 是美术包页，下载文件和预览图在 `site/packs/`。每套换装是一个 zip 和一张 16 帧横排预览图，由游戏源码里的 `make-packs.mjs` 和 `tools/skins/` 生成。插件设置页会链接到这一页，别改文件名。
-- 发新版插件时，替换 zip，并改 `templates/index.html` 和五个 json 里的文件名和大小。上架 Chrome 商店后，把下载按钮换成商店链接，再精简安装步骤。游戏支持其他语言后，删掉各 json 里的 `note`。
+- 发新版插件时，替换 zip，并改 `templates/index.html` 和五个 json 里的文件名和大小。上架 Chrome 商店后，把下载按钮换成商店链接，再精简安装步骤。
 - 换域名时，改 `build.mjs` 里的 `BASE` 和模板里 `og:image` 的网址。
