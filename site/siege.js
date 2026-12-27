@@ -11,11 +11,12 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const image = (src) => Object.assign(new Image(), { src });
-  const badger = image('badger.png'); // columns: stand, step, step, hit. Rows: down, left, right, up
-  const people = image('sheet.png'); // row 0 is the moderator
+  const base = document.currentScript.src.replace(/[^/]*$/, ''); // translated pages sit one folder down
+  const WORDS = JSON.parse($('#words').textContent);
+  let badger = image(`${base}badger.png`); // columns: stand, step, step, hit. Rows: down, left, right, up
+  let people = image(`${base}sheet.png`); // row 0 is the moderator
   const WALL = 34;
   const MAX_BITS = 3000;
-  const SHOUTS = ['站住！', '封号警告！', '你被举报了', '别跑！'];
 
   // Large type breaks per character, running text per clause.
   const wrap = (el, parts, hp) => {
@@ -27,19 +28,21 @@
       el.append(s);
     }
   };
-  $$('h1 div').forEach((d) => { wrap(d, [...d.textContent], 2); d.setAttribute('aria-hidden', 'true'); });
-  // Headings may only wrap between clauses, never before a punctuation mark.
+  $$('h1 div').forEach((d) => { wrap(d, [...d.textContent].map((c) => (/\s/.test(c) ? '\u00a0' : c)), 2); d.setAttribute('aria-hidden', 'true'); });
+  // Headings break per character but may only wrap between words, or between clauses in Chinese.
   const heading = (el, text) => {
     el.textContent = '';
-    for (const clause of text.split(/(?<=[，。])/)) {
+    if (el.matches('h2')) el.setAttribute('aria-label', text);
+    for (const part of text.split(/(?<=[，。])|(?<= )/)) {
       const line = document.createElement('span');
       line.className = 'clause';
-      wrap(line, [...clause], 1);
-      el.append(line);
+      if (el.matches('h2')) line.setAttribute('aria-hidden', 'true');
+      wrap(line, [...part.trimEnd()], 1);
+      el.append(line, part.endsWith(' ') ? ' ' : '');
     }
   };
   $$('.c').forEach((d) => heading(d, d.textContent));
-  $$('.k').forEach((d) => wrap(d, d.textContent.split(/(?<=[，。、！？])/), 1));
+  $$('.k').forEach((d) => wrap(d, d.textContent.split(/(?<=[，。、！？])|(?<=[,.:;!?] )/), 1));
   const total = $$('[data-s]').length;
 
   let bits = [];
@@ -124,17 +127,17 @@
   function report() {
     const level = Math.min(5, Math.floor(broken / 3));
     $$('#lv i').forEach((d, i) => d.classList.toggle('on', i < level));
-    $('#lv').setAttribute('aria-label', `封禁等级 ${level}`);
+    $('#lv').setAttribute('aria-label', `${WORDS.level} ${level}`);
     fixBtn.disabled = !$$('[data-hp]').length;
     // The closing line reports the damage, unless the visitor is busy breaking that very line.
     const sum = $('#sum');
     if (!sum.querySelector('.dead')) {
-      const text = broken === 0 ? '这一页还完整。' : broken >= total * 0.9 ? '这一页没了。' : `你拆了 ${broken} 处。`;
-      if (sum.textContent !== text) heading(sum, text);
+      const text = broken === 0 ? WORDS.sum0 : broken >= total * 0.9 ? WORDS.sumAll : broken === 1 ? WORDS.sumOne : WORDS.sumMany.replace('{n}', broken);
+      if (sum.getAttribute('aria-label') !== text) heading(sum, text);
     }
     while (mods.length < Math.min(4, level)) {
       const i = mods.length;
-      mods.push({ x: scrollX + W + 30 + i * 50, y: scrollY + rnd(H * 0.4, H * 0.85), keep: 60 + i * 34, say: SHOUTS[i], sayT: 2.4, t: 0, moving: true, flip: true });
+      mods.push({ x: scrollX + W + 30 + i * 50, y: scrollY + rnd(H * 0.4, H * 0.85), keep: 60 + i * 34, say: WORDS.shouts[i], sayT: 2.4, t: 0, moving: true, flip: true });
     }
   }
 
@@ -323,10 +326,33 @@
     requestAnimationFrame(tick);
   }
 
+  // The sprites are nearly black, so on dark pages they get a light outline.
+  const plain = [badger, people];
+  const halo = (img, px) => {
+    const c = document.createElement('canvas');
+    c.width = img.naturalWidth;
+    c.height = img.naturalHeight;
+    const k = c.getContext('2d');
+    for (const [x, y] of [[px, 0], [-px, 0], [0, px], [0, -px]]) k.drawImage(img, x, y);
+    k.globalCompositeOperation = 'source-in';
+    k.fillStyle = '#8d879e';
+    k.fillRect(0, 0, c.width, c.height);
+    k.globalCompositeOperation = 'source-over';
+    k.drawImage(img, 0, 0);
+    return c;
+  };
+  const dress = () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    badger = dark ? halo(plain[0], 1) : plain[0];
+    people = dark ? halo(plain[1], 2) : plain[1];
+  };
+
   const heroPic = $('.hero .bd img');
   Promise.allSettled([document.fonts.load('900 90px Site', '网页'), badger.decode(), people.decode(), heroPic.decode()]).then(() => {
     resize();
     addEventListener('resize', resize);
+    dress();
+    addEventListener('themechange', dress);
     page.classList.add('on');
     me.y = scrollY + H * 0.6;
     // Opening demonstration, only when the visitor lands at the top.

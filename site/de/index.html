@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de" style="--h1em:5.9;--p1em:4.75">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Browsiege: das Chrome-Spiel, in dem du Webseiten zerlegst</title>
+<meta name="description" content="Ein Klick auf das Symbol, und die Seite vor dir wird zur Pixelstadt. Du bist ein Honigdachs mit einer DEL-Taste als Hammer. Texte, Bilder und Knöpfe: Alles geht kaputt.">
+<meta property="og:title" content="Browsiege: Diese Seite? Hau drauf.">
+<meta property="og:description" content="Eine Chrome-Erweiterung, die jede Webseite in eine Stadt zum Abreißen verwandelt.">
+<meta property="og:image" content="https://daiyanze.github.io/browsiege/og-de.png">
+<meta property="og:url" content="https://daiyanze.github.io/browsiege/de/">
+<meta property="og:locale" content="de_DE">
+<link rel="canonical" href="https://daiyanze.github.io/browsiege/de/">
+<link rel="alternate" hreflang="zh-CN" href="https://daiyanze.github.io/browsiege/">
+<link rel="alternate" hreflang="en" href="https://daiyanze.github.io/browsiege/en/">
+<link rel="alternate" hreflang="fr" href="https://daiyanze.github.io/browsiege/fr/">
+<link rel="alternate" hreflang="de" href="https://daiyanze.github.io/browsiege/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://daiyanze.github.io/browsiege/pt/">
+<link rel="alternate" hreflang="x-default" href="https://daiyanze.github.io/browsiege/en/">
+<script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="page">
+<header><div class="in">
+  <a class="logo" href="#top"><img src="../icon.png" alt="">Browsiege</a>
+  <nav aria-label="Auf dieser Seite"><a href="#map">Was kaputtgeht</a><a href="#play">Steuerung</a><a href="#install">Installieren</a><a href="packs.html">Grafikpakete</a></nav>
+  <div class="ban"><span>Bannstufe</span><span id="lv" role="img" aria-label="Bannstufe 0"><i></i><i></i><i></i><i></i><i></i></span><button class="btn" id="fix" disabled>Reparieren</button></div>
+  <div class="tools"><details class="langs"><summary aria-label="Sprache: Deutsch">Deutsch</summary><div><a href="../" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/" lang="de" hreflang="de" data-lang="de" aria-current="true">Deutsch</a><a href="../pt/" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></details><button id="theme" type="button" aria-label="Dunkelmodus" title="Dunkelmodus"></button></div>
+</div></header>
+
+<main id="top">
+<section class="hero in">
+  <h1 aria-label="Diese Seite? Hau drauf."><div>Diese Seite?</div><div>Hau drauf.</div></h1>
+  <div class="low">
+    <div class="t"><p class="k">Browsiege ist ein Spiel als Chrome-Erweiterung. Ein Klick auf das Symbol, und die Seite vor dir wird zur Stadt. Du bist ein Honigdachs mit einer DEL-Taste als Hammer. Üb gleich hier: Was du anklickst, bekommt einen Schlag ab.</p>
+      <a class="btn go" href="#install">Testversion holen</a></div>
+    <div class="bd" data-s="3"><img src="../smash.webp" alt="Spielszene: Der Honigdachs hämmert auf ein großes Bild einer Nachrichtenseite und schlägt Löcher in die Mauer darunter"></div>
+    <div class="bd ad" data-s="3">Nur heute!<br>Klick doch mal</div>
+  </div>
+</section>
+
+<section id="map" class="in">
+  <h2 class="c">Du siehst eine Seite. Er sieht eine Stadt.</h2>
+  <div class="map">
+    <div><div><div class="bd" data-s="3"><img src="../picture.svg" alt=""></div></div><h3>Bilder sind Häuser</h3><p class="k">Mit Mauern und Fenstern. Reißt du eins ab, fällt Traffic heraus. Das ist hier das Geld.</p></div>
+    <div><div><span class="fake" data-s="2">Jetzt kaufen</span></div><h3>Knöpfe sind Automaten</h3><p class="k">Hier gibt es Munition, Raketen und Patches, die dich heilen.</p></div>
+    <div><div><span class="field" data-s="2">Passwort</span></div><h3>Eingabefelder sind Tresore</h3><p class="k">Geh hin, halte E gedrückt und knack ihn.</p></div>
+    <div><div><div class="bd ad" data-s="3">Mich schließt keiner!</div></div><h3>Werbung ist Gang-Gebiet</h3><p class="k">Schläger passen darauf auf. Fürs Abreißen gibt es Kopfgeld.</p></div>
+    <div><div><span class="big c">Topnews</span></div><h3>Titel sind Wahrzeichen</h3><p class="k">Sie liegen flach am Boden. Lauf darüber oder schlag sie heraus.</p></div>
+    <div><div><span class="lnk" data-s="1">Mehr lesen</span></div><h3>Links sind Auffahrten</h3><p class="k">Mit E geht es auf die nächste Seite.</p></div>
+    <div class="wide"><div><p class="k">Der Fließtext ist der Boden. Kugeln schlagen ein, Raketen gehen hoch, Reifen rollen darüber, und die Wörter fliegen durch die Luft und landen überall.</p></div><h3>Text ist der Boden</h3><p class="k">Die Lücken zwischen den Elementen sind die Straßen.</p></div>
+  </div>
+</section>
+
+<section class="band heat"><div class="in">
+  <div><h2 class="c">Zu viel Schutt? Die Mods kommen.</h2><p class="k">Moderatoren und Admins sind hier die Polizei. Abreißen und Tresore knacken treibt deine Bannstufe hoch. Es gibt fünf Stufen, und mit jeder kommen mehr von ihnen.</p><p class="k">Bleib ein paar Sekunden außer Sicht, dann sinkt die Stufe wieder.</p></div>
+  <div class="bd" data-s="4"><img src="../chase.webp" alt="Spielszene: Bannstufe fünf, die Admins rücken an, und der Honigdachs hat gerade ein großes Bild mit dem Raketenwerfer gesprengt"></div>
+</div></section>
+
+<section class="band ride"><div class="in">
+  <div><h2 class="c">Kurze Beine? Klau ein Auto.</h2><p class="k">Am Straßenrand stehen Paketautos. Geh hin und drück F, schon fährst du. Rase vom Seitenkopf bis zum Seitenfuß und ramm, was im Weg steht.</p></div>
+  <div class="bd" data-s="4"><img src="../drive.webp" alt="Spielszene: Ein kleines grünes Auto fährt über eine Seite und wirbelt mit den Reifen Wörter auf"></div>
+</div></section>
+
+<section class="jobs"><div class="in">
+  <h2 class="c">Jede Adresse ist ein neues Kapitel.</h2>
+  <ul>
+    <li><b class="c">Abriss</b><p class="k">Jemand zahlt mit Traffic, damit ein paar Häuser aus dem Netz verschwinden.</p></li>
+    <li><b class="c">Eilpaket</b><p class="k">Bring eine „Zip-Datei“ quer über die Seite, bevor der Cache abläuft.</p></li>
+    <li><b class="c">Erster!</b><p class="k">Fahr alle Titel der Reihe nach ab. Wer trödelt, darf nur zuschauen.</p></li>
+    <li><b class="c">Tresorraub</b><p class="k">Knack ein Eingabefeld und erreiche das Versteck, bevor der seitenweite Bann greift.</p></li>
+    <li><b class="c">Bot-Jagd</b><p class="k">Finde den Bot, der alles vollspammt, und nimm ihn für immer vom Netz.</p></li>
+  </ul>
+  <p class="k n">Die Aufträge entstehen aus dem Inhalt der Seite, höchstens drei pro Seite. Dieselbe Adresse bringt immer dieselben Aufträge. Schick sie Freunden und vergleicht euch.</p>
+</div></section>
+
+<section id="play" class="in">
+  <h2 class="c">Tasten zum Laufen. Maus zum Draufhauen.</h2>
+  <div class="keys">
+    <div><span><kbd data-s="1">W</kbd><kbd data-s="1">A</kbd><kbd data-s="1">S</kbd><kbd data-s="1">D</kbd></span><span>Laufen, fahren</span></div>
+    <div><span><kbd data-s="1">Klick</kbd></span><span>Aufs Fadenkreuz angreifen</span></div>
+    <div><span><kbd data-s="1">1</kbd><kbd data-s="1">2</kbd><kbd data-s="1">3</kbd></span><span>Hammer, Pistole, Raketenwerfer</span></div>
+    <div><span><kbd data-s="1">Shift</kbd></span><span>Rennen</span></div>
+    <div><span><kbd data-s="1">F</kbd></span><span>Ein- und aussteigen</span></div>
+    <div><span><kbd data-s="1">E</kbd></span><span>Links, Kaufen, Tresore</span></div>
+    <div><span><kbd data-s="1">T</kbd></span><span>Aufträge lesen</span></div>
+    <div><span><kbd data-s="1">Leertaste</kbd></span><span>Handbremse</span></div>
+    <div><span><kbd data-s="1">Esc</kbd></span><span>Pause oder beenden</span></div>
+  </div>
+</section>
+
+<section class="wear"><div class="in">
+  <div><h2 class="c">Neue Outfits gibt’s auch.</h2><p class="k">Sonnenbrille, Neon-Kopfhörer, Helm mit Federbusch, goldener Lorbeer. Alle vier Outfits sind im Moment gratis. Lieber selbst zeichnen? Es gibt eine leere Vorlage.</p><a class="btn" href="packs.html">Zu den Grafikpaketen</a></div>
+  <div class="row"><img src="../packs/badger-crime.png" alt=""><img src="../packs/badger-cyber.png" alt=""><img src="../packs/badger-knight.png" alt=""><img src="../packs/badger-odyssey.png" alt=""></div>
+</div></section>
+
+<section class="safe"><div class="in g">
+  <img src="../face-win.svg" alt="" data-s="4">
+  <div><h2 class="c">Zerlegt, aber nicht kaputt.</h2>
+  <dl>
+    <div><dt>Beenden, und alles ist zurück</dt><dd class="k">Der Schaden ist nur ein Effekt. Inhalt und Layout der Seite bleiben, wie sie sind.</dd></div>
+    <div><dt>Keine falschen Klicks</dt><dd class="k">Im Spiel gehören Tastatur und Maus dem Spiel. Es bestellt nichts und schickt kein Formular ab.</dd></div>
+    <div><dt>Aus, bis du klickst</dt><dd class="k">Es startet auf einer Seite erst, wenn du das Symbol anklickst. Beim normalen Surfen merkst du nichts davon.</dd></div>
+    <div><dt>Von Haus aus privat</dt><dd class="k">Dein Spielstand bleibt in deinem Browser. Angaben wie Domain und Titel gehen nur an Claude, wenn du die „KI-Story“ einschaltest und einen Schlüssel einträgst.</dd></div>
+  </dl></div>
+</div></section>
+
+<section id="install" class="in">
+  <h2 class="c">Installieren. Weiter zerlegen.</h2>
+  <ol>
+    <li><div><h3>Laden und entpacken</h3><p>Leg den Ordner dorthin, wo du ihn nicht löschst.</p></div></li>
+    <li><div><h3>Erweiterungen öffnen</h3><p>Gib <code>chrome://extensions</code> in die Adressleiste ein und schalte oben rechts den „Entwicklermodus“ ein.</p></div></li>
+    <li><div><h3>Ordner laden</h3><p>Klick auf „Entpackte Erweiterung laden“ und wähle den entpackten Ordner.</p></div></li>
+    <li><div><h3>Draufhauen</h3><p>Öffne eine beliebige Seite und klick in der Symbolleiste auf den Honigdachs. Noch ein Klick beendet das Spiel.</p></div></li>
+  </ol>
+  <div class="get"><a class="btn go" id="dl" href="../browsiege-0.5.0.zip" download>browsiege-0.5.0.zip laden</a><p>187 KB. Du brauchst Chrome 111 oder neuer auf dem Computer. Im Chrome Web Store und auf Adressen mit chrome:// läuft das Spiel nicht. Die Texte im Spiel gibt es bisher nur auf Chinesisch.</p></div>
+</section>
+</main>
+
+<footer><div class="in"><div class="t"><h2 class="c" id="sum">Diese Seite ist noch ganz.</h2><p>Willst du wirklich schon gehen?</p><a class="btn" href="#top">Nach oben und weiter</a></div><img src="../front.svg" alt="Der Honigdachs mit seinem DEL-Tasten-Hammer"></div></footer>
+</div>
+<canvas id="war" aria-hidden="true"></canvas>
+<script type="application/json" id="words">{"level":"Bannstufe","sum0":"Diese Seite ist noch ganz.","sumOne":"Du hast 1 Teil zerlegt.","sumMany":"Du hast {n} Teile zerlegt.","sumAll":"Diese Seite ist hin.","shouts":["Stehen bleiben!","Letzte Warnung!","Du wurdest gemeldet","Hiergeblieben!"]}</script>
+<script src="../ui.js"></script>
+<script src="../siege.js"></script>
+</body>
+</html>

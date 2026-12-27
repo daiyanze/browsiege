@@ -1,0 +1,60 @@
+// Writes the finished pages: templates/*.html + i18n/*.json -> site/ (Chinese) and site/<lang>/.
+// Run `node build.mjs` after changing a template or a translation, and commit the result.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+
+const BASE = 'https://daiyanze.github.io/browsiege/';
+// h1em and p1em: width of the longest title line on each page, in em. They size the titles.
+const LANGS = [
+  { code: 'zh', dir: '', html: 'zh-CN', og: 'zh_CN', name: '中文', h1em: 5, p1em: 5 },
+  { code: 'en', dir: 'en/', html: 'en', og: 'en_US', name: 'English', h1em: 5.2, p1em: 5.55 },
+  { code: 'fr', dir: 'fr/', html: 'fr', og: 'fr_FR', name: 'Français', h1em: 6.05, p1em: 4.6 },
+  { code: 'de', dir: 'de/', html: 'de', og: 'de_DE', name: 'Deutsch', h1em: 5.9, p1em: 4.75 },
+  { code: 'pt', dir: 'pt/', html: 'pt-BR', og: 'pt_BR', name: 'Português', h1em: 6.55, p1em: 4.6 },
+];
+const PAGES = { 'index.html': '', 'packs.html': 'packs.html' };
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+const keys = Object.keys(JSON.parse(read('i18n/zh.json')));
+
+// Runs before the first paint, so the theme never flashes.
+const THEME = `<script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>`;
+// Only on the Chinese pages, which are the bare address: sends visitors to their own language.
+// A choice made in the menu wins. Search engine crawlers stay, so the Chinese pages get indexed.
+const redirect = (page) => `<script>(function(){if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;var l;try{l=localStorage.getItem('browsiege-lang')}catch(e){}if(!l){var a=navigator.languages||[navigator.language||''];for(var i=0;i<a.length&&!l;i++){var c=a[i].slice(0,2).toLowerCase();if(/^(${LANGS.map((x) => x.code).join('|')})$/.test(c))l=c}l=l||'en'}if(/^(${LANGS.filter((x) => x.dir).map((x) => x.code).join('|')})$/.test(l))location.replace(l+'/${page}'+location.hash)})()</script>`;
+
+for (const lang of LANGS) {
+  const text = JSON.parse(read(`i18n/${lang.code}.json`));
+  const missing = keys.filter((k) => !(k in text));
+  if (missing.length) throw new Error(`i18n/${lang.code}.json is missing: ${missing.join(', ')}`);
+  const root = lang.dir ? '../' : '';
+  mkdirSync(new URL(`site/${lang.dir}`, import.meta.url), { recursive: true });
+
+  for (const [file, path] of Object.entries(PAGES)) {
+    const links = LANGS.map((l) => `<a href="${root}${l.dir}${path || (root || l.dir ? '' : './')}" lang="${l.html}" hreflang="${l.html}" data-lang="${l.code}"${l === lang ? ' aria-current="true"' : ''}>${l.name}</a>`).join('');
+    const values = {
+      ...text,
+      root,
+      htmlLang: lang.html,
+      h1em: lang.h1em,
+      p1em: lang.p1em,
+      ogSuffix: lang.dir ? `-${lang.code}` : '',
+      head: [
+        `<meta property="og:url" content="${BASE}${lang.dir}${path}">`,
+        `<meta property="og:locale" content="${lang.og}">`,
+        `<link rel="canonical" href="${BASE}${lang.dir}${path}">`,
+        ...LANGS.map((l) => `<link rel="alternate" hreflang="${l.html}" href="${BASE}${l.dir}${path}">`),
+        `<link rel="alternate" hreflang="x-default" href="${BASE}en/${path}">`,
+        ...(lang.dir ? [] : [redirect(path)]),
+        THEME,
+      ].join('\n'),
+      tools: `<div class="tools"><details class="langs"><summary aria-label="${text.lang}: ${lang.name}">${lang.name}</summary><div>${links}</div></details><button id="theme" type="button" aria-label="${text.dark}" title="${text.dark}"></button></div>`,
+      words: JSON.stringify(Object.fromEntries(['level', 'sum0', 'sumOne', 'sumMany', 'sumAll', 'shouts'].map((k) => [k, text[k]]))),
+    };
+    const page = read(`templates/${file}`).replace(/\{\{(\w+)\}\}/g, (_, k) => {
+      if (!(k in values)) throw new Error(`templates/${file}: unknown {{${k}}}`);
+      return values[k];
+    });
+    writeFileSync(new URL(`site/${lang.dir}${file}`, import.meta.url), page);
+  }
+}
+console.log(`Built ${LANGS.length * Object.keys(PAGES).length} pages.`);

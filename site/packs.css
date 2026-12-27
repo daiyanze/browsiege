@@ -4,12 +4,15 @@
 header .back:hover{text-decoration:none}
 .btn small{margin-left:10px;font-size:14px;font-weight:400}
 .top{padding-block:clamp(40px,6vw,88px) clamp(36px,5vw,72px);display:grid;grid-template-columns:7fr 3fr;gap:24px clamp(24px,4vw,64px);align-items:end}
-.top h1{font-size:clamp(56px,12.4vw,196px)}
+.top h1{font-size:clamp(44px,62vw/var(--p1em),196px)}
 .top p{font-size:19px;padding-bottom:.6em}
+
+:root[data-theme=dark] .skins article{background:color-mix(in srgb,var(--bg) 42%,#0c0b0f);color:#fff}
+:root:not(:lang(zh)) .skins h2{font-size:clamp(26px,2.7vw,44px)}
 
 canvas[data-sheet]{display:block;image-rendering:pixelated;cursor:pointer}
 .skins{display:grid;grid-template-columns:repeat(4,1fr)}
-.skins article{background:var(--bg);display:flex;flex-direction:column;padding:clamp(16px,2vw,32px)}
+.skins article{background:var(--bg);color:#000;display:flex;flex-direction:column;padding:clamp(16px,2vw,32px)}
 .skins canvas{width:100%;max-width:348px;margin:0 auto 8px}
 .skins article>div{display:flex;flex-direction:column;align-items:flex-start;flex:1}
 .skins h2{font-size:clamp(32px,3.4vw,54px)}
@@ -18,9 +21,9 @@ canvas[data-sheet]{display:block;image-rendering:pixelated;cursor:pointer}
 .how{padding-block:clamp(40px,5vw,72px);display:grid;grid-template-columns:3fr 7fr;gap:20px clamp(24px,4vw,64px)}
 .how h2{font-size:clamp(30px,3.4vw,54px)}
 .how ol{margin:0;padding-left:1.4em;font-size:19px}.how li{padding:5px 0 5px 6px}.how li::marker{font-weight:700;color:var(--del)}
-.how a{color:var(--link);text-underline-offset:4px}
+.how a{color:var(--text-link);text-underline-offset:4px}
 
-.stickers{background:var(--ad);padding-block:clamp(48px,7vw,104px)}
+.stickers{background:var(--heat);color:var(--heat-ink);padding-block:clamp(48px,7vw,104px)}
 .hd{display:flex;flex-wrap:wrap;align-items:end;gap:16px clamp(24px,4vw,64px)}.hd p{flex:1 1 280px;padding-bottom:10px}
 .stickers ul{list-style:none;margin:clamp(24px,3vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px clamp(8px,1.4vw,24px)}
 .stickers img{display:block;width:100%;height:auto}
@@ -31,9 +34,9 @@ canvas[data-sheet]{display:block;image-rendering:pixelated;cursor:pointer}
 .pair{display:grid;grid-template-columns:1280fr 332fr;gap:10px}
 .pair img{display:block;width:100%;height:100%;object-fit:cover}
 .walls figcaption{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:6px}
-.walls figcaption a{color:var(--link);text-underline-offset:4px;padding-block:10px;white-space:nowrap}
+.walls figcaption a{color:var(--text-link);text-underline-offset:4px;padding-block:10px;white-space:nowrap}
 
-.make{background:#f3f1ec;padding-block:clamp(40px,5vw,72px)}
+.make{background:var(--soft);padding-block:clamp(40px,5vw,72px)}
 .make .in{display:grid;grid-template-columns:3fr 7fr;gap:24px clamp(24px,4vw,64px);align-items:center}
 .make canvas{width:100%;max-width:348px;margin-inline:auto}
 .make h2{margin-bottom:18px}.make p+p{margin-top:10px}.make .btn{margin-top:24px}
@@ -41,5 +44,5 @@ canvas[data-sheet]{display:block;image-rendering:pixelated;cursor:pointer}
 .end .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;padding-block:44px}
 
 @media(max-width:1000px){.skins{grid-template-columns:1fr 1fr}.skins canvas{max-width:232px}}
-@media(max-width:760px){.top,.how,.make .in{grid-template-columns:1fr}.top h1{font-size:17.5vw}.walls>div{grid-template-columns:1fr}.stickers ul{grid-template-columns:repeat(2,1fr)}.make canvas{max-width:232px}}
+@media(max-width:760px){.top,.how,.make .in{grid-template-columns:1fr}.top h1{font-size:calc(88vw/var(--p1em))}.walls>div{grid-template-columns:1fr}.stickers ul{grid-template-columns:repeat(2,1fr)}.make canvas{max-width:232px}}
 @media(max-width:480px){.skins article{padding:16px 14px}.skins .btn{padding:0 12px;font-size:15px}.skins .btn small{display:none}}

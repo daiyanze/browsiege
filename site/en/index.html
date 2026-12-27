@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" style="--h1em:5.2;--p1em:5.55">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Browsiege: the Chrome game where you smash web pages</title>
+<meta name="description" content="Click the icon and the page you are reading turns into a pixel city. You are a honey badger with a DEL key for a hammer, and every word, picture and button can be wrecked.">
+<meta property="og:title" content="Browsiege: This page? Smash it.">
+<meta property="og:description" content="A Chrome extension game that turns any web page into a city you can tear down.">
+<meta property="og:image" content="https://daiyanze.github.io/browsiege/og-en.png">
+<meta property="og:url" content="https://daiyanze.github.io/browsiege/en/">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://daiyanze.github.io/browsiege/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://daiyanze.github.io/browsiege/">
+<link rel="alternate" hreflang="en" href="https://daiyanze.github.io/browsiege/en/">
+<link rel="alternate" hreflang="fr" href="https://daiyanze.github.io/browsiege/fr/">
+<link rel="alternate" hreflang="de" href="https://daiyanze.github.io/browsiege/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://daiyanze.github.io/browsiege/pt/">
+<link rel="alternate" hreflang="x-default" href="https://daiyanze.github.io/browsiege/en/">
+<script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="page">
+<header><div class="in">
+  <a class="logo" href="#top"><img src="../icon.png" alt="">Browsiege</a>
+  <nav aria-label="On this page"><a href="#map">What breaks</a><a href="#play">Controls</a><a href="#install">Install</a><a href="packs.html">Art packs</a></nav>
+  <div class="ban"><span>Ban level</span><span id="lv" role="img" aria-label="Ban level 0"><i></i><i></i><i></i><i></i><i></i></span><button class="btn" id="fix" disabled>Restore</button></div>
+  <div class="tools"><details class="langs"><summary aria-label="Language: English">English</summary><div><a href="../" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../pt/" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></details><button id="theme" type="button" aria-label="Dark mode" title="Dark mode"></button></div>
+</div></header>
+
+<main id="top">
+<section class="hero in">
+  <h1 aria-label="This page? Smash it."><div>This page?</div><div>Smash it.</div></h1>
+  <div class="low">
+    <div class="t"><p class="k">Browsiege is a Chrome extension game. Click the icon and the page you are reading becomes a city. You are a honey badger with a DEL key for a hammer. Practise on this page: whatever you click gets hit.</p>
+      <a class="btn go" href="#install">Get the test build</a></div>
+    <div class="bd" data-s="3"><img src="../smash.webp" alt="Game screenshot: the honey badger hammers a large picture on a news page and knocks holes in the wall below it"></div>
+    <div class="bd ad" data-s="3">Limited offer!<br>Go on, click</div>
+  </div>
+</section>
+
+<section id="map" class="in">
+  <h2 class="c">You see a page. It sees a city.</h2>
+  <div class="map">
+    <div><div><div class="bd" data-s="3"><img src="../picture.svg" alt=""></div></div><h3>Pictures are buildings</h3><p class="k">They have walls and windows. Wreck one and it drops traffic, which is money here.</p></div>
+    <div><div><span class="fake" data-s="2">Buy now</span></div><h3>Buttons are vending machines</h3><p class="k">They sell ammo, rockets and patches that heal you.</p></div>
+    <div><div><span class="field" data-s="2">Enter password</span></div><h3>Input boxes are vaults</h3><p class="k">Walk up, hold E and crack it open.</p></div>
+    <div><div><div class="bd ad" data-s="3">Can’t close me!</div></div><h3>Ads are gang turf</h3><p class="k">Thugs guard them. Tear one down for a bounty.</p></div>
+    <div><div><span class="big c">Headlines</span></div><h3>Headings are landmarks</h3><p class="k">They lie flat on the ground. Walk over them, or knock them out.</p></div>
+    <div><div><span class="lnk" data-s="1">Read more</span></div><h3>Links are highway ramps</h3><p class="k">Press E to take one to the next page.</p></div>
+    <div class="wide"><div><p class="k">Body text is the ground. Bullets land, rockets go off, wheels roll over it, and the words fly up and come down all over the place.</p></div><h3>Text is the ground</h3><p class="k">The gaps between elements are the streets.</p></div>
+  </div>
+</section>
+
+<section class="band heat"><div class="in">
+  <div><h2 class="c">Smash too much and the mods show up.</h2><p class="k">Moderators and admins are the police here. Wrecking things and cracking vaults raise your ban level. There are five levels, and each one brings more of them.</p><p class="k">Stay out of sight for a few seconds and the level starts to drop.</p></div>
+  <div class="bd" data-s="4"><img src="../chase.webp" alt="Game screenshot: ban level five, admins closing in, and the honey badger has just blown up a large picture with a rocket launcher"></div>
+</div></section>
+
+<section class="band ride"><div class="in">
+  <div><h2 class="c">Short legs? Steal a car.</h2><p class="k">Packet cars are parked on the street. Walk up and press F to take one. Race from the header to the footer and hit whatever is in the way.</p></div>
+  <div class="bd" data-s="4"><img src="../drive.webp" alt="Game screenshot: a small green car drives across a page and its wheels throw the words into the air"></div>
+</div></section>
+
+<section class="jobs"><div class="in">
+  <h2 class="c">Every address is a new chapter.</h2>
+  <ul>
+    <li><b class="c">Takedown</b><p class="k">Someone is paying traffic to have a few buildings vanish from the web.</p></li>
+    <li><b class="c">Rush delivery</b><p class="k">Carry a “zip file” across the page before the cache expires.</p></li>
+    <li><b class="c">First!</b><p class="k">Race through every heading in order. Come late and you only get to watch.</p></li>
+    <li><b class="c">Form heist</b><p class="k">Crack an input box and reach the safe house before the sitewide ban lands.</p></li>
+    <li><b class="c">Bot cleanup</b><p class="k">Find the bot that floods the page and take it offline for good.</p></li>
+  </ul>
+  <p class="k n">Jobs are built from what is on the page, up to three per page. The same address always gives the same jobs, so you can send it to a friend and compare.</p>
+</div></section>
+
+<section id="play" class="in">
+  <h2 class="c">Keys to walk. Mouse to wreck.</h2>
+  <div class="keys">
+    <div><span><kbd data-s="1">W</kbd><kbd data-s="1">A</kbd><kbd data-s="1">S</kbd><kbd data-s="1">D</kbd></span><span>Walk, drive</span></div>
+    <div><span><kbd data-s="1">Click</kbd></span><span>Attack where you aim</span></div>
+    <div><span><kbd data-s="1">1</kbd><kbd data-s="1">2</kbd><kbd data-s="1">3</kbd></span><span>Hammer, pistol, rocket launcher</span></div>
+    <div><span><kbd data-s="1">Shift</kbd></span><span>Run</span></div>
+    <div><span><kbd data-s="1">F</kbd></span><span>Get in, get out</span></div>
+    <div><span><kbd data-s="1">E</kbd></span><span>Take links, buy, crack vaults</span></div>
+    <div><span><kbd data-s="1">T</kbd></span><span>Read job messages</span></div>
+    <div><span><kbd data-s="1">Space</kbd></span><span>Handbrake</span></div>
+    <div><span><kbd data-s="1">Esc</kbd></span><span>Pause or quit</span></div>
+  </div>
+</section>
+
+<section class="wear"><div class="in">
+  <div><h2 class="c">New outfits, too.</h2><p class="k">Shades, neon headphones, a plumed helmet, a golden laurel. All four outfits are free for now. Want to draw your own? There is a blank template.</p><a class="btn" href="packs.html">See the art packs</a></div>
+  <div class="row"><img src="../packs/badger-crime.png" alt=""><img src="../packs/badger-cyber.png" alt=""><img src="../packs/badger-knight.png" alt=""><img src="../packs/badger-odyssey.png" alt=""></div>
+</div></section>
+
+<section class="safe"><div class="in g">
+  <img src="../face-win.svg" alt="" data-s="4">
+  <div><h2 class="c">Smashed, but not broken.</h2>
+  <dl>
+    <div><dt>Quit and it’s all back</dt><dd class="k">The damage is only a visual effect. The page’s content and layout stay as they were.</dd></div>
+    <div><dt>No accidental clicks</dt><dd class="k">While you play, the keyboard and mouse belong to the game. It won’t place an order or submit a form for you.</dd></div>
+    <div><dt>Off until you click</dt><dd class="k">It enters a page only when you click its icon. Normal browsing is not affected.</dd></div>
+    <div><dt>Private by default</dt><dd class="k">Your progress stays in your own browser. Page details such as the domain and headings go to Claude only if you switch on “AI story” and enter a key.</dd></div>
+  </dl></div>
+</div></section>
+
+<section id="install" class="in">
+  <h2 class="c">Install it. Smash the rest.</h2>
+  <ol>
+    <li><div><h3>Download and unzip</h3><p>Put the folder somewhere you won’t delete it.</p></div></li>
+    <li><div><h3>Open the extensions page</h3><p>Type <code>chrome://extensions</code> in the address bar and switch on “Developer mode” at the top right.</p></div></li>
+    <li><div><h3>Load the folder</h3><p>Click “Load unpacked” and choose the folder you just unzipped.</p></div></li>
+    <li><div><h3>Start smashing</h3><p>Open any page and click the honey badger in the toolbar. Click it again to quit.</p></div></li>
+  </ol>
+  <div class="get"><a class="btn go" id="dl" href="../browsiege-0.5.0.zip" download>Download browsiege-0.5.0.zip</a><p>187 KB. Needs Chrome 111 or later on a computer. It can’t run on Chrome Web Store pages or addresses that start with chrome://. The text inside the game is only in Chinese for now.</p></div>
+</section>
+</main>
+
+<footer><div class="in"><div class="t"><h2 class="c" id="sum">This page is still in one piece.</h2><p>Are you really going to leave it like this?</p><a class="btn" href="#top">Back to the top for more</a></div><img src="../front.svg" alt="The honey badger with its DEL key hammer"></div></footer>
+</div>
+<canvas id="war" aria-hidden="true"></canvas>
+<script type="application/json" id="words">{"level":"Ban level","sum0":"This page is still in one piece.","sumOne":"You smashed 1 thing.","sumMany":"You smashed {n} things.","sumAll":"This page is gone.","shouts":["Stop right there!","Ban warning!","You’ve been reported","Don’t run!"]}</script>
+<script src="../ui.js"></script>
+<script src="../siege.js"></script>
+</body>
+</html>
