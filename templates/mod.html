@@ -33,7 +33,7 @@ pre{margin:0;max-height:40vh;overflow:auto;white-space:pre-wrap;overflow-wrap:an
   <p>{{oOpenP}}</p>
   <div id="wrong" role="alert" hidden><b>{{oWrong}}</b><pre></pre></div>
   <label><input type="file" id="file" accept=".json,.js">{{oFile}}</label>
-  <p class="links"><a href="{{root}}mods/browsiege-mod.d.ts" download>{{oApi}}</a> <a href="{{root}}mods/static-coil.js">{{oEx}}</a> <a href="mods.html">{{oBack}}</a></p>
+  <p class="links"><a href="mod-guide.html">{{oGuide}}</a> <a href="{{root}}mods/browsiege-mod.d.ts" download>{{oApi}}</a> <a href="{{root}}mods/static-coil.js">{{oEx}}</a> <a href="mods.html">{{oBack}}</a></p>
 </main>
 <div id="stage" hidden></div>
 <div id="slip" role="alert" hidden><pre></pre><button type="button">{{oOk}}</button></div>
@@ -68,7 +68,18 @@ function run(mod, leave) {
   });
 }
 
+/** A sample from the guide. The game's frame takes it like any file. */
+function tried() {
+  try {
+    return location.hash === '#try' && JSON.parse(sessionStorage.getItem('browsiege-try'));
+  } catch {
+    return null;
+  }
+}
+
 function open() {
+  const t = tried();
+  if (t) return run({ text: t.text, script: t.file.endsWith('.js'), key: 'try:' + t.file }, () => location.assign('mod-guide.html#' + t.back));
   const m = BROWSIEGE_MODS.find((x) => x.id === location.hash.slice(1));
   if (m) run({ text: m.text, script: m.script, key: `${m.id}@${m.version}` }, () => location.assign('mods.html#play'));
   else pick();

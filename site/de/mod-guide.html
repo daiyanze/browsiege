@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mod-Anleitung: Bau deinen eigenen Browsiege-Mod</title>
+<meta name="description" content="Fang mit einer einzigen Zahl an und bau dann eine Waffe, einen Gegner und eine Verstärkung. Jedes Beispiel startet mit einem Klick.">
+<meta property="og:title" content="Mod-Anleitung: Bau deinen eigenen Browsiege-Mod">
+<meta property="og:description" content="Fang mit einer einzigen Zahl an und bau dann eine Waffe, einen Gegner und eine Verstärkung. Jedes Beispiel startet mit einem Klick.">
+<meta property="og:image" content="https://daiyanze.github.io/browsiege/og-de.png">
+<meta property="og:url" content="https://daiyanze.github.io/browsiege/de/mod-guide.html">
+<meta property="og:locale" content="de_DE">
+<link rel="canonical" href="https://daiyanze.github.io/browsiege/de/mod-guide.html">
+<link rel="alternate" hreflang="zh-CN" href="https://daiyanze.github.io/browsiege/mod-guide.html">
+<link rel="alternate" hreflang="en" href="https://daiyanze.github.io/browsiege/en/mod-guide.html">
+<link rel="alternate" hreflang="fr" href="https://daiyanze.github.io/browsiege/fr/mod-guide.html">
+<link rel="alternate" hreflang="de" href="https://daiyanze.github.io/browsiege/de/mod-guide.html">
+<link rel="alternate" hreflang="pt-BR" href="https://daiyanze.github.io/browsiege/pt/mod-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://daiyanze.github.io/browsiege/en/mod-guide.html">
+<script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../poster.css">
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<header class="solid"><div class="in">
+  <a class="logo" href="./"><img src="../icon.png" alt="">Browsiege</a>
+  <nav class="site" aria-label="Seitennavigation"><a href="./">Start</a><details class="drop"><summary>Spiele</summary><div><a href="games.html">Alle Spiele</a><a href="tide.html">Pop-up-Flut ohne Installation</a><a href="level-daily.html">Tagesblatt</a><a href="level-sale.html">Nachtverkauf</a><a href="level-inbox.html">Posteingang</a></div></details><details class="drop"><summary class="here">Mods</summary><div><a href="mods.html">Alle Mods</a><a href="mods.html#play">Klick und los</a><a href="mod-guide.html" aria-current="page">Mod-Anleitung</a><a href="packs.html">Grafikpakete</a><a href="packs.html#make">Selbst zeichnen</a></div></details><a href="./#install">Installieren</a></nav>
+  <div class="tools"><details class="drop langs"><summary aria-label="Sprache: Deutsch">Deutsch</summary><div><a href="../mod-guide.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/mod-guide.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/mod-guide.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/mod-guide.html" lang="de" hreflang="de" data-lang="de" aria-current="true">Deutsch</a><a href="../pt/mod-guide.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></details><button id="theme" type="button" aria-label="Dunkelmodus" title="Dunkelmodus"></button></div>
+  <details class="drop menu"><summary aria-label="Menü"></summary><div><a href="./">Start</a><a href="games.html">Alle Spiele</a><div class="sub"><a href="tide.html">Pop-up-Flut ohne Installation</a><a href="level-daily.html">Tagesblatt</a><a href="level-sale.html">Nachtverkauf</a><a href="level-inbox.html">Posteingang</a></div><a href="mods.html">Alle Mods</a><div class="sub"><a href="mods.html#play">Klick und los</a><a href="mod-guide.html" aria-current="page">Mod-Anleitung</a><a href="packs.html">Grafikpakete</a><a href="packs.html#make">Selbst zeichnen</a></div><a href="./#install">Installieren</a><div class="row"><a href="../mod-guide.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/mod-guide.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/mod-guide.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/mod-guide.html" lang="de" hreflang="de" data-lang="de" aria-current="true">Deutsch</a><a href="../pt/mod-guide.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></div></details>
+</div></header>
+
+<main>
+<section class="top"><div class="in">
+  <div><h1>Bau einen Mod</h1><p>Mods verändern die Pop-up-Flut. Für die ersten drei Teile musst du nur eine Textdatei bearbeiten. Danach brauchst du ein wenig JavaScript. Jedes vollständige Beispiel hat einen Knopf zum Starten.</p></div>
+  <img src="../home/raised.svg" width="500" height="750" alt="">
+</div></section>
+
+<div class="in doc">
+<nav class="toc" aria-label="Inhalt"><b>Inhalt</b><ol><li><a href="#first">Fang ganz klein an</a></li><li><a href="#head">So beginnt jeder Mod</a></li><li><a href="#numbers">Zahlen ändern</a></li><li><a href="#hooks">Dein erster Code</a></li><li><a href="#weapon">Bau eine neue Waffe</a></li><li><a href="#foe">Bau einen neuen Gegner</a></li><li><a href="#picture">Zeichne ihn in Pixeln</a></li><li><a href="#boost">Bau eine Verstärkung</a></li><li><a href="#game">Was game alles kann</a></li><li><a href="#limits">Grenzen</a></li><li><a href="#errors">Wenn etwas nicht klappt</a></li><li><a href="#share">Lass andere spielen</a></li></ol></nav>
+<article>
+<section id="first"><h2>Fang ganz klein an</h2>
+<p>Dieser Mod macht nur eins: Kleine Pop-ups laufen halb so schnell. Er ist eine JSON-Datei ganz ohne Code.</p>
+<figure class="code" data-file="slow-popups.json"><figcaption><span>slow-popups.json</span><button type="button" class="run">Starten</button><button type="button" class="copy">Kopieren</button></figcaption><pre tabindex="0"><code>{
+  &#34;api&#34;: 1,
+  &#34;id&#34;: &#34;slow-popups&#34;,
+  &#34;version&#34;: &#34;1.0.0&#34;,
+  &#34;name&#34;: &#34;Langsame Pop-ups&#34;,
+  &#34;about&#34;: &#34;Kleine Pop-ups laufen halb so schnell&#34;,
+  &#34;numbers&#34;: {
+    &#34;foes&#34;: {
+      &#34;popup&#34;: { &#34;speed&#34;: 46 }
+    }
+  }
+}</code></pre></figure>
+<ol><li>Leg in einem Texteditor eine neue Datei an, füg den Text von oben ein und speichere sie als <code>slow-popups.json</code>.</li><li>Öffne <a href="mod.html">Spiel deinen eigenen Mod</a> und wähl die Datei aus. Das Spiel startet sofort.</li><li>Ändere <code>46</code> in eine andere Zahl, speichere und wähl die Datei noch einmal aus. Dann siehst du den Unterschied. Das normale Tempo ist 92.</li></ol>
+<p>Die Datei wird nur auf deinem Gerät geöffnet und nie hochgeladen. Wenn etwas nicht stimmt, sagt dir die Seite, an welcher Stelle.</p>
+</section>
+
+<section id="head"><h2>So beginnt jeder Mod</h2>
+<p>Diese Angaben sind immer gleich, ob du Zahlen änderst oder Code schreibst. Bis auf den Autor müssen alle da sein.</p>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">Was du schreibst</th><th scope="col">Was es bedeutet</th></tr></thead><tbody><tr><td><code>api</code></td><td>Die Version des Formats. Zurzeit schreibst du <code>1</code>.</td></tr><tr><td><code>id</code></td><td>Die Kennung des Mods: 3 bis 32 Kleinbuchstaben, Ziffern oder Bindestriche, am Anfang ein Buchstabe. Ändere sie nach dem Veröffentlichen nicht mehr.</td></tr><tr><td><code>version</code></td><td>Eine Versionsnummer wie <code>1.0.0</code>.</td></tr><tr><td><code>name</code></td><td>Der Name, höchstens 40 Zeichen.</td></tr><tr><td><code>about</code></td><td>Ein Satz dazu, höchstens 200 Zeichen.</td></tr><tr><td><code>author</code></td><td>Dein Name, höchstens 40 Zeichen. Kann fehlen.</td></tr></tbody></table></div>
+<p>Jeder Text, den Spieler sehen, kann ein einzelner Text sein oder einer pro Sprache. Fehlt eine Sprache, erscheint Englisch. Das Spiel kann Chinesisch, Englisch, Französisch, Deutsch und Portugiesisch.</p>
+<figure class="code"><figcaption><span>JavaScript</span><button type="button" class="copy">Kopieren</button></figcaption><pre tabindex="0"><code>name: {
+  zh: '烟花筒',
+  en: 'Firework',
+  fr: 'Feu d’artifice',
+  de: 'Feuerwerk',
+  pt: 'Fogos',
+},</code></pre></figure>
+</section>
+
+<section id="numbers"><h2>Zahlen ändern</h2>
+<p>Alle Änderungen stehen in <code>numbers</code>. Schreib nur hinein, was anders sein soll, der Rest bleibt. Dieses Beispiel ändert von allem ein bisschen.</p>
+<figure class="code" data-file="big-hammer.json"><figcaption><span>big-hammer.json</span><button type="button" class="run">Starten</button><button type="button" class="copy">Kopieren</button></figcaption><pre tabindex="0"><code>{
+  &#34;api&#34;: 1,
+  &#34;id&#34;: &#34;big-hammer&#34;,
+  &#34;version&#34;: &#34;1.0.0&#34;,
+  &#34;name&#34;: &#34;Großer Hammer&#34;,
+  &#34;about&#34;: &#34;Ein schwererer Hammer gegen mehr und zähere Pop-ups&#34;,
+  &#34;numbers&#34;: {
+    &#34;player&#34;: { &#34;hp&#34;: 150, &#34;speed&#34;: 220 },
+    &#34;weapons&#34;: { &#34;hammer&#34;: { &#34;dmg&#34;: 60, &#34;cd&#34;: 0.9 } },
+    &#34;foes&#34;: { &#34;popup&#34;: { &#34;hp&#34;: 20 }, &#34;note&#34;: { &#34;bytes&#34;: 3 } },
+    &#34;boosts&#34;: { &#34;regen&#34;: { &#34;price&#34;: 8, &#34;max&#34;: 10 } },
+    &#34;rules&#34;: { &#34;crowd&#34;: 1.5, &#34;startBytes&#34;: 40 },
+    &#34;starters&#34;: [&#34;hammer&#34;],
+    &#34;waves&#34;: {
+      &#34;1&#34;: { &#34;secs&#34;: 30, &#34;foes&#34;: { &#34;popup&#34;: 40, &#34;note&#34;: 6 } }
+    }
+  }
+}</code></pre></figure>
+<p>Die Tabellen zeigen die normalen Zahlen des Spiels. Abstände sind in Pixeln, Zeiten in Sekunden und das Tempo in Pixeln pro Sekunde.</p>
+<h3>Die Spielfigur: player</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Kennung</th><th scope="col">Was es ist</th><th scope="col">Normal</th><th scope="col">Kleinster Wert</th><th scope="col">Größter Wert</th></tr></thead><tbody><tr><td><code>hp</code></td><td>Maximales Leben</td><td>100</td><td>1</td><td>1000</td></tr><tr><td><code>speed</code></td><td>Lauftempo</td><td>190</td><td>80</td><td>400</td></tr><tr><td><code>magnet</code></td><td>Wie weit du Bytes anziehst</td><td>90</td><td>20</td><td>600</td></tr></tbody></table></div>
+<h3>Gegner: foes</h3>
+<p>Bei jedem Gegner kannst du Leben, Tempo, Schaden bei Berührung und Bytes ändern. Leben geht von 1 bis 500, Tempo von 0 bis 300, Schaden von 0 bis 60 und Bytes von 0 bis 20. Zahlen, die schon groß sind, dürfen höher steigen: bis zum Vierfachen bei Leben und Bytes, bis zum Doppelten beim Tempo. Außerdem haben Gegner mit jeder Welle mehr Leben.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Kennung</th><th scope="col">Was es ist</th><th scope="col">Leben</th><th scope="col">Tempo</th><th scope="col">Schaden bei Berührung</th><th scope="col">Bytes</th></tr></thead><tbody><tr><td><code>popup</code></td><td>Kleines Pop-up</td><td>10</td><td>92</td><td>8</td><td>1</td></tr><tr><td><code>banner</code></td><td>Banner</td><td>22</td><td>560</td><td>16</td><td>2</td></tr><tr><td><code>note</code></td><td>Push-Nachricht</td><td>8</td><td>135</td><td>6</td><td>1</td></tr><tr><td><code>timer</code></td><td>Countdown-Pop-up, explodiert in deiner Nähe</td><td>14</td><td>120</td><td>0</td><td>2</td></tr><tr><td><code>cookie</code></td><td>Cookie-Pop-up</td><td>45</td><td>58</td><td>12</td><td>3</td></tr><tr><td><code>crumb</code></td><td>Krümel eines Cookie-Pop-ups</td><td>6</td><td>125</td><td>5</td><td>0</td></tr><tr><td><code>video</code></td><td>Autoplay-Video, schießt Kugelringe</td><td>30</td><td>72</td><td>8</td><td>3</td></tr><tr><td><code>captcha</code></td><td>CAPTCHA, seine Felder bremsen dich</td><td>36</td><td>60</td><td>8</td><td>3</td></tr><tr><td><code>wheel</code></td><td>Glücksrad</td><td>900</td><td>42</td><td>14</td><td>25</td></tr><tr><td><code>boss</code></td><td>Die Vollbildwerbung in Welle 10</td><td>8000</td><td>170</td><td>14</td><td>60</td></tr></tbody></table></div>
+<h3>Waffen: weapons</h3>
+<p>Der Schaden geht von 1 bis 300, die Zeit zwischen Schüssen von 0,08 bis 10 Sekunden und die Reichweite von 30 bis 800. Auf Stufe 2 und 3 macht eine Waffe 1,5-mal und 2,2-mal so viel Schaden.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Kennung</th><th scope="col">Was es ist</th><th scope="col">Schaden pro Treffer</th><th scope="col">Sekunden zwischen Schüssen</th><th scope="col">Reichweite</th></tr></thead><tbody><tr><td><code>hammer</code></td><td>DEL-Hammer: Trifft alles um dich herum und schlägt es zurück</td><td>20</td><td>0,6</td><td>74</td></tr><tr><td><code>pistol</code></td><td>Ping-Pistole: Schießt auf den nächsten Gegner, große Reichweite</td><td>8</td><td>0,35</td><td>320</td></tr><tr><td><code>shield</code></td><td>Werbeblocker-Schild: Zwei Schilde kreisen um dich, treffen Gegner und stoppen Kugeln</td><td>11</td><td>0,32</td><td>56</td></tr><tr><td><code>rocket</code></td><td>DDoS-Werfer: Langsam, sprengt aber ganze Gruppen und auch deine Deckung</td><td>30</td><td>1,8</td><td>340</td></tr><tr><td><code>spread</code></td><td>Einfüge-Flinte: Fünf Schüsse auf einmal, kurze Reichweite</td><td>6</td><td>0,9</td><td>185</td></tr><tr><td><code>dart</code></td><td>Cursor-Pfeil: Fliegt hin und zurück, durch Gegner und Deckung</td><td>12</td><td>1,1</td><td>240</td></tr></tbody></table></div>
+<h3>Verstärkungen: boosts</h3>
+<p>Verstärkungen gibt es zwischen den Wellen im Laden. Der Preis geht von 0 bis 200, die Anzahl von 0 bis 99. Die Preise steigen mit jeder Welle.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Kennung</th><th scope="col">Was es ist</th><th scope="col">Preis</th><th scope="col">Höchstens kaufbar</th></tr></thead><tbody><tr><td><code>damage</code></td><td>Großdruck: Schaden aller Waffen +15 %</td><td>18</td><td>99</td></tr><tr><td><code>haste</code></td><td>Übertaktet: Angriffstempo +15 %</td><td>18</td><td>8</td></tr><tr><td><code>crit</code></td><td>Dunkelmodus: Chance auf kritische Treffer +10 %, doppelter Schaden</td><td>18</td><td>6</td></tr><tr><td><code>multi</code></td><td>Zu viele Tabs: Pistole, Raketen und Pfeile schießen 1 mehr, die Flinte 3 mehr. Jeder Schuss macht 20 % weniger Schaden</td><td>24</td><td>3</td></tr><tr><td><code>maxHp</code></td><td>Cache leeren: Maximales Leben +20 und heilt 20</td><td>15</td><td>99</td></tr><tr><td><code>regen</code></td><td>Autospeichern: Heilt 0,5 Leben pro Sekunde</td><td>15</td><td>6</td></tr><tr><td><code>armor</code></td><td>Bezahlschranke: Erlittener Schaden -10 %</td><td>17</td><td>5</td></tr><tr><td><code>dodge</code></td><td>Inkognito: 8 % Chance, Schaden auszuweichen</td><td>17</td><td>5</td></tr><tr><td><code>speed</code></td><td>5G-Signal: Lauftempo +8 %</td><td>15</td><td>5</td></tr><tr><td><code>range</code></td><td>Breitbild: Reichweite der Waffen +15 %, außer beim Schild</td><td>15</td><td>4</td></tr><tr><td><code>magnet</code></td><td>Magnet-Link: Aufsammelradius +50 %</td><td>12</td><td>4</td></tr><tr><td><code>calm</code></td><td>Datensparmodus: Gegnerische Kugeln fliegen 10 % langsamer</td><td>14</td><td>4</td></tr></tbody></table></div>
+<h3>Regeln: rules</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Kennung</th><th scope="col">Was es ist</th><th scope="col">Normal</th><th scope="col">Kleinster Wert</th><th scope="col">Größter Wert</th></tr></thead><tbody><tr><td><code>crowd</code></td><td>Vervielfacht die Zahl der Gegner pro Welle</td><td>1</td><td>0,2</td><td>3</td></tr><tr><td><code>waveTime</code></td><td>Vervielfacht die Dauer jeder Welle</td><td>1</td><td>0,4</td><td>2</td></tr><tr><td><code>bytes</code></td><td>Vervielfacht die Bytes, die Gegner fallen lassen</td><td>1</td><td>0</td><td>5</td></tr><tr><td><code>hpGrowth</code></td><td>Wie viel Leben Gegner pro Welle dazubekommen. 0,35 sind 35 % mehr</td><td>0,35</td><td>0</td><td>2</td></tr><tr><td><code>dmgGrowth</code></td><td>Wie viel Schaden Gegner pro Welle dazubekommen</td><td>0,04</td><td>0</td><td>0,5</td></tr><tr><td><code>weaponPrice</code></td><td>Preis einer Waffe im Laden</td><td>20</td><td>0</td><td>200</td></tr><tr><td><code>priceGrowth</code></td><td>Wie viel teurer der Laden pro Welle wird</td><td>0,15</td><td>0</td><td>1</td></tr><tr><td><code>startBytes</code></td><td>Bytes zu Beginn</td><td>0</td><td>0</td><td>500</td></tr></tbody></table></div>
+<h3>Startwaffen und Wellen</h3>
+<p><code>starters</code> nennt die Waffen, die am Anfang zur Wahl stehen, eine bis vier. <code>waves</code> ordnet die Wellen 1 bis 9 neu: <code>secs</code> ist die Dauer in Sekunden, von 5 bis 180, und <code>foes</code> sagt, welche Gegner kommen und wie viele. Das ersetzt alle normalen Gegner der Welle. Krümel und die Vollbildwerbung gehen hier nicht.</p>
+</section>
+
+<section id="hooks"><h2>Dein erster Code</h2>
+<p>Ein Code-Mod ist eine <code>.js</code>-Datei, die einmal <code>Browsiege.mod()</code> aufruft und dem Spiel den ganzen Mod übergibt. Dieser hier heilt zu Beginn jeder Welle 20 Leben und lässt für je 10 geschlossene Pop-ups 5 Bytes extra fallen.</p>
+<figure class="code" data-file="free-lunch.js"><figcaption><span>free-lunch.js</span><button type="button" class="run">Starten</button><button type="button" class="copy">Kopieren</button></figcaption><pre tabindex="0"><code>Browsiege.mod({
+  api: 1,
+  id: 'free-lunch',
+  version: '1.0.0',
+  name: 'Gratisessen',
+  about: 'Heilt jede Welle, Extra-Bytes für je 10 Pop-ups',
+  on: {
+    waveStart(game) {
+      game.heal(20);
+    },
+    foeDies(game, foe) {
+      game.run.closed = (game.run.closed || 0) + 1;
+      if (game.run.closed % 10 === 0) {
+        game.drop(foe.x, foe.y, 5);
+        game.text(foe.x, foe.y, '+5', '#ffd400');
+      }
+    },
+  },
+});</code></pre></figure>
+<p>Das Spiel ruft die Funktionen in <code>on</code> im passenden Moment auf. <code>numbers</code> darf in derselben Datei stehen. Was du dir merken willst, kommt in <code>game.run</code>. Es wird zu Beginn jeder Runde geleert.</p>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">Was du schreibst</th><th scope="col">Was es bedeutet</th></tr></thead><tbody><tr><td><code>runStart(game)</code></td><td>Eine neue Runde beginnt.</td></tr><tr><td><code>waveStart(game)</code></td><td>Eine Welle beginnt.</td></tr><tr><td><code>waveEnd(game)</code></td><td>Eine Welle endet.</td></tr><tr><td><code>step(game, dt)</code></td><td>Läuft während einer Welle ständig, bis zu 60-mal pro Sekunde. <code>dt</code> ist die Zeit seit dem letzten Aufruf in Sekunden.</td></tr><tr><td><code>foeDies(game, foe)</code></td><td>Ein Gegner wurde besiegt.</td></tr><tr><td><code>playerHurt(game, dmg)</code></td><td>Die Spielfigur wird gleich verletzt. Gib eine andere Zahl zurück, um den Schaden zu ändern, oder 0 für keinen.</td></tr></tbody></table></div>
+</section>
+
+<section id="weapon"><h2>Bau eine neue Waffe</h2>
+<p>Neue Waffen stehen in <code>weapons</code>, jede unter ihrer Kennung. Zielen und Timing macht das Spiel. Wenn geschossen wird, ruft es <code>fire()</code> auf. Dieses Feuerwerk schießt einen Ring aus Kugeln, pro Stufe zwei mehr.</p>
+<figure class="code" data-file="firework.js"><figcaption><span>firework.js</span><button type="button" class="run">Starten</button><button type="button" class="copy">Kopieren</button></figcaption><pre tabindex="0"><code>Browsiege.mod({
+  api: 1,
+  id: 'firework',
+  version: '1.0.0',
+  name: 'Feuerwerk',
+  about: 'Schießt einen Ring aus Kugeln um dich herum',
+  weapons: {
+    firework: {
+      name: 'Feuerwerk',
+      short: 'Rakete',
+      about: 'Schießt einen Ring aus Kugeln um dich herum',
+      dmg: 7,
+      cd: 1.2,
+      range: 200,
+      starter: true,
+      fire(game, shot) {
+        const count = 6 + shot.level * 2;
+        for (let i = 0; i &#60; count; i++) {
+          game.shoot({
+            angle: shot.angle + (i / count) * Math.PI * 2,
+            dmg: shot.dmg,
+            range: shot.range,
+            speed: 420,
+            color: '#ffd400',
+          });
+        }
+      },
+    },
+  },
+});</code></pre></figure>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">Was du schreibst</th><th scope="col">Was es bedeutet</th></tr></thead><tbody><tr><td><code>name, about</code></td><td>Der Name, höchstens 30 Zeichen, und ein Satz dazu, höchstens 90.</td></tr><tr><td><code>short</code></td><td>Ein kurzer Name für das Waffenfeld: höchstens 9 Buchstaben, am besten 7.</td></tr><tr><td><code>dmg</code></td><td>Schaden pro Treffer auf Stufe 1, von 1 bis 300.</td></tr><tr><td><code>cd</code></td><td>Sekunden zwischen zwei Schüssen, von 0.08 bis 10.</td></tr><tr><td><code>range</code></td><td>Wie nah ein Gegner sein muss, damit sie schießt, von 30 bis 800.</td></tr><tr><td><code>starter</code></td><td>Mit <code>true</code> steht sie am Anfang zur Wahl. Sonst gibt es sie nur im Laden.</td></tr><tr><td><code>sight</code></td><td>Mit <code>false</code> zielt sie auch auf Gegner hinter Bildern.</td></tr><tr><td><code>hold</code></td><td>Wie sie gehalten wird: <code>'gun'</code>, <code>'hammer'</code> oder <code>'launcher'</code>.</td></tr><tr><td><code>fire(game, shot)</code></td><td>Was beim Schießen passiert.</td></tr></tbody></table></div>
+<p><code>shot</code> beschreibt diesen Schuss. Stufe und Verstärkungen sind in Schaden und Reichweite schon eingerechnet, nimm sie einfach so.</p>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">Was du schreibst</th><th scope="col">Was es bedeutet</th></tr></thead><tbody><tr><td><code>shot.target</code></td><td>Der Gegner, auf den sie zielt.</td></tr><tr><td><code>shot.angle</code></td><td>Die Richtung zu ihm im Bogenmaß. 0 ist rechts, positiv ist unten.</td></tr><tr><td><code>shot.dmg</code></td><td>Der Schaden dieses Treffers.</td></tr><tr><td><code>shot.range</code></td><td>Die Reichweite im Moment.</td></tr><tr><td><code>shot.level</code></td><td>Die Stufe der Waffe, 1 bis 3.</td></tr></tbody></table></div>
+</section>
+
+<section id="foe"><h2>Bau einen neuen Gegner</h2>
+<p>Neue Gegner stehen in <code>foes</code>. Dieses Schachtel-Pop-up schießt alle 3 Sekunden auf dich und wird zu zwei kleinen Pop-ups, wenn du es schließt.</p>
+<figure class="code" data-file="nesting-popup.js"><figcaption><span>nesting-popup.js</span><button type="button" class="run">Starten</button><button type="button" class="copy">Kopieren</button></figcaption><pre tabindex="0"><code>Browsiege.mod({
+  api: 1,
+  id: 'nesting-popup',
+  version: '1.0.0',
+  name: 'Schachtel-Pop-up',
+  about: 'Es schießt und wird beim Schließen zu zwei kleinen Pop-ups',
+  foes: {
+    nest: {
+      name: 'Schachtel-Pop-up',
+      hp: 24,
+      speed: 60,
+      touch: 10,
+      bytes: 2,
+      look: { w: 64, h: 44, bar: '#5b3fd6', body: '#ffffff' },
+      waves: { 1: 4, 2: 5, 3: 6, endless: 8 },
+      step(game, foe, dt) {
+        foe.data.wait = (foe.data.wait ?? 2) - dt;
+        if (foe.data.wait &#62; 0) return;
+        foe.data.wait = 3;
+        const angle = Math.atan2(game.player.y - foe.y, game.player.x - foe.x);
+        game.bullet({ x: foe.x, y: foe.y, angle, dmg: 6 });
+      },
+      dies(game, foe) {
+        game.spawn('popup', { x: foe.x - 20, y: foe.y }, true);
+        game.spawn('popup', { x: foe.x + 20, y: foe.y }, true);
+      },
+    },
+  },
+});</code></pre></figure>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">Was du schreibst</th><th scope="col">Was es bedeutet</th></tr></thead><tbody><tr><td><code>hp, speed, touch, bytes</code></td><td>Leben, Tempo, Schaden bei Berührung und Bytes, wie in der Tabelle oben.</td></tr><tr><td><code>look</code></td><td>Wie er aussieht. Mit Breite, Höhe und den Farben für Titelleiste und Fläche bekommst du ein kleines Fenster mit Gesicht. Du kannst ihn auch selbst zeichnen, siehe nächster Teil.</td></tr><tr><td><code>color</code></td><td>Die Farbe der Stücke, in die er zerbricht.</td></tr><tr><td><code>flies</code></td><td>Mit <code>true</code> fliegt er über Bilder hinweg.</td></tr><tr><td><code>heavy</code></td><td>Mit <code>true</code> lässt er sich nicht zurückstoßen.</td></tr><tr><td><code>move</code></td><td>Ohne Angabe läuft er direkt auf dich zu. Mit <code>'none'</code> bewegst du ihn selbst, indem du in <code>step()</code> <code>foe.x</code> und <code>foe.y</code> änderst.</td></tr><tr><td><code>waves</code></td><td>Wie viele in welcher Welle kommen. <code>endless</code> meint die Wellen nach der 10. Ohne Angabe kommt er nie von selbst, nur durch <code>game.spawn()</code>.</td></tr><tr><td><code>step(game, foe, dt)</code></td><td>Läuft bei jedem Schritt und lässt ihn etwas tun.</td></tr><tr><td><code>dies(game, foe)</code></td><td>Läuft, wenn er besiegt wurde.</td></tr></tbody></table></div>
+<p>An einem <code>foe</code> kannst du <code>x</code>, <code>y</code>, <code>hp</code>, <code>maxHp</code>, <code>kind</code>, <code>id</code> und <code>dead</code> ablesen. Zeiten und Notizen zu einem einzelnen Gegner gehören in <code>foe.data</code>.</p>
+</section>
+
+<section id="picture"><h2>Zeichne ihn in Pixeln</h2>
+<p>Ersetz <code>look</code> durch ein Bild aus Zeichen. Jedes Zeichen ist ein Pixel, <code>.</code> ist leer, und die Farben der anderen stehen in <code>colors</code>.</p>
+<figure class="code" data-file="pixel-bug.js"><figcaption><span>pixel-bug.js</span><button type="button" class="run">Starten</button><button type="button" class="copy">Kopieren</button></figcaption><pre tabindex="0"><code>const BODY = [
+  '..k......k..',
+  '...k....k...',
+  '...kkkkkk...',
+  '..krrrrrrk..',
+  '.krwkrrwkrk.',
+  '.krrrrrrrrk.',
+  '.krrkrrkrrk.',
+  '..krrrrrrk..',
+];
+
+Browsiege.mod({
+  api: 1,
+  id: 'pixel-bug',
+  version: '1.0.0',
+  name: 'Pixelkäfer',
+  about: 'Ein schneller, selbst gezeichneter Gegner',
+  foes: {
+    bug: {
+      name: 'Pixelkäfer',
+      hp: 6,
+      speed: 110,
+      touch: 5,
+      bytes: 1,
+      color: '#ff4d4d',
+      look: {
+        colors: { k: '#1d1a24', r: '#ff4d4d', w: '#ffffff' },
+        scale: 3,
+        frames: [
+          [...BODY, '.k.k....k.k.'],
+          [...BODY, '..k.k..k.k..'],
+        ],
+      },
+      waves: { 1: 12, 2: 12, 3: 14, endless: 14 },
+    },
+  },
+});</code></pre></figure>
+<p>In <code>frames</code> stehen ein bis vier Bilder, ab zwei läuft er. Alle Bilder brauchen gleich viele Zeilen und alle Zeilen die gleiche Länge, höchstens 64 × 64. <code>scale</code> ist die Größe eines Pixels, von 1 bis 4, normal ist 2. Die Füße stehen in der Mitte der untersten Zeile.</p>
+</section>
+
+<section id="boost"><h2>Bau eine Verstärkung</h2>
+<p>Neue Verstärkungen stehen in <code>boosts</code> und tauchen zwischen den Wellen im Laden auf. Das Angebot ist zufällig. Ist deine nicht dabei, lass dir neue Angebote geben. In diesem Beispiel startest du mit 100 Bytes, damit du sie leichter testen kannst.</p>
+<figure class="code" data-file="coffee.js"><figcaption><span>coffee.js</span><button type="button" class="run">Starten</button><button type="button" class="copy">Kopieren</button></figcaption><pre tabindex="0"><code>Browsiege.mod({
+  api: 1,
+  id: 'coffee',
+  version: '1.0.0',
+  name: 'Kaffee',
+  about: 'Neu im Laden: Du greifst schneller an, aber Treffer tun mehr weh',
+  numbers: { rules: { startBytes: 100 } },
+  boosts: {
+    coffee: {
+      name: 'Kaffee',
+      about: 'Schnellere Angriffe, mehr erlittener Schaden und etwas Leben',
+      price: 16,
+      max: 3,
+      like: { haste: 2, armor: -1 },
+      buy(game, count) {
+        game.heal(10 * count);
+      },
+    },
+  },
+});</code></pre></figure>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">Was du schreibst</th><th scope="col">Was es bedeutet</th></tr></thead><tbody><tr><td><code>price, max</code></td><td>Der Preis, von 0 bis 200, und wie oft man sie kaufen kann, von 1 bis 99. Normal ist 5.</td></tr><tr><td><code>like</code></td><td>Zählt wie so viele Verstärkungen des Spiels, von -10 bis 10. Die Kennungen stehen oben in der Tabelle. Negative Zahlen bewirken das Gegenteil. <code>maxHp</code> geht hier nicht.</td></tr><tr><td><code>buy(game, count)</code></td><td>Läuft beim Kauf. <code>count</code> ist die Anzahl, die man jetzt hat.</td></tr></tbody></table></div>
+</section>
+
+<section id="game"><h2>Was game alles kann</h2>
+<p>Alle deine Funktionen bekommen <code>game</code>. Es ist die einzige Tür zwischen Mod und Spiel.</p>
+<h3>Nachsehen</h3>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">Was du schreibst</th><th scope="col">Was es bedeutet</th></tr></thead><tbody><tr><td><code>game.wave</code></td><td>Die aktuelle Welle, ab 1 gezählt.</td></tr><tr><td><code>game.time, game.left</code></td><td>Sekunden seit Beginn der Welle und verbleibende Sekunden.</td></tr><tr><td><code>game.kills, game.bytes</code></td><td>Besiegte Gegner und Bytes in der Tasche.</td></tr><tr><td><code>game.field</code></td><td>Das Feld: <code>x</code>, <code>y</code>, <code>w</code>, <code>h</code>. Am Handy ist es kleiner, also nimm keine festen Positionen.</td></tr><tr><td><code>game.player</code></td><td><code>x</code>, <code>y</code>, <code>hp</code>, <code>maxHp</code> und <code>angle</code> der Spielfigur.</td></tr><tr><td><code>game.run</code></td><td>Eine leere Kiste für deine Notizen, jede Runde neu.</td></tr><tr><td><code>game.foes(range, from)</code></td><td>Gegner in der Nähe, der nächste zuerst. Ohne Abstand alle.</td></tr><tr><td><code>game.clear(a, b)</code></td><td><code>true</code>, wenn zwischen zwei Punkten nichts im Weg steht.</td></tr><tr><td><code>game.has(id)</code></td><td>Wie oft man eine Verstärkung hat, oder die Stufe einer Waffe. Sonst 0.</td></tr></tbody></table></div>
+<h3>Zufall</h3>
+<p>Nimm für alles, was den Ausgang beeinflusst, diese drei und nie <code>Math.random()</code>. So ergibt derselbe Startwert immer dieselbe Runde. Das wäre später auch für einen Mehrspielermodus nötig.</p>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">Was du schreibst</th><th scope="col">Was es bedeutet</th></tr></thead><tbody><tr><td><code>game.random()</code></td><td>Eine Zahl zwischen 0 und 1.</td></tr><tr><td><code>game.between(low, high)</code></td><td>Eine Zahl zwischen den beiden.</td></tr><tr><td><code>game.pick(list)</code></td><td>Ein Eintrag aus einer Liste.</td></tr></tbody></table></div>
+<h3>Handeln</h3>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">Was du schreibst</th><th scope="col">Was es bedeutet</th></tr></thead><tbody><tr><td><code>game.shoot({ angle, dmg, … })</code></td><td>Schießt eine Kugel. Möglich sind auch <code>speed</code>, <code>range</code>, <code>x</code>, <code>y</code>, <code>color</code>, <code>picture</code>, <code>pierce</code> (geht durch Gegner), <code>blast</code> (Explosionsradius) und <code>spin</code> (dreht sich).</td></tr><tr><td><code>game.damage(foe, dmg, push)</code></td><td>Verletzt einen Gegner direkt. <code>push</code> ist, wie stark er weggestoßen wird.</td></tr><tr><td><code>game.blast(x, y, range, dmg)</code></td><td>Eine Explosion an einer Stelle.</td></tr><tr><td><code>game.spawn(kind, at, now)</code></td><td>Holt einen Gegner aufs Feld, aus dem Spiel oder von dir. Mit <code>true</code> für <code>now</code> kommt er ohne Warnung. Gibt <code>false</code> zurück, wenn das Feld voll ist. Die Vollbildwerbung geht nicht.</td></tr><tr><td><code>game.bullet({ x, y, angle, speed, dmg })</code></td><td>Eine rote Kugel, die die Spielfigur verletzt.</td></tr><tr><td><code>game.hurtPlayer(dmg)</code></td><td>Verletzt die Spielfigur.</td></tr><tr><td><code>game.heal(hp)</code></td><td>Heilt die Spielfigur.</td></tr><tr><td><code>game.drop(x, y, bytes)</code></td><td>Lässt Bytes fallen.</td></tr><tr><td><code>game.after(secs, fn)</code></td><td>Macht etwas ein paar Sekunden später. Endet die Welle vorher, fällt es aus.</td></tr></tbody></table></div>
+<h3>Bild und Ton</h3>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">Was du schreibst</th><th scope="col">Was es bedeutet</th></tr></thead><tbody><tr><td><code>game.text(x, y, words, color)</code></td><td>Kleiner Text, der nach oben schwebt.</td></tr><tr><td><code>game.banner(big, small)</code></td><td>Ein großer Titel auf dem Bildschirm mit einer kleinen Zeile.</td></tr><tr><td><code>game.bolt(a, b, color)</code></td><td>Ein Blitz zwischen zwei Punkten, ohne Schaden.</td></tr><tr><td><code>game.burst(x, y, color, pieces)</code></td><td>Eine Handvoll fliegender Stücke.</td></tr><tr><td><code>game.sound(name)</code></td><td>Spielt einen Ton: <code>shot</code>, <code>rocket</code>, <code>hit</code>, <code>punch</code>, <code>boom</code>, <code>crash</code>, <code>coin</code>, <code>ok</code>, <code>fail</code>, <code>door</code> oder <code>siren</code>.</td></tr></tbody></table></div>
+<p>Die API ist eine TypeScript-Datei mit Typ und Standardwert von allem. Leg sie in denselben Ordner wie deinen Mod, dann gibt dir ein Editor wie VS Code Hinweise.</p>
+<p><a class="btn" href="../mods/browsiege-mod.d.ts" download>API herunterladen</a></p>
+</section>
+
+<section id="limits"><h2>Grenzen</h2>
+<ul><li>Ein Mod läuft in einem abgeschotteten Rahmen. Er kommt nicht ins Netz, lädt keine Bilder oder anderen Skripte und erreicht weder die Seite noch deine Konten oder den Speicher. Alles muss in dieser einen Datei stehen.</li><li>Auf dem Feld sind höchstens 60 Gegner, 300 eigene und 400 gegnerische Kugeln. Was darüber hinausgeht, erscheint nicht.</li><li>Ein Mod kann bis zu 12 Waffen, 12 Gegner und 12 Verstärkungen hinzufügen. Ihre Kennungen müssen anders sein als die des Spiels.</li><li>Wenn eine Funktion scheitert, wird nur sie abgeschaltet. Das Spiel läuft weiter, und der Grund steht unten am Bildschirm.</li><li>Schreib keine Schleife, die nie endet. Sie friert die ganze Seite ein, und du kannst nur noch den Tab schließen.</li></ul>
+</section>
+
+<section id="errors"><h2>Wenn etwas nicht klappt</h2>
+<p>Die Meldungen sind auf Englisch. Vor dem Doppelpunkt steht die Stelle. Das sind die häufigsten:</p>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">Was du siehst</th><th scope="col">Was du tun kannst</th></tr></thead><tbody><tr><td><code>not valid JSON: …</code></td><td>Das JSON ist kaputt. Meist fehlt ein Komma, nach dem letzten Eintrag steht eins zu viel, oder die Anführungszeichen sind nicht gerade.</td></tr><tr><td><code>Browsiege.mod() was not called</code></td><td>Die Datei ruft <code>Browsiege.mod()</code> nie auf, oder du hast JSON als <code>.js</code> gespeichert.</td></tr><tr><td><code>numbers.foes.poup: unknown key</code></td><td>Ein Tippfehler. Hier müsste <code>popup</code> stehen.</td></tr><tr><td><code>numbers.player.speed: needs a number from 80 to 400</code></td><td>Die Zahl ist zu groß oder zu klein, oder sie steht in Anführungszeichen.</td></tr><tr><td><code>id: is missing</code></td><td>Eine Pflichtangabe fehlt.</td></tr><tr><td><code>foes.bug.look.frames: all frames and rows need the same size</code></td><td>Eine Zeile im Bild ist länger oder kürzer als die anderen.</td></tr><tr><td><code>bug.dies: there is no foe called gost</code></td><td>Der Code ist beim Laufen gescheitert. Hier ist die Kennung in <code>game.spawn()</code> falsch geschrieben.</td></tr></tbody></table></div>
+</section>
+
+<section id="share"><h2>Lass andere spielen</h2>
+<p>Schick die Datei weiter. Am Handy oder Computer lässt sie sich unter <a href="mod.html">Spiel deinen eigenen Mod</a> öffnen. Später öffnen wir ein öffentliches Repository. Eingereichte Mods erscheinen nach der Prüfung auf der <a href="mods.html">Mods-Seite</a>.</p>
+<p>Ausführlichere Beispiele sind die drei von der Mods-Seite:</p>
+<ul><li><a href="../mods/double-tide.json">double-tide.json</a>: nur Zahlen, mit neu abgestimmter Schwierigkeit.</li><li><a href="../mods/static-coil.js">static-coil.js</a>: ein Blitz, der von Gegner zu Gegner springt.</li><li><a href="../mods/zombie-tab.js">zombie-tab.js</a>: ein selbst gezeichneter Gegner, der nach dem Schließen einmal zurückkommt.</li></ul>
+<p class="go"><a class="btn" href="mod.html">Spiel deinen eigenen Mod</a> <a class="btn" href="mods.html">Zurück zu den Mods</a></p>
+</section>
+</article>
+</div>
+</main>
+
+<footer><nav class="map-all in" aria-label="Seitennavigation"><ul><li><a href="./">Start</a></li><li><a href="./#city">Reiß die Stadt ab</a></li><li><a href="./#tide">Pop-up-Flut</a></li><li><a href="./#play">Steuerung</a></li><li><a href="./#install">Installieren</a></li></ul><ul><li><a href="games.html">Alle Spiele</a></li><li><a href="tide.html">Pop-up-Flut ohne Installation</a></li><li><a href="level-daily.html">Tagesblatt</a></li><li><a href="level-sale.html">Nachtverkauf</a></li><li><a href="level-inbox.html">Posteingang</a></li></ul><ul><li><a href="mods.html">Alle Mods</a></li><li><a href="mods.html#play">Klick und los</a></li><li><a href="mod-guide.html" aria-current="page">Mod-Anleitung</a></li><li><a href="packs.html">Grafikpakete</a></li><li><a href="packs.html#skins">Outfits</a></li><li><a href="packs.html#stickers">Sticker</a></li><li><a href="packs.html#walls">Hintergründe</a></li><li><a href="packs.html#make">Selbst zeichnen</a></li></ul><ul><li><b>Sprachen</b></li><li><a href="../mod-guide.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a></li><li><a href="../en/mod-guide.html" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="../fr/mod-guide.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../de/mod-guide.html" lang="de" hreflang="de" data-lang="de" aria-current="true">Deutsch</a></li><li><a href="../pt/mod-guide.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></li></ul></nav>
+<p class="in fine">Outfits, Sticker und Hintergründe sind für den privaten Gebrauch. In Streams, Videos und Screenshots dürfen sie vorkommen. Bitte nicht weiterverkaufen und nicht auf Waren drucken.</p></footer>
+<script src="../ui.js"></script>
+<script>{
+// Copy a sample, or hand it to mod.html, which plays what it finds under this key.
+const said = "Kopiert";
+for (const f of document.querySelectorAll('.code')) {
+  const text = f.querySelector('pre').textContent;
+  const copy = f.querySelector('.copy');
+  const label = copy.textContent;
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      copy.textContent = said;
+      setTimeout(() => (copy.textContent = label), 1500);
+    } catch {
+      getSelection().selectAllChildren(f.querySelector('pre')); // no permission: select it, so that the keys work
+    }
+  };
+  f.querySelector('.run')?.addEventListener('click', () => {
+    sessionStorage.setItem('browsiege-try', JSON.stringify({ text, file: f.dataset.file, back: f.closest('section').id }));
+    location.assign('mod.html#try');
+  });
+}
+}</script>
+</body>
+</html>

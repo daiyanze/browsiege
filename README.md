@@ -31,6 +31,14 @@
 - `site/play/arcade.js` 和 `mods.js` 由私有的游戏仓库用 `node build.mjs --web` 生成。游戏和 Mod 跑在 `sandbox="allow-scripts"` 的框里，不能联网，也读不到网站的存储。`play()` 会给所在页面加 `frame-src 'none'`，所以 `mod.html` 里不要再嵌别的框。
 - 加一个 Mod：在游戏仓库的 `mods/` 加好并构建，复制 `arcade.js`、`mods.js`，再放五张 1080×608 的截图 `site/mods/<编号>-<语言>.webp`。`site/mods/` 里还有样例的源文件和接口说明 `browsiege-mod.d.ts`，给写 Mod 的人看。
 
+## Mod 教程
+
+`mod-guide.html` 教人做 Mod，由 `templates/mod-guide.html`、`guide/` 和 `i18n/guide/<语言>.json` 拼成，样式在 `site/guide.css`。
+
+- `guide/` 里的 `.json`、`.js` 是教程的示例代码，`{{…}}` 换成各语言的文字。代码块上的“运行”把代码存进 `sessionStorage` 的 `browsiege-try`，再打开 `mod.html#try`。
+- `guide/guide.mjs` 里有游戏原来的数值和允许的范围。游戏改了平衡、接口或范围，这里和译文里的数字也要改。
+- 小标题用得意黑，改了中文标题要重新裁字体。
+
 ## 关卡
 
 `level-daily.html`（城市）、`level-sale.html` 和 `level-inbox.html`（弹窗潮）是三个专门用来玩的假网站，样式在 `site/level.css`，图在 `site/play/`。

@@ -1,0 +1,12 @@
+{
+  "api": 1,
+  "id": "slow-popups",
+  "version": "1.0.0",
+  "name": "{{firstName}}",
+  "about": "{{firstAbout}}",
+  "numbers": {
+    "foes": {
+      "popup": { "speed": 46 }
+    }
+  }
+}

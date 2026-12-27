@@ -43,7 +43,7 @@ pre{margin:0;max-height:40vh;overflow:auto;white-space:pre-wrap;overflow-wrap:an
   <p>选一个 .json 或 .js 文件，只在这台设备上打开，不会上传。写错了会告诉你错在哪。</p>
   <div id="wrong" role="alert" hidden><b>这个 Mod 打不开</b><pre></pre></div>
   <label><input type="file" id="file" accept=".json,.js">选择文件</label>
-  <p class="links"><a href="mods/browsiege-mod.d.ts" download>下载接口说明</a> <a href="mods/static-coil.js">看样例代码</a> <a href="mods.html">返回 Mods</a></p>
+  <p class="links"><a href="mod-guide.html">Mod 教程</a> <a href="mods/browsiege-mod.d.ts" download>下载接口说明</a> <a href="mods/static-coil.js">看样例代码</a> <a href="mods.html">返回 Mods</a></p>
 </main>
 <div id="stage" hidden></div>
 <div id="slip" role="alert" hidden><pre></pre><button type="button">知道了</button></div>
@@ -78,7 +78,18 @@ function run(mod, leave) {
   });
 }
 
+/** A sample from the guide. The game's frame takes it like any file. */
+function tried() {
+  try {
+    return location.hash === '#try' && JSON.parse(sessionStorage.getItem('browsiege-try'));
+  } catch {
+    return null;
+  }
+}
+
 function open() {
+  const t = tried();
+  if (t) return run({ text: t.text, script: t.file.endsWith('.js'), key: 'try:' + t.file }, () => location.assign('mod-guide.html#' + t.back));
   const m = BROWSIEGE_MODS.find((x) => x.id === location.hash.slice(1));
   if (m) run({ text: m.text, script: m.script, key: `${m.id}@${m.version}` }, () => location.assign('mods.html#play'));
   else pick();

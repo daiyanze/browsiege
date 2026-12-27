@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guia de mods: faça o seu mod do Browsiege</title>
+<meta name="description" content="Comece mudando um número e depois crie uma arma, um inimigo e um bônus. Cada exemplo abre com um clique.">
+<meta property="og:title" content="Guia de mods: faça o seu mod do Browsiege">
+<meta property="og:description" content="Comece mudando um número e depois crie uma arma, um inimigo e um bônus. Cada exemplo abre com um clique.">
+<meta property="og:image" content="https://daiyanze.github.io/browsiege/og-pt.png">
+<meta property="og:url" content="https://daiyanze.github.io/browsiege/pt/mod-guide.html">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://daiyanze.github.io/browsiege/pt/mod-guide.html">
+<link rel="alternate" hreflang="zh-CN" href="https://daiyanze.github.io/browsiege/mod-guide.html">
+<link rel="alternate" hreflang="en" href="https://daiyanze.github.io/browsiege/en/mod-guide.html">
+<link rel="alternate" hreflang="fr" href="https://daiyanze.github.io/browsiege/fr/mod-guide.html">
+<link rel="alternate" hreflang="de" href="https://daiyanze.github.io/browsiege/de/mod-guide.html">
+<link rel="alternate" hreflang="pt-BR" href="https://daiyanze.github.io/browsiege/pt/mod-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://daiyanze.github.io/browsiege/en/mod-guide.html">
+<script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../poster.css">
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<header class="solid"><div class="in">
+  <a class="logo" href="./"><img src="../icon.png" alt="">Browsiege</a>
+  <nav class="site" aria-label="Navegação do site"><a href="./">Início</a><details class="drop"><summary>Jogos</summary><div><a href="games.html">Todos os jogos</a><a href="tide.html">Maré de pop-ups sem instalar</a><a href="level-daily.html">Página do Dia</a><a href="level-sale.html">Queima da Noite</a><a href="level-inbox.html">Notificações</a></div></details><details class="drop"><summary class="here">Mods</summary><div><a href="mods.html">Todos os mods</a><a href="mods.html#play">Clique e jogue</a><a href="mod-guide.html" aria-current="page">Guia de mods</a><a href="packs.html">Pacotes</a><a href="packs.html#make">Desenhe o seu</a></div></details><a href="./#install">Instalar</a></nav>
+  <div class="tools"><details class="drop langs"><summary aria-label="Idioma: Português">Português</summary><div><a href="../mod-guide.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/mod-guide.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/mod-guide.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/mod-guide.html" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../pt/mod-guide.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt" aria-current="true">Português</a></div></details><button id="theme" type="button" aria-label="Modo escuro" title="Modo escuro"></button></div>
+  <details class="drop menu"><summary aria-label="Menu"></summary><div><a href="./">Início</a><a href="games.html">Todos os jogos</a><div class="sub"><a href="tide.html">Maré de pop-ups sem instalar</a><a href="level-daily.html">Página do Dia</a><a href="level-sale.html">Queima da Noite</a><a href="level-inbox.html">Notificações</a></div><a href="mods.html">Todos os mods</a><div class="sub"><a href="mods.html#play">Clique e jogue</a><a href="mod-guide.html" aria-current="page">Guia de mods</a><a href="packs.html">Pacotes</a><a href="packs.html#make">Desenhe o seu</a></div><a href="./#install">Instalar</a><div class="row"><a href="../mod-guide.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/mod-guide.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/mod-guide.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/mod-guide.html" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../pt/mod-guide.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt" aria-current="true">Português</a></div></div></details>
+</div></header>
+
+<main>
+<section class="top"><div class="in">
+  <div><h1>Faça um mod</h1><p>Os mods mudam a Maré de pop-ups. Nas três primeiras partes, basta editar um arquivo de texto. Depois é preciso saber um pouco de JavaScript. Todo exemplo completo tem um botão Rodar para jogar na hora.</p></div>
+  <img src="../home/raised.svg" width="500" height="750" alt="">
+</div></section>
+
+<div class="in doc">
+<nav class="toc" aria-label="Conteúdo"><b>Conteúdo</b><ol><li><a href="#first">Comece pelo menor</a></li><li><a href="#head">O começo de todo mod</a></li><li><a href="#numbers">Mude os números</a></li><li><a href="#hooks">Escreva seu primeiro código</a></li><li><a href="#weapon">Crie uma arma</a></li><li><a href="#foe">Crie um inimigo</a></li><li><a href="#picture">Desenhe em pixels</a></li><li><a href="#boost">Crie um bônus</a></li><li><a href="#game">O que game sabe fazer</a></li><li><a href="#limits">Limites</a></li><li><a href="#errors">Quando algo dá errado</a></li><li><a href="#share">Deixe outros jogarem</a></li></ol></nav>
+<article>
+<section id="first"><h2>Comece pelo menor</h2>
+<p>Este mod faz uma coisa só: os pop-ups pequenos andam na metade da velocidade. É um arquivo JSON, sem código.</p>
+<figure class="code" data-file="slow-popups.json"><figcaption><span>slow-popups.json</span><button type="button" class="run">Rodar</button><button type="button" class="copy">Copiar</button></figcaption><pre tabindex="0"><code>{
+  &#34;api&#34;: 1,
+  &#34;id&#34;: &#34;slow-popups&#34;,
+  &#34;version&#34;: &#34;1.0.0&#34;,
+  &#34;name&#34;: &#34;Pop-ups lentos&#34;,
+  &#34;about&#34;: &#34;Os pop-ups pequenos andam na metade da velocidade&#34;,
+  &#34;numbers&#34;: {
+    &#34;foes&#34;: {
+      &#34;popup&#34;: { &#34;speed&#34;: 46 }
+    }
+  }
+}</code></pre></figure>
+<ol><li>Crie um arquivo em qualquer editor de texto, cole o texto acima e salve como <code>slow-popups.json</code>.</li><li>Abra <a href="mod.html">Jogue o seu próprio mod</a> e escolha o arquivo. O jogo começa na hora.</li><li>Troque <code>46</code> por outro número, salve e escolha o arquivo de novo para ver a diferença. A velocidade normal é 92.</li></ol>
+<p>O arquivo abre só no seu aparelho e nunca é enviado. Se algo estiver errado, a página diz onde.</p>
+</section>
+
+<section id="head"><h2>O começo de todo mod</h2>
+<p>Estes itens são iguais quer você mude números, quer escreva código. Todos são obrigatórios, menos o autor.</p>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">O que você escreve</th><th scope="col">O que significa</th></tr></thead><tbody><tr><td><code>api</code></td><td>A versão do formato. Por enquanto, escreva <code>1</code>.</td></tr><tr><td><code>id</code></td><td>O código do mod: de 3 a 32 letras minúsculas, números ou hifens, começando com uma letra. Não mude depois de publicar.</td></tr><tr><td><code>version</code></td><td>Um número de versão como <code>1.0.0</code>.</td></tr><tr><td><code>name</code></td><td>O nome, com até 40 caracteres.</td></tr><tr><td><code>about</code></td><td>Uma frase sobre o mod, com até 200 caracteres.</td></tr><tr><td><code>author</code></td><td>O seu nome, com até 40 caracteres. Opcional.</td></tr></tbody></table></div>
+<p>Todo texto que os jogadores veem pode ser um só, ou um por idioma. Se faltar um idioma, aparece o inglês. O jogo fala chinês, inglês, francês, alemão e português.</p>
+<figure class="code"><figcaption><span>JavaScript</span><button type="button" class="copy">Copiar</button></figcaption><pre tabindex="0"><code>name: {
+  zh: '烟花筒',
+  en: 'Firework',
+  fr: 'Feu d’artifice',
+  de: 'Feuerwerk',
+  pt: 'Fogos',
+},</code></pre></figure>
+</section>
+
+<section id="numbers"><h2>Mude os números</h2>
+<p>Todas as mudanças ficam em <code>numbers</code>. Escreva só o que quer mudar, o resto continua igual. Este exemplo mexe um pouco em tudo.</p>
+<figure class="code" data-file="big-hammer.json"><figcaption><span>big-hammer.json</span><button type="button" class="run">Rodar</button><button type="button" class="copy">Copiar</button></figcaption><pre tabindex="0"><code>{
+  &#34;api&#34;: 1,
+  &#34;id&#34;: &#34;big-hammer&#34;,
+  &#34;version&#34;: &#34;1.0.0&#34;,
+  &#34;name&#34;: &#34;Martelão&#34;,
+  &#34;about&#34;: &#34;Um martelo mais pesado contra mais pop-ups, e mais duros&#34;,
+  &#34;numbers&#34;: {
+    &#34;player&#34;: { &#34;hp&#34;: 150, &#34;speed&#34;: 220 },
+    &#34;weapons&#34;: { &#34;hammer&#34;: { &#34;dmg&#34;: 60, &#34;cd&#34;: 0.9 } },
+    &#34;foes&#34;: { &#34;popup&#34;: { &#34;hp&#34;: 20 }, &#34;note&#34;: { &#34;bytes&#34;: 3 } },
+    &#34;boosts&#34;: { &#34;regen&#34;: { &#34;price&#34;: 8, &#34;max&#34;: 10 } },
+    &#34;rules&#34;: { &#34;crowd&#34;: 1.5, &#34;startBytes&#34;: 40 },
+    &#34;starters&#34;: [&#34;hammer&#34;],
+    &#34;waves&#34;: {
+      &#34;1&#34;: { &#34;secs&#34;: 30, &#34;foes&#34;: { &#34;popup&#34;: 40, &#34;note&#34;: 6 } }
+    }
+  }
+}</code></pre></figure>
+<p>As tabelas abaixo mostram os números normais do jogo. As distâncias são em pixels, os tempos em segundos e a velocidade em pixels por segundo.</p>
+<h3>O jogador: player</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Código</th><th scope="col">O que é</th><th scope="col">Normal</th><th scope="col">Mínimo</th><th scope="col">Máximo</th></tr></thead><tbody><tr><td><code>hp</code></td><td>Vida máxima</td><td>100</td><td>1</td><td>1000</td></tr><tr><td><code>speed</code></td><td>Velocidade ao andar</td><td>190</td><td>80</td><td>400</td></tr><tr><td><code>magnet</code></td><td>De que distância os bytes são coletados</td><td>90</td><td>20</td><td>600</td></tr></tbody></table></div>
+<h3>Inimigos: foes</h3>
+<p>Em cada inimigo dá para mudar a vida, a velocidade, o dano ao encostar e os bytes que solta. A vida vai de 1 a 500, a velocidade de 0 a 300, o dano de 0 a 60 e os bytes de 0 a 20. Números que já são grandes podem subir mais: até 4 vezes a vida e os bytes, e 2 vezes a velocidade. Os inimigos também ganham vida a cada onda.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Código</th><th scope="col">O que é</th><th scope="col">Vida</th><th scope="col">Velocidade</th><th scope="col">Dano ao encostar</th><th scope="col">Bytes que solta</th></tr></thead><tbody><tr><td><code>popup</code></td><td>Pop-up pequeno</td><td>10</td><td>92</td><td>8</td><td>1</td></tr><tr><td><code>banner</code></td><td>Banner</td><td>22</td><td>560</td><td>16</td><td>2</td></tr><tr><td><code>note</code></td><td>Notificação</td><td>8</td><td>135</td><td>6</td><td>1</td></tr><tr><td><code>timer</code></td><td>Pop-up de contagem, explode perto de você</td><td>14</td><td>120</td><td>0</td><td>2</td></tr><tr><td><code>cookie</code></td><td>Pop-up de cookies</td><td>45</td><td>58</td><td>12</td><td>3</td></tr><tr><td><code>crumb</code></td><td>Migalhas de um pop-up de cookies</td><td>6</td><td>125</td><td>5</td><td>0</td></tr><tr><td><code>video</code></td><td>Vídeo automático, atira anéis de balas</td><td>30</td><td>72</td><td>8</td><td>3</td></tr><tr><td><code>captcha</code></td><td>CAPTCHA, seus quadrados deixam você lento</td><td>36</td><td>60</td><td>8</td><td>3</td></tr><tr><td><code>wheel</code></td><td>Roleta de prêmios</td><td>900</td><td>42</td><td>14</td><td>25</td></tr><tr><td><code>boss</code></td><td>O anúncio de tela cheia da onda 10</td><td>8000</td><td>170</td><td>14</td><td>60</td></tr></tbody></table></div>
+<h3>Armas: weapons</h3>
+<p>O dano vai de 1 a 300, o tempo entre tiros de 0,08 a 10 segundos e o alcance de 30 a 800. Nos níveis 2 e 3, a arma causa 1,5 e 2,2 vezes o dano.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Código</th><th scope="col">O que é</th><th scope="col">Dano por acerto</th><th scope="col">Segundos entre tiros</th><th scope="col">Alcance</th></tr></thead><tbody><tr><td><code>hammer</code></td><td>Martelo DEL: Acerta tudo à sua volta e empurra os inimigos</td><td>20</td><td>0,6</td><td>74</td></tr><tr><td><code>pistol</code></td><td>Pistola Ping: Atira no inimigo mais próximo, longo alcance</td><td>8</td><td>0,35</td><td>320</td></tr><tr><td><code>shield</code></td><td>Escudo antianúncio: Dois escudos giram ao seu redor, batem nos inimigos e param balas</td><td>11</td><td>0,32</td><td>56</td></tr><tr><td><code>rocket</code></td><td>Lança-DDoS: Lento, mas explode um grupo inteiro e a sua proteção também</td><td>30</td><td>1,8</td><td>340</td></tr><tr><td><code>spread</code></td><td>Escopeta de colar: Cinco tiros de uma vez, curto alcance</td><td>6</td><td>0,9</td><td>185</td></tr><tr><td><code>dart</code></td><td>Dardo de cursor: Vai e volta, atravessando inimigos e proteções</td><td>12</td><td>1,1</td><td>240</td></tr></tbody></table></div>
+<h3>Bônus: boosts</h3>
+<p>Os bônus são vendidos na loja entre as ondas. O preço vai de 0 a 200 e a quantidade de 0 a 99. Os preços sobem a cada onda.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Código</th><th scope="col">O que é</th><th scope="col">Preço</th><th scope="col">Máximo de compras</th></tr></thead><tbody><tr><td><code>damage</code></td><td>Letra grande: Dano de todas as armas +15%</td><td>18</td><td>99</td></tr><tr><td><code>haste</code></td><td>Overclock: Velocidade de ataque +15%</td><td>18</td><td>8</td></tr><tr><td><code>crit</code></td><td>Modo escuro: Chance de crítico +10%, com dano em dobro</td><td>18</td><td>6</td></tr><tr><td><code>multi</code></td><td>Abas demais: Pistola, foguetes e dardos disparam 1 a mais, a escopeta 3 a mais. Cada tiro causa 20% menos dano</td><td>24</td><td>3</td></tr><tr><td><code>maxHp</code></td><td>Limpar o cache: Vida máxima +20 e cura 20</td><td>15</td><td>99</td></tr><tr><td><code>regen</code></td><td>Salvar sozinho: Cura 0,5 de vida por segundo</td><td>15</td><td>6</td></tr><tr><td><code>armor</code></td><td>Conteúdo pago: Dano recebido -10%</td><td>17</td><td>5</td></tr><tr><td><code>dodge</code></td><td>Aba anônima: 8% de chance de escapar do dano</td><td>17</td><td>5</td></tr><tr><td><code>speed</code></td><td>Sinal 5G: Velocidade ao andar +8%</td><td>15</td><td>5</td></tr><tr><td><code>range</code></td><td>Tela larga: Alcance das armas +15%, menos o escudo</td><td>15</td><td>4</td></tr><tr><td><code>magnet</code></td><td>Link magnético: Alcance de coleta +50%</td><td>12</td><td>4</td></tr><tr><td><code>calm</code></td><td>Economia de dados: Balas inimigas 10% mais lentas</td><td>14</td><td>4</td></tr></tbody></table></div>
+<h3>Regras: rules</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Código</th><th scope="col">O que é</th><th scope="col">Normal</th><th scope="col">Mínimo</th><th scope="col">Máximo</th></tr></thead><tbody><tr><td><code>crowd</code></td><td>Multiplica o número de inimigos por onda</td><td>1</td><td>0,2</td><td>3</td></tr><tr><td><code>waveTime</code></td><td>Multiplica a duração de cada onda</td><td>1</td><td>0,4</td><td>2</td></tr><tr><td><code>bytes</code></td><td>Multiplica os bytes que os inimigos soltam</td><td>1</td><td>0</td><td>5</td></tr><tr><td><code>hpGrowth</code></td><td>Vida que os inimigos ganham por onda. 0,35 é 35% a mais</td><td>0,35</td><td>0</td><td>2</td></tr><tr><td><code>dmgGrowth</code></td><td>Dano que os inimigos ganham por onda</td><td>0,04</td><td>0</td><td>0,5</td></tr><tr><td><code>weaponPrice</code></td><td>Preço de uma arma na loja</td><td>20</td><td>0</td><td>200</td></tr><tr><td><code>priceGrowth</code></td><td>Quanto a loja encarece por onda</td><td>0,15</td><td>0</td><td>1</td></tr><tr><td><code>startBytes</code></td><td>Bytes no começo</td><td>0</td><td>0</td><td>500</td></tr></tbody></table></div>
+<h3>Armas iniciais e ondas</h3>
+<p><code>starters</code> lista as armas para escolher no começo, de uma a quatro. <code>waves</code> reorganiza as ondas 1 a 9: <code>secs</code> é a duração em segundos, de 5 a 180, e <code>foes</code> diz quais inimigos vêm e quantos. Isso troca todos os inimigos normais da onda. Migalhas e o anúncio de tela cheia não podem ser usados aqui.</p>
+</section>
+
+<section id="hooks"><h2>Escreva seu primeiro código</h2>
+<p>Um mod com código é um arquivo <code>.js</code> que chama <code>Browsiege.mod()</code> uma vez e entrega o mod inteiro ao jogo. Este cura 20 de vida no começo de cada onda e solta 5 bytes extras a cada 10 pop-ups fechados.</p>
+<figure class="code" data-file="free-lunch.js"><figcaption><span>free-lunch.js</span><button type="button" class="run">Rodar</button><button type="button" class="copy">Copiar</button></figcaption><pre tabindex="0"><code>Browsiege.mod({
+  api: 1,
+  id: 'free-lunch',
+  version: '1.0.0',
+  name: 'Almoço grátis',
+  about: 'Cura a cada onda, bytes extras a cada 10 pop-ups',
+  on: {
+    waveStart(game) {
+      game.heal(20);
+    },
+    foeDies(game, foe) {
+      game.run.closed = (game.run.closed || 0) + 1;
+      if (game.run.closed % 10 === 0) {
+        game.drop(foe.x, foe.y, 5);
+        game.text(foe.x, foe.y, '+5', '#ffd400');
+      }
+    },
+  },
+});</code></pre></figure>
+<p>O jogo chama as funções de <code>on</code> na hora certa. Dá para usar <code>numbers</code> no mesmo arquivo. Para lembrar de algo, guarde em <code>game.run</code>, que é esvaziado no começo de cada partida.</p>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">O que você escreve</th><th scope="col">O que significa</th></tr></thead><tbody><tr><td><code>runStart(game)</code></td><td>Uma nova partida começa.</td></tr><tr><td><code>waveStart(game)</code></td><td>Uma onda começa.</td></tr><tr><td><code>waveEnd(game)</code></td><td>Uma onda termina.</td></tr><tr><td><code>step(game, dt)</code></td><td>Chamada o tempo todo durante a onda, até 60 vezes por segundo. <code>dt</code> é o tempo desde a última chamada, em segundos.</td></tr><tr><td><code>foeDies(game, foe)</code></td><td>O jogador venceu um inimigo.</td></tr><tr><td><code>playerHurt(game, dmg)</code></td><td>O jogador vai se machucar. Devolva outro número para mudar o dano, ou 0 para nenhum.</td></tr></tbody></table></div>
+</section>
+
+<section id="weapon"><h2>Crie uma arma</h2>
+<p>As armas novas ficam em <code>weapons</code>, cada uma com seu código. O jogo mira e conta o tempo, e chama <code>fire()</code> na hora de atirar. Este fogo de artifício solta um anel de balas, duas a mais por nível.</p>
+<figure class="code" data-file="firework.js"><figcaption><span>firework.js</span><button type="button" class="run">Rodar</button><button type="button" class="copy">Copiar</button></figcaption><pre tabindex="0"><code>Browsiege.mod({
+  api: 1,
+  id: 'firework',
+  version: '1.0.0',
+  name: 'Fogos de artifício',
+  about: 'Atira um anel de balas ao seu redor',
+  weapons: {
+    firework: {
+      name: 'Fogos de artifício',
+      short: 'Fogos',
+      about: 'Atira um anel de balas ao seu redor',
+      dmg: 7,
+      cd: 1.2,
+      range: 200,
+      starter: true,
+      fire(game, shot) {
+        const count = 6 + shot.level * 2;
+        for (let i = 0; i &#60; count; i++) {
+          game.shoot({
+            angle: shot.angle + (i / count) * Math.PI * 2,
+            dmg: shot.dmg,
+            range: shot.range,
+            speed: 420,
+            color: '#ffd400',
+          });
+        }
+      },
+    },
+  },
+});</code></pre></figure>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">O que você escreve</th><th scope="col">O que significa</th></tr></thead><tbody><tr><td><code>name, about</code></td><td>O nome, com até 30 caracteres, e uma frase, com até 90.</td></tr><tr><td><code>short</code></td><td>Um nome curto para o espaço da arma: até 9 letras, de preferência 7.</td></tr><tr><td><code>dmg</code></td><td>Dano por acerto no nível 1, de 1 a 300.</td></tr><tr><td><code>cd</code></td><td>Segundos entre dois tiros, de 0.08 a 10.</td></tr><tr><td><code>range</code></td><td>A que distância de um inimigo ela atira, de 30 a 800.</td></tr><tr><td><code>starter</code></td><td>Com <code>true</code>, dá para escolher no começo. Sem isso, só aparece na loja.</td></tr><tr><td><code>sight</code></td><td>Com <code>false</code>, também mira em inimigos atrás de imagens.</td></tr><tr><td><code>hold</code></td><td>Como é segurada: <code>'gun'</code>, <code>'hammer'</code> ou <code>'launcher'</code>.</td></tr><tr><td><code>fire(game, shot)</code></td><td>O que acontece quando atira.</td></tr></tbody></table></div>
+<p><code>shot</code> descreve este tiro. O nível e os bônus já estão contados no dano e no alcance, é só usar.</p>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">O que você escreve</th><th scope="col">O que significa</th></tr></thead><tbody><tr><td><code>shot.target</code></td><td>O inimigo na mira.</td></tr><tr><td><code>shot.angle</code></td><td>A direção até ele em radianos. 0 é à direita, positivo é para baixo.</td></tr><tr><td><code>shot.dmg</code></td><td>O dano deste acerto.</td></tr><tr><td><code>shot.range</code></td><td>O alcance neste momento.</td></tr><tr><td><code>shot.level</code></td><td>O nível da arma, de 1 a 3.</td></tr></tbody></table></div>
+</section>
+
+<section id="foe"><h2>Crie um inimigo</h2>
+<p>Os inimigos novos ficam em <code>foes</code>. Este pop-up matrioska atira em você a cada 3 segundos e vira dois pop-ups pequenos quando é fechado.</p>
+<figure class="code" data-file="nesting-popup.js"><figcaption><span>nesting-popup.js</span><button type="button" class="run">Rodar</button><button type="button" class="copy">Copiar</button></figcaption><pre tabindex="0"><code>Browsiege.mod({
+  api: 1,
+  id: 'nesting-popup',
+  version: '1.0.0',
+  name: 'Pop-up matrioska',
+  about: 'Atira e vira dois pop-ups pequenos quando é fechado',
+  foes: {
+    nest: {
+      name: 'Pop-up matrioska',
+      hp: 24,
+      speed: 60,
+      touch: 10,
+      bytes: 2,
+      look: { w: 64, h: 44, bar: '#5b3fd6', body: '#ffffff' },
+      waves: { 1: 4, 2: 5, 3: 6, endless: 8 },
+      step(game, foe, dt) {
+        foe.data.wait = (foe.data.wait ?? 2) - dt;
+        if (foe.data.wait &#62; 0) return;
+        foe.data.wait = 3;
+        const angle = Math.atan2(game.player.y - foe.y, game.player.x - foe.x);
+        game.bullet({ x: foe.x, y: foe.y, angle, dmg: 6 });
+      },
+      dies(game, foe) {
+        game.spawn('popup', { x: foe.x - 20, y: foe.y }, true);
+        game.spawn('popup', { x: foe.x + 20, y: foe.y }, true);
+      },
+    },
+  },
+});</code></pre></figure>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">O que você escreve</th><th scope="col">O que significa</th></tr></thead><tbody><tr><td><code>hp, speed, touch, bytes</code></td><td>Vida, velocidade, dano ao encostar e bytes, como na tabela acima.</td></tr><tr><td><code>look</code></td><td>A aparência. Informe largura, altura e as cores da barra e do fundo, e você ganha uma janelinha com rosto. Também dá para desenhar, veja a próxima parte.</td></tr><tr><td><code>color</code></td><td>A cor dos pedaços quando ele quebra.</td></tr><tr><td><code>flies</code></td><td>Com <code>true</code>, passa por cima das imagens.</td></tr><tr><td><code>heavy</code></td><td>Com <code>true</code>, não pode ser empurrado.</td></tr><tr><td><code>move</code></td><td>Sem isso, corre direto até o jogador. Com <code>'none'</code>, você mesmo o move mudando <code>foe.x</code> e <code>foe.y</code> em <code>step()</code>.</td></tr><tr><td><code>waves</code></td><td>Quantos vêm em cada onda. <code>endless</code> são as ondas depois da 10. Sem isso, ele nunca vem sozinho, só com <code>game.spawn()</code>.</td></tr><tr><td><code>step(game, foe, dt)</code></td><td>Chamada a cada passo, para ele agir.</td></tr><tr><td><code>dies(game, foe)</code></td><td>Chamada quando o jogador o vence.</td></tr></tbody></table></div>
+<p>Em um <code>foe</code> dá para ler <code>x</code>, <code>y</code>, <code>hp</code>, <code>maxHp</code>, <code>kind</code>, <code>id</code> e <code>dead</code>. Guarde contagens e notas de cada inimigo em <code>foe.data</code>.</p>
+</section>
+
+<section id="picture"><h2>Desenhe em pixels</h2>
+<p>Troque <code>look</code> por um desenho feito de caracteres. Cada caractere é um pixel, <code>.</code> é vazio, e as cores dos outros ficam em <code>colors</code>.</p>
+<figure class="code" data-file="pixel-bug.js"><figcaption><span>pixel-bug.js</span><button type="button" class="run">Rodar</button><button type="button" class="copy">Copiar</button></figcaption><pre tabindex="0"><code>const BODY = [
+  '..k......k..',
+  '...k....k...',
+  '...kkkkkk...',
+  '..krrrrrrk..',
+  '.krwkrrwkrk.',
+  '.krrrrrrrrk.',
+  '.krrkrrkrrk.',
+  '..krrrrrrk..',
+];
+
+Browsiege.mod({
+  api: 1,
+  id: 'pixel-bug',
+  version: '1.0.0',
+  name: 'Inseto de pixels',
+  about: 'Um inimigo rápido, desenhado à mão',
+  foes: {
+    bug: {
+      name: 'Inseto de pixels',
+      hp: 6,
+      speed: 110,
+      touch: 5,
+      bytes: 1,
+      color: '#ff4d4d',
+      look: {
+        colors: { k: '#1d1a24', r: '#ff4d4d', w: '#ffffff' },
+        scale: 3,
+        frames: [
+          [...BODY, '.k.k....k.k.'],
+          [...BODY, '..k.k..k.k..'],
+        ],
+      },
+      waves: { 1: 12, 2: 12, 3: 14, endless: 14 },
+    },
+  },
+});</code></pre></figure>
+<p><code>frames</code> tem de um a quatro quadros. Com dois ou mais, ele anda. Todos os quadros precisam do mesmo número de linhas, e todas as linhas do mesmo tamanho, até 64 × 64. <code>scale</code> é o tamanho de um pixel, de 1 a 4, normalmente 2. Os pés ficam no meio da linha de baixo.</p>
+</section>
+
+<section id="boost"><h2>Crie um bônus</h2>
+<p>Os bônus novos ficam em <code>boosts</code> e aparecem na loja entre as ondas. As ofertas são sorteadas, então peça outras se o seu não estiver lá. Neste exemplo você começa com 100 bytes para testar com mais facilidade.</p>
+<figure class="code" data-file="coffee.js"><figcaption><span>coffee.js</span><button type="button" class="run">Rodar</button><button type="button" class="copy">Copiar</button></figcaption><pre tabindex="0"><code>Browsiege.mod({
+  api: 1,
+  id: 'coffee',
+  version: '1.0.0',
+  name: 'Café',
+  about: 'Um bônus novo na loja: ataques mais rápidos, mas os golpes doem mais',
+  numbers: { rules: { startBytes: 100 } },
+  boosts: {
+    coffee: {
+      name: 'Café',
+      about: 'Ataques mais rápidos, mais dano recebido e um pouco de vida',
+      price: 16,
+      max: 3,
+      like: { haste: 2, armor: -1 },
+      buy(game, count) {
+        game.heal(10 * count);
+      },
+    },
+  },
+});</code></pre></figure>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">O que você escreve</th><th scope="col">O que significa</th></tr></thead><tbody><tr><td><code>price, max</code></td><td>O preço, de 0 a 200, e quantas vezes pode ser comprado, de 1 a 99. Normalmente 5.</td></tr><tr><td><code>like</code></td><td>Vale por essa quantidade de bônus do próprio jogo, de -10 a 10. Os códigos estão na tabela de bônus acima. Números negativos fazem o contrário. <code>maxHp</code> não pode ser usado aqui.</td></tr><tr><td><code>buy(game, count)</code></td><td>Chamada na compra. <code>count</code> é quantos o jogador tem agora.</td></tr></tbody></table></div>
+</section>
+
+<section id="game"><h2>O que game sabe fazer</h2>
+<p>Todas as suas funções recebem <code>game</code>. É a única porta entre o mod e o jogo.</p>
+<h3>Observar</h3>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">O que você escreve</th><th scope="col">O que significa</th></tr></thead><tbody><tr><td><code>game.wave</code></td><td>A onda atual, contando de 1.</td></tr><tr><td><code>game.time, game.left</code></td><td>Segundos desde o começo da onda, e quantos faltam.</td></tr><tr><td><code>game.kills, game.bytes</code></td><td>Inimigos vencidos, e bytes no bolso.</td></tr><tr><td><code>game.field</code></td><td>O campo: <code>x</code>, <code>y</code>, <code>w</code>, <code>h</code>. No celular é menor, então não use posições fixas.</td></tr><tr><td><code>game.player</code></td><td><code>x</code>, <code>y</code>, <code>hp</code>, <code>maxHp</code> e <code>angle</code> do jogador.</td></tr><tr><td><code>game.run</code></td><td>Uma caixa vazia para suas notas, esvaziada a cada partida.</td></tr><tr><td><code>game.foes(range, from)</code></td><td>Inimigos por perto, o mais próximo primeiro. Sem distância, todos.</td></tr><tr><td><code>game.clear(a, b)</code></td><td><code>true</code> quando não há nada entre dois pontos.</td></tr><tr><td><code>game.has(id)</code></td><td>Quantos de um bônus o jogador tem, ou o nível de uma arma. 0 se não tiver.</td></tr></tbody></table></div>
+<h3>Sorte</h3>
+<p>Use estas três para tudo que muda o resultado, nunca <code>Math.random()</code>. Assim a mesma semente dá sempre a mesma partida, o que um modo multijogador exigiria mais tarde.</p>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">O que você escreve</th><th scope="col">O que significa</th></tr></thead><tbody><tr><td><code>game.random()</code></td><td>Um número entre 0 e 1.</td></tr><tr><td><code>game.between(low, high)</code></td><td>Um número entre os dois.</td></tr><tr><td><code>game.pick(list)</code></td><td>Um item de uma lista.</td></tr></tbody></table></div>
+<h3>Agir</h3>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">O que você escreve</th><th scope="col">O que significa</th></tr></thead><tbody><tr><td><code>game.shoot({ angle, dmg, … })</code></td><td>Atira uma bala. Também aceita <code>speed</code>, <code>range</code>, <code>x</code>, <code>y</code>, <code>color</code>, <code>picture</code>, <code>pierce</code> (atravessa inimigos), <code>blast</code> (raio da explosão) e <code>spin</code> (gira).</td></tr><tr><td><code>game.damage(foe, dmg, push)</code></td><td>Machuca um inimigo diretamente. <code>push</code> é a força do empurrão.</td></tr><tr><td><code>game.blast(x, y, range, dmg)</code></td><td>Uma explosão em um lugar.</td></tr><tr><td><code>game.spawn(kind, at, now)</code></td><td>Traz um inimigo, do jogo ou seu. Com <code>now</code> em <code>true</code>, vem sem aviso. Devolve <code>false</code> quando o campo está cheio. O anúncio de tela cheia não pode ser usado.</td></tr><tr><td><code>game.bullet({ x, y, angle, speed, dmg })</code></td><td>Uma bala vermelha que machuca o jogador.</td></tr><tr><td><code>game.hurtPlayer(dmg)</code></td><td>Machuca o jogador.</td></tr><tr><td><code>game.heal(hp)</code></td><td>Cura o jogador.</td></tr><tr><td><code>game.drop(x, y, bytes)</code></td><td>Solta bytes no chão.</td></tr><tr><td><code>game.after(secs, fn)</code></td><td>Faz algo alguns segundos depois. É cancelado se a onda acabar.</td></tr></tbody></table></div>
+<h3>Imagem e som</h3>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">O que você escreve</th><th scope="col">O que significa</th></tr></thead><tbody><tr><td><code>game.text(x, y, words, color)</code></td><td>Um texto pequeno que sobe.</td></tr><tr><td><code>game.banner(big, small)</code></td><td>Um título grande na tela com uma linha pequena.</td></tr><tr><td><code>game.bolt(a, b, color)</code></td><td>Um raio entre dois pontos, sem dano.</td></tr><tr><td><code>game.burst(x, y, color, pieces)</code></td><td>Um punhado de pedaços voando.</td></tr><tr><td><code>game.sound(name)</code></td><td>Toca um som: <code>shot</code>, <code>rocket</code>, <code>hit</code>, <code>punch</code>, <code>boom</code>, <code>crash</code>, <code>coin</code>, <code>ok</code>, <code>fail</code>, <code>door</code> ou <code>siren</code>.</td></tr></tbody></table></div>
+<p>A API é um arquivo TypeScript com o tipo e o valor padrão de cada item. Coloque-o na mesma pasta do seu mod, e um editor como o VS Code vai mostrar dicas.</p>
+<p><a class="btn" href="../mods/browsiege-mod.d.ts" download>Baixar a API</a></p>
+</section>
+
+<section id="limits"><h2>Limites</h2>
+<ul><li>O mod roda em um quadro isolado. Não acessa a internet, não carrega imagens nem outros scripts, e não alcança a página, suas contas ou o armazenamento. Tudo precisa estar neste único arquivo.</li><li>Cabem no campo 60 inimigos, 300 balas suas e 400 balas inimigas. O que passar disso não aparece.</li><li>Um mod pode trazer até 12 armas, 12 inimigos e 12 bônus. Os códigos precisam ser diferentes dos do jogo.</li><li>Se uma função falhar, só ela é desligada. O jogo continua e o motivo aparece embaixo na tela.</li><li>Não escreva um laço que nunca termina. Ele trava a página inteira, e só resta fechar a aba.</li></ul>
+</section>
+
+<section id="errors"><h2>Quando algo dá errado</h2>
+<p>As mensagens são em inglês. O que vem antes dos dois-pontos diz onde está o problema. Estas são as mais comuns:</p>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">O que aparece</th><th scope="col">O que fazer</th></tr></thead><tbody><tr><td><code>not valid JSON: …</code></td><td>O JSON está quebrado. Quase sempre falta uma vírgula, sobra uma depois do último item, ou as aspas são curvas.</td></tr><tr><td><code>Browsiege.mod() was not called</code></td><td>O arquivo não chama <code>Browsiege.mod()</code>, ou você salvou JSON como <code>.js</code>.</td></tr><tr><td><code>numbers.foes.poup: unknown key</code></td><td>Erro de digitação. Aqui deveria ser <code>popup</code>.</td></tr><tr><td><code>numbers.player.speed: needs a number from 80 to 400</code></td><td>O número está fora dos limites, ou entre aspas.</td></tr><tr><td><code>id: is missing</code></td><td>Falta um item obrigatório.</td></tr><tr><td><code>foes.bug.look.frames: all frames and rows need the same size</code></td><td>Uma linha do desenho é maior ou menor que as outras.</td></tr><tr><td><code>bug.dies: there is no foe called gost</code></td><td>O código falhou durante o jogo. Aqui o código do inimigo em <code>game.spawn()</code> foi digitado errado.</td></tr></tbody></table></div>
+</section>
+
+<section id="share"><h2>Deixe outros jogarem</h2>
+<p>Mande o arquivo para um amigo. É só abrir em <a href="mod.html">Jogue o seu próprio mod</a>, no celular ou no computador. Mais tarde vamos abrir um repositório público, e os mods enviados vão aparecer na <a href="mods.html">página de Mods</a> depois de conferidos.</p>
+<p>Para exemplos mais completos, leia os três da página de Mods:</p>
+<ul><li><a href="../mods/double-tide.json">double-tide.json</a>: só números, com a dificuldade ajustada de novo.</li><li><a href="../mods/static-coil.js">static-coil.js</a>: um raio que salta de inimigo em inimigo.</li><li><a href="../mods/zombie-tab.js">zombie-tab.js</a>: um inimigo desenhado à mão que volta uma vez depois de fechado.</li></ul>
+<p class="go"><a class="btn" href="mod.html">Jogue o seu próprio mod</a> <a class="btn" href="mods.html">Voltar aos mods</a></p>
+</section>
+</article>
+</div>
+</main>
+
+<footer><nav class="map-all in" aria-label="Navegação do site"><ul><li><a href="./">Início</a></li><li><a href="./#city">Derrube a cidade</a></li><li><a href="./#tide">Maré de pop-ups</a></li><li><a href="./#play">Controles</a></li><li><a href="./#install">Instalar</a></li></ul><ul><li><a href="games.html">Todos os jogos</a></li><li><a href="tide.html">Maré de pop-ups sem instalar</a></li><li><a href="level-daily.html">Página do Dia</a></li><li><a href="level-sale.html">Queima da Noite</a></li><li><a href="level-inbox.html">Notificações</a></li></ul><ul><li><a href="mods.html">Todos os mods</a></li><li><a href="mods.html#play">Clique e jogue</a></li><li><a href="mod-guide.html" aria-current="page">Guia de mods</a></li><li><a href="packs.html">Pacotes</a></li><li><a href="packs.html#skins">Trajes</a></li><li><a href="packs.html#stickers">Figurinhas</a></li><li><a href="packs.html#walls">Papéis de parede</a></li><li><a href="packs.html#make">Desenhe o seu</a></li></ul><ul><li><b>Idiomas</b></li><li><a href="../mod-guide.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a></li><li><a href="../en/mod-guide.html" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="../fr/mod-guide.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../de/mod-guide.html" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="../pt/mod-guide.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt" aria-current="true">Português</a></li></ul></nav>
+<p class="in fine">Trajes, figurinhas e papéis de parede são para uso pessoal. Podem aparecer em lives, vídeos e capturas de tela. Por favor, não revenda nem use em produtos.</p></footer>
+<script src="../ui.js"></script>
+<script>{
+// Copy a sample, or hand it to mod.html, which plays what it finds under this key.
+const said = "Copiado";
+for (const f of document.querySelectorAll('.code')) {
+  const text = f.querySelector('pre').textContent;
+  const copy = f.querySelector('.copy');
+  const label = copy.textContent;
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      copy.textContent = said;
+      setTimeout(() => (copy.textContent = label), 1500);
+    } catch {
+      getSelection().selectAllChildren(f.querySelector('pre')); // no permission: select it, so that the keys work
+    }
+  };
+  f.querySelector('.run')?.addEventListener('click', () => {
+    sessionStorage.setItem('browsiege-try', JSON.stringify({ text, file: f.dataset.file, back: f.closest('section').id }));
+    location.assign('mod.html#try');
+  });
+}
+}</script>
+</body>
+</html>

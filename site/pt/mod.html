@@ -42,7 +42,7 @@ pre{margin:0;max-height:40vh;overflow:auto;white-space:pre-wrap;overflow-wrap:an
   <p>Escolha um arquivo .json ou .js. Ele abre só neste aparelho e nunca é enviado. Se algo estiver errado, você verá o quê.</p>
   <div id="wrong" role="alert" hidden><b>Não foi possível abrir este mod</b><pre></pre></div>
   <label><input type="file" id="file" accept=".json,.js">Escolher arquivo</label>
-  <p class="links"><a href="../mods/browsiege-mod.d.ts" download>Baixar a API</a> <a href="../mods/static-coil.js">Ver código de exemplo</a> <a href="mods.html">Voltar aos mods</a></p>
+  <p class="links"><a href="mod-guide.html">Guia de mods</a> <a href="../mods/browsiege-mod.d.ts" download>Baixar a API</a> <a href="../mods/static-coil.js">Ver código de exemplo</a> <a href="mods.html">Voltar aos mods</a></p>
 </main>
 <div id="stage" hidden></div>
 <div id="slip" role="alert" hidden><pre></pre><button type="button">OK</button></div>
@@ -77,7 +77,18 @@ function run(mod, leave) {
   });
 }
 
+/** A sample from the guide. The game's frame takes it like any file. */
+function tried() {
+  try {
+    return location.hash === '#try' && JSON.parse(sessionStorage.getItem('browsiege-try'));
+  } catch {
+    return null;
+  }
+}
+
 function open() {
+  const t = tried();
+  if (t) return run({ text: t.text, script: t.file.endsWith('.js'), key: 'try:' + t.file }, () => location.assign('mod-guide.html#' + t.back));
   const m = BROWSIEGE_MODS.find((x) => x.id === location.hash.slice(1));
   if (m) run({ text: m.text, script: m.script, key: `${m.id}@${m.version}` }, () => location.assign('mods.html#play'));
   else pick();

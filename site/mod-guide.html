@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mod 教程：自己做一个 Browsiege Mod</title>
+<meta name="description" content="从改一个数字开始，一步步做出新武器、新敌人和新强化。每段代码都能点开直接玩。">
+<meta property="og:title" content="Mod 教程：自己做一个 Browsiege Mod">
+<meta property="og:description" content="从改一个数字开始，一步步做出新武器、新敌人和新强化。每段代码都能点开直接玩。">
+<meta property="og:image" content="https://daiyanze.github.io/browsiege/og.png">
+<meta property="og:url" content="https://daiyanze.github.io/browsiege/mod-guide.html">
+<meta property="og:locale" content="zh_CN">
+<link rel="canonical" href="https://daiyanze.github.io/browsiege/mod-guide.html">
+<link rel="alternate" hreflang="zh-CN" href="https://daiyanze.github.io/browsiege/mod-guide.html">
+<link rel="alternate" hreflang="en" href="https://daiyanze.github.io/browsiege/en/mod-guide.html">
+<link rel="alternate" hreflang="fr" href="https://daiyanze.github.io/browsiege/fr/mod-guide.html">
+<link rel="alternate" hreflang="de" href="https://daiyanze.github.io/browsiege/de/mod-guide.html">
+<link rel="alternate" hreflang="pt-BR" href="https://daiyanze.github.io/browsiege/pt/mod-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://daiyanze.github.io/browsiege/en/mod-guide.html">
+<script>(function(){if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;var l;try{l=localStorage.getItem('browsiege-lang')}catch(e){}if(!l){var a=navigator.languages||[navigator.language||''];for(var i=0;i<a.length&&!l;i++){var c=a[i].slice(0,2).toLowerCase();if(/^(zh|en|fr|de|pt)$/.test(c))l=c}l=l||'en'}if(/^(en|fr|de|pt)$/.test(l))location.replace(l+'/mod-guide.html'+location.hash)})()</script>
+<script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="poster.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<header class="solid"><div class="in">
+  <a class="logo" href="./"><img src="icon.png" alt="">Browsiege</a>
+  <nav class="site" aria-label="网站导航"><a href="./">首页</a><details class="drop"><summary>Games</summary><div><a href="games.html">全部游戏</a><a href="tide.html">弹窗潮免安装版</a><a href="level-daily.html">今日网页</a><a href="level-sale.html">午夜大促</a><a href="level-inbox.html">通知中心</a></div></details><details class="drop"><summary class="here">Mods</summary><div><a href="mods.html">全部 Mod</a><a href="mods.html#play">点开就玩</a><a href="mod-guide.html" aria-current="page">Mod 教程</a><a href="packs.html">美术包</a><a href="packs.html#make">自己画</a></div></details><a href="./#install">安装</a></nav>
+  <div class="tools"><details class="drop langs"><summary aria-label="语言: 中文">中文</summary><div><a href="mod-guide.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh" aria-current="true">中文</a><a href="en/mod-guide.html" lang="en" hreflang="en" data-lang="en">English</a><a href="fr/mod-guide.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="de/mod-guide.html" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="pt/mod-guide.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></details><button id="theme" type="button" aria-label="切换暗色模式" title="切换暗色模式"></button></div>
+  <details class="drop menu"><summary aria-label="菜单"></summary><div><a href="./">首页</a><a href="games.html">全部游戏</a><div class="sub"><a href="tide.html">弹窗潮免安装版</a><a href="level-daily.html">今日网页</a><a href="level-sale.html">午夜大促</a><a href="level-inbox.html">通知中心</a></div><a href="mods.html">全部 Mod</a><div class="sub"><a href="mods.html#play">点开就玩</a><a href="mod-guide.html" aria-current="page">Mod 教程</a><a href="packs.html">美术包</a><a href="packs.html#make">自己画</a></div><a href="./#install">安装</a><div class="row"><a href="mod-guide.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh" aria-current="true">中文</a><a href="en/mod-guide.html" lang="en" hreflang="en" data-lang="en">English</a><a href="fr/mod-guide.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="de/mod-guide.html" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="pt/mod-guide.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></div></details>
+</div></header>
+
+<main>
+<section class="top"><div class="in">
+  <div><h1>做一个 Mod</h1><p>Mod 改的是弹窗潮。前三节只要会改文本文件，后面写代码的部分要懂一点 JavaScript。每段完整的代码都有“运行”，点了就能玩到。</p></div>
+  <img src="home/raised.svg" width="500" height="750" alt="">
+</div></section>
+
+<div class="in doc">
+<nav class="toc" aria-label="目录"><b>目录</b><ol><li><a href="#first">先做一个最小的</a></li><li><a href="#head">每个 Mod 的开头</a></li><li><a href="#numbers">改数值</a></li><li><a href="#hooks">写第一段代码</a></li><li><a href="#weapon">做一把新武器</a></li><li><a href="#foe">做一种新敌人</a></li><li><a href="#picture">自己画像素图</a></li><li><a href="#boost">做一种新强化</a></li><li><a href="#game">game 能做什么</a></li><li><a href="#limits">限制</a></li><li><a href="#errors">出错了怎么办</a></li><li><a href="#share">给别人玩</a></li></ol></nav>
+<article>
+<section id="first"><h2>先做一个最小的</h2>
+<p>这个 Mod 只做一件事：让小弹窗走得慢一半。它是一个 JSON 文件，里面没有代码。</p>
+<figure class="code" data-file="slow-popups.json"><figcaption><span>slow-popups.json</span><button type="button" class="run">运行</button><button type="button" class="copy">复制</button></figcaption><pre tabindex="0"><code>{
+  &#34;api&#34;: 1,
+  &#34;id&#34;: &#34;slow-popups&#34;,
+  &#34;version&#34;: &#34;1.0.0&#34;,
+  &#34;name&#34;: &#34;慢弹窗&#34;,
+  &#34;about&#34;: &#34;小弹窗慢一半&#34;,
+  &#34;numbers&#34;: {
+    &#34;foes&#34;: {
+      &#34;popup&#34;: { &#34;speed&#34;: 46 }
+    }
+  }
+}</code></pre></figure>
+<ol><li>用任何文本编辑器新建一个文件，把上面的内容贴进去，存成 <code>slow-popups.json</code>。</li><li>打开<a href="mod.html">玩自己写的 Mod</a>，选这个文件，游戏马上开始。</li><li>把 <code>46</code> 改成别的数字，保存，再选一次文件，就能看到变化。原来的速度是 92。</li></ol>
+<p>文件只在你的设备上打开，不会上传。写错了，页面会告诉你是哪一项。</p>
+</section>
+
+<section id="head"><h2>每个 Mod 的开头</h2>
+<p>不管改数值还是写代码，这几项的写法都一样。除了作者，其他都要有。</p>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">写什么</th><th scope="col">意思</th></tr></thead><tbody><tr><td><code>api</code></td><td>接口版本，现在写 <code>1</code>。</td></tr><tr><td><code>id</code></td><td>Mod 的编号，3 到 32 个小写字母、数字或短横线，以字母开头。发布以后不要再改。</td></tr><tr><td><code>version</code></td><td>版本号，像 <code>1.0.0</code>。</td></tr><tr><td><code>name</code></td><td>名字，最多 40 个字。</td></tr><tr><td><code>about</code></td><td>一句话介绍，最多 200 个字。</td></tr><tr><td><code>author</code></td><td>作者名，可以不写，最多 40 个字。</td></tr></tbody></table></div>
+<p>玩家能看到的文字都可以写成一种语言，也可以每种语言各写一句。缺的语言会显示英文。游戏支持中文、英文、法文、德文和葡萄牙文。</p>
+<figure class="code"><figcaption><span>JavaScript</span><button type="button" class="copy">复制</button></figcaption><pre tabindex="0"><code>name: {
+  zh: '烟花筒',
+  en: 'Firework',
+  fr: 'Feu d’artifice',
+  de: 'Feuerwerk',
+  pt: 'Fogos',
+},</code></pre></figure>
+</section>
+
+<section id="numbers"><h2>改数值</h2>
+<p>所有改动都放在 <code>numbers</code> 里，只写你要改的，没写的保持原样。下面这个例子把每一类都改了一点。</p>
+<figure class="code" data-file="big-hammer.json"><figcaption><span>big-hammer.json</span><button type="button" class="run">运行</button><button type="button" class="copy">复制</button></figcaption><pre tabindex="0"><code>{
+  &#34;api&#34;: 1,
+  &#34;id&#34;: &#34;big-hammer&#34;,
+  &#34;version&#34;: &#34;1.0.0&#34;,
+  &#34;name&#34;: &#34;大锤子&#34;,
+  &#34;about&#34;: &#34;锤子更重，弹窗更多也更硬&#34;,
+  &#34;numbers&#34;: {
+    &#34;player&#34;: { &#34;hp&#34;: 150, &#34;speed&#34;: 220 },
+    &#34;weapons&#34;: { &#34;hammer&#34;: { &#34;dmg&#34;: 60, &#34;cd&#34;: 0.9 } },
+    &#34;foes&#34;: { &#34;popup&#34;: { &#34;hp&#34;: 20 }, &#34;note&#34;: { &#34;bytes&#34;: 3 } },
+    &#34;boosts&#34;: { &#34;regen&#34;: { &#34;price&#34;: 8, &#34;max&#34;: 10 } },
+    &#34;rules&#34;: { &#34;crowd&#34;: 1.5, &#34;startBytes&#34;: 40 },
+    &#34;starters&#34;: [&#34;hammer&#34;],
+    &#34;waves&#34;: {
+      &#34;1&#34;: { &#34;secs&#34;: 30, &#34;foes&#34;: { &#34;popup&#34;: 40, &#34;note&#34;: 6 } }
+    }
+  }
+}</code></pre></figure>
+<p>下面几张表是游戏原来的数值。距离的单位是像素，时间的单位是秒，速度是每秒走多少像素。</p>
+<h3>玩家 player</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">编号</th><th scope="col">是什么</th><th scope="col">原来</th><th scope="col">最小</th><th scope="col">最大</th></tr></thead><tbody><tr><td><code>hp</code></td><td>生命上限</td><td>100</td><td>1</td><td>1000</td></tr><tr><td><code>speed</code></td><td>走路速度</td><td>190</td><td>80</td><td>400</td></tr><tr><td><code>magnet</code></td><td>多远能吸到字节</td><td>90</td><td>20</td><td>600</td></tr></tbody></table></div>
+<h3>敌人 foes</h3>
+<p>每种敌人能改生命、速度、碰到你的伤害和掉的字节。生命可以写 1 到 500，速度 0 到 300，伤害 0 到 60，字节 0 到 20。原来就很大的数，上限更高：生命和字节是原来的 4 倍，速度是 2 倍。敌人的生命每一波还会再涨。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">编号</th><th scope="col">是什么</th><th scope="col">生命</th><th scope="col">速度</th><th scope="col">碰到你的伤害</th><th scope="col">掉的字节</th></tr></thead><tbody><tr><td><code>popup</code></td><td>小弹窗</td><td>10</td><td>92</td><td>8</td><td>1</td></tr><tr><td><code>banner</code></td><td>横幅</td><td>22</td><td>560</td><td>16</td><td>2</td></tr><tr><td><code>note</code></td><td>推送通知</td><td>8</td><td>135</td><td>6</td><td>1</td></tr><tr><td><code>timer</code></td><td>倒计时弹窗，靠近后爆炸</td><td>14</td><td>120</td><td>0</td><td>2</td></tr><tr><td><code>cookie</code></td><td>Cookie 弹窗</td><td>45</td><td>58</td><td>12</td><td>3</td></tr><tr><td><code>crumb</code></td><td>Cookie 弹窗碎开后的碎屑</td><td>6</td><td>125</td><td>5</td><td>0</td></tr><tr><td><code>video</code></td><td>自动播放的视频，会放一圈子弹</td><td>30</td><td>72</td><td>8</td><td>3</td></tr><tr><td><code>captcha</code></td><td>验证码，踩到格子会变慢</td><td>36</td><td>60</td><td>8</td><td>3</td></tr><tr><td><code>wheel</code></td><td>抽奖转盘</td><td>900</td><td>42</td><td>14</td><td>25</td></tr><tr><td><code>boss</code></td><td>第 10 波的全屏广告</td><td>8000</td><td>170</td><td>14</td><td>60</td></tr></tbody></table></div>
+<h3>武器 weapons</h3>
+<p>伤害可以写 1 到 300，间隔 0.08 到 10 秒，射程 30 到 800。武器升到 2 级和 3 级时，伤害变成 1.5 倍和 2.2 倍。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">编号</th><th scope="col">是什么</th><th scope="col">每下伤害</th><th scope="col">间隔（秒）</th><th scope="col">射程</th></tr></thead><tbody><tr><td><code>hammer</code></td><td>DEL 键锤：横扫身边一片敌人，把它们打退</td><td>20</td><td>0.6</td><td>74</td></tr><tr><td><code>pistol</code></td><td>Ping 手枪：自动打最近的敌人，射程远</td><td>8</td><td>0.35</td><td>320</td></tr><tr><td><code>shield</code></td><td>广告拦截盾：两块盾绕着你转，打敌人也挡子弹</td><td>11</td><td>0.32</td><td>56</td></tr><tr><td><code>rocket</code></td><td>DDoS 火箭筒：慢，但能炸一片，也会炸坏掩体</td><td>30</td><td>1.8</td><td>340</td></tr><tr><td><code>spread</code></td><td>粘贴霰弹：近距离一次打出五发</td><td>6</td><td>0.9</td><td>185</td></tr><tr><td><code>dart</code></td><td>光标飞镖：飞出去再飞回来，穿透敌人和掩体</td><td>12</td><td>1.1</td><td>240</td></tr></tbody></table></div>
+<h3>强化 boosts</h3>
+<p>强化在两波之间的商店里卖。价格可以写 0 到 200，次数 0 到 99。价格会一波比一波贵。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">编号</th><th scope="col">是什么</th><th scope="col">价格</th><th scope="col">最多买几次</th></tr></thead><tbody><tr><td><code>damage</code></td><td>大字号：所有武器伤害 +15%</td><td>18</td><td>99</td></tr><tr><td><code>haste</code></td><td>超频：攻击速度 +15%</td><td>18</td><td>8</td></tr><tr><td><code>crit</code></td><td>深色模式：暴击率 +10%，暴击伤害翻倍</td><td>18</td><td>6</td></tr><tr><td><code>multi</code></td><td>多开标签页：手枪、火箭、飞镖多射 1 发，霰弹多 3 发，每发伤害 -20%</td><td>24</td><td>3</td></tr><tr><td><code>maxHp</code></td><td>清缓存：生命上限 +20，并回复 20</td><td>15</td><td>99</td></tr><tr><td><code>regen</code></td><td>自动保存：每秒回复 0.5 生命</td><td>15</td><td>6</td></tr><tr><td><code>armor</code></td><td>付费墙：受到的伤害 -10%</td><td>17</td><td>5</td></tr><tr><td><code>dodge</code></td><td>无痕模式：8% 几率躲开伤害</td><td>17</td><td>5</td></tr><tr><td><code>speed</code></td><td>5G 信号：移动速度 +8%</td><td>15</td><td>5</td></tr><tr><td><code>range</code></td><td>宽屏：武器射程 +15%，拦截盾除外</td><td>15</td><td>4</td></tr><tr><td><code>magnet</code></td><td>磁力链接：拾取范围 +50%</td><td>12</td><td>4</td></tr><tr><td><code>calm</code></td><td>省流量模式：敌方子弹速度 -10%</td><td>14</td><td>4</td></tr></tbody></table></div>
+<h3>规则 rules</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">编号</th><th scope="col">是什么</th><th scope="col">原来</th><th scope="col">最小</th><th scope="col">最大</th></tr></thead><tbody><tr><td><code>crowd</code></td><td>每波敌人数量的倍数</td><td>1</td><td>0.2</td><td>3</td></tr><tr><td><code>waveTime</code></td><td>每波时长的倍数</td><td>1</td><td>0.4</td><td>2</td></tr><tr><td><code>bytes</code></td><td>敌人掉字节的倍数</td><td>1</td><td>0</td><td>5</td></tr><tr><td><code>hpGrowth</code></td><td>敌人生命每波涨多少，0.35 是涨三成半</td><td>0.35</td><td>0</td><td>2</td></tr><tr><td><code>dmgGrowth</code></td><td>敌人伤害每波涨多少</td><td>0.04</td><td>0</td><td>0.5</td></tr><tr><td><code>weaponPrice</code></td><td>商店里武器的价格</td><td>20</td><td>0</td><td>200</td></tr><tr><td><code>priceGrowth</code></td><td>商店每波贵多少</td><td>0.15</td><td>0</td><td>1</td></tr><tr><td><code>startBytes</code></td><td>开局带多少字节</td><td>0</td><td>0</td><td>500</td></tr></tbody></table></div>
+<h3>起手武器和波次</h3>
+<p><code>starters</code> 是开局能选的武器，写 1 到 4 个编号。<code>waves</code> 用来重排第 1 到第 9 波：<code>secs</code> 是这一波多少秒，写 5 到 180；<code>foes</code> 是来哪些敌人、各来几个，会换掉这一波原来的全部敌人。碎屑和全屏广告不能放进去。</p>
+</section>
+
+<section id="hooks"><h2>写第一段代码</h2>
+<p>代码 Mod 是一个 <code>.js</code> 文件，里面调用一次 <code>Browsiege.mod()</code>，把整个 Mod 交给游戏。这个例子在每波开始时回 20 点生命，每关掉 10 个弹窗多掉 5 字节。</p>
+<figure class="code" data-file="free-lunch.js"><figcaption><span>free-lunch.js</span><button type="button" class="run">运行</button><button type="button" class="copy">复制</button></figcaption><pre tabindex="0"><code>Browsiege.mod({
+  api: 1,
+  id: 'free-lunch',
+  version: '1.0.0',
+  name: '免费午餐',
+  about: '每波开始回血，每关 10 个弹窗多掉字节',
+  on: {
+    waveStart(game) {
+      game.heal(20);
+    },
+    foeDies(game, foe) {
+      game.run.closed = (game.run.closed || 0) + 1;
+      if (game.run.closed % 10 === 0) {
+        game.drop(foe.x, foe.y, 5);
+        game.text(foe.x, foe.y, '+5', '#ffd400');
+      }
+    },
+  },
+});</code></pre></figure>
+<p><code>on</code> 里的函数会在对应的时刻被调用。<code>numbers</code> 也能和代码写在同一个文件里。需要记东西时，放进 <code>game.run</code>，它每局开始时会清空。</p>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">写什么</th><th scope="col">意思</th></tr></thead><tbody><tr><td><code>runStart(game)</code></td><td>新的一局开始。</td></tr><tr><td><code>waveStart(game)</code></td><td>一波开始。</td></tr><tr><td><code>waveEnd(game)</code></td><td>一波结束。</td></tr><tr><td><code>step(game, dt)</code></td><td>打的时候一直调用，每秒最多 60 次。<code>dt</code> 是离上次过了几秒。</td></tr><tr><td><code>foeDies(game, foe)</code></td><td>玩家打掉了一个敌人。</td></tr><tr><td><code>playerHurt(game, dmg)</code></td><td>玩家要受伤了。返回一个新数字就能改伤害，返回 0 就不受伤。</td></tr></tbody></table></div>
+</section>
+
+<section id="weapon"><h2>做一把新武器</h2>
+<p>新武器放在 <code>weapons</code> 里，键是它的编号。游戏负责瞄准和计时，到了该开火的时候调用 <code>fire()</code>。这把烟花筒向四周打出一圈子弹，每升一级多两发。</p>
+<figure class="code" data-file="firework.js"><figcaption><span>firework.js</span><button type="button" class="run">运行</button><button type="button" class="copy">复制</button></figcaption><pre tabindex="0"><code>Browsiege.mod({
+  api: 1,
+  id: 'firework',
+  version: '1.0.0',
+  name: '烟花筒',
+  about: '向四周打出一圈子弹',
+  weapons: {
+    firework: {
+      name: '烟花筒',
+      short: '花',
+      about: '向四周打出一圈子弹',
+      dmg: 7,
+      cd: 1.2,
+      range: 200,
+      starter: true,
+      fire(game, shot) {
+        const count = 6 + shot.level * 2;
+        for (let i = 0; i &#60; count; i++) {
+          game.shoot({
+            angle: shot.angle + (i / count) * Math.PI * 2,
+            dmg: shot.dmg,
+            range: shot.range,
+            speed: 420,
+            color: '#ffd400',
+          });
+        }
+      },
+    },
+  },
+});</code></pre></figure>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">写什么</th><th scope="col">意思</th></tr></thead><tbody><tr><td><code>name, about</code></td><td>名字最多 30 个字，介绍最多 90 个字。</td></tr><tr><td><code>short</code></td><td>武器格里的短名：一个汉字，或最多 9 个字母。</td></tr><tr><td><code>dmg</code></td><td>1 级时每下的伤害，1 到 300。</td></tr><tr><td><code>cd</code></td><td>两次开火隔几秒，0.08 到 10。</td></tr><tr><td><code>range</code></td><td>敌人多近才开火，30 到 800。</td></tr><tr><td><code>starter</code></td><td>写 <code>true</code>，开局就能选。不写，就只在商店里卖。</td></tr><tr><td><code>sight</code></td><td>写 <code>false</code>，隔着图片也会瞄准。</td></tr><tr><td><code>hold</code></td><td>拿法：<code>'gun'</code>、<code>'hammer'</code> 或 <code>'launcher'</code>。</td></tr><tr><td><code>fire(game, shot)</code></td><td>开火时做什么。</td></tr></tbody></table></div>
+<p><code>shot</code> 告诉你这一次怎么打。伤害和射程已经算上了等级和强化，直接用就行。</p>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">写什么</th><th scope="col">意思</th></tr></thead><tbody><tr><td><code>shot.target</code></td><td>瞄准的敌人。</td></tr><tr><td><code>shot.angle</code></td><td>朝它的角度，单位是弧度，0 朝右，正数朝下。</td></tr><tr><td><code>shot.dmg</code></td><td>这一下的伤害。</td></tr><tr><td><code>shot.range</code></td><td>现在的射程。</td></tr><tr><td><code>shot.level</code></td><td>武器等级，1 到 3。</td></tr></tbody></table></div>
+</section>
+
+<section id="foe"><h2>做一种新敌人</h2>
+<p>新敌人放在 <code>foes</code> 里。这个“套娃弹窗”每 3 秒朝你打一颗子弹，被关掉以后变成两个小弹窗。</p>
+<figure class="code" data-file="nesting-popup.js"><figcaption><span>nesting-popup.js</span><button type="button" class="run">运行</button><button type="button" class="copy">复制</button></figcaption><pre tabindex="0"><code>Browsiege.mod({
+  api: 1,
+  id: 'nesting-popup',
+  version: '1.0.0',
+  name: '套娃弹窗',
+  about: '会开枪，关掉以后变成两个小弹窗',
+  foes: {
+    nest: {
+      name: '套娃弹窗',
+      hp: 24,
+      speed: 60,
+      touch: 10,
+      bytes: 2,
+      look: { w: 64, h: 44, bar: '#5b3fd6', body: '#ffffff' },
+      waves: { 1: 4, 2: 5, 3: 6, endless: 8 },
+      step(game, foe, dt) {
+        foe.data.wait = (foe.data.wait ?? 2) - dt;
+        if (foe.data.wait &#62; 0) return;
+        foe.data.wait = 3;
+        const angle = Math.atan2(game.player.y - foe.y, game.player.x - foe.x);
+        game.bullet({ x: foe.x, y: foe.y, angle, dmg: 6 });
+      },
+      dies(game, foe) {
+        game.spawn('popup', { x: foe.x - 20, y: foe.y }, true);
+        game.spawn('popup', { x: foe.x + 20, y: foe.y }, true);
+      },
+    },
+  },
+});</code></pre></figure>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">写什么</th><th scope="col">意思</th></tr></thead><tbody><tr><td><code>hp, speed, touch, bytes</code></td><td>生命、速度、碰到你的伤害、掉的字节。意思和前面的表一样。</td></tr><tr><td><code>look</code></td><td>长什么样。写宽、高、标题栏颜色和底色，就是一个带表情的小窗口。也可以自己画，看下一节。</td></tr><tr><td><code>color</code></td><td>打碎时碎片的颜色。</td></tr><tr><td><code>flies</code></td><td>写 <code>true</code>，能飞过图片。</td></tr><tr><td><code>heavy</code></td><td>写 <code>true</code>，打不退。</td></tr><tr><td><code>move</code></td><td>不写就直接追玩家。写 <code>'none'</code>，就由你在 <code>step()</code> 里改 <code>foe.x</code> 和 <code>foe.y</code> 来移动。</td></tr><tr><td><code>waves</code></td><td>第几波来几个。<code>endless</code> 是第 10 波以后。不写就不会自己出现，只能用 <code>game.spawn()</code> 放出来。</td></tr><tr><td><code>step(game, foe, dt)</code></td><td>每一步都调用，用来让它做动作。</td></tr><tr><td><code>dies(game, foe)</code></td><td>被玩家打掉时调用。</td></tr></tbody></table></div>
+<p><code>foe</code> 上能读到 <code>x</code>、<code>y</code>、<code>hp</code>、<code>maxHp</code>、<code>kind</code>、<code>id</code> 和 <code>dead</code>。每个敌人自己的计时、状态放进 <code>foe.data</code>。</p>
+</section>
+
+<section id="picture"><h2>自己画像素图</h2>
+<p>把 <code>look</code> 换成一张用字符拼的图：一个字符是一个像素，<code>.</code> 是透明，其他字符的颜色写在 <code>colors</code> 里。</p>
+<figure class="code" data-file="pixel-bug.js"><figcaption><span>pixel-bug.js</span><button type="button" class="run">运行</button><button type="button" class="copy">复制</button></figcaption><pre tabindex="0"><code>const BODY = [
+  '..k......k..',
+  '...k....k...',
+  '...kkkkkk...',
+  '..krrrrrrk..',
+  '.krwkrrwkrk.',
+  '.krrrrrrrrk.',
+  '.krrkrrkrrk.',
+  '..krrrrrrk..',
+];
+
+Browsiege.mod({
+  api: 1,
+  id: 'pixel-bug',
+  version: '1.0.0',
+  name: '像素虫子',
+  about: '自己画的敌人，跑得很快',
+  foes: {
+    bug: {
+      name: '像素虫子',
+      hp: 6,
+      speed: 110,
+      touch: 5,
+      bytes: 1,
+      color: '#ff4d4d',
+      look: {
+        colors: { k: '#1d1a24', r: '#ff4d4d', w: '#ffffff' },
+        scale: 3,
+        frames: [
+          [...BODY, '.k.k....k.k.'],
+          [...BODY, '..k.k..k.k..'],
+        ],
+      },
+      waves: { 1: 12, 2: 12, 3: 14, endless: 14 },
+    },
+  },
+});</code></pre></figure>
+<p><code>frames</code> 写 1 到 4 帧，两帧以上就会走路。每一帧的行数和每行的长度都要一样，最大 64 × 64。<code>scale</code> 是一个像素画多大，1 到 4，不写是 2。脚踩在图的最下面一行的中间。</p>
+</section>
+
+<section id="boost"><h2>做一种新强化</h2>
+<p>新强化放在 <code>boosts</code> 里，会出现在两波之间的商店里。商店每次随机上货，没看到就换一批。这个例子开局给 100 字节，方便你试。</p>
+<figure class="code" data-file="coffee.js"><figcaption><span>coffee.js</span><button type="button" class="run">运行</button><button type="button" class="copy">复制</button></figcaption><pre tabindex="0"><code>Browsiege.mod({
+  api: 1,
+  id: 'coffee',
+  version: '1.0.0',
+  name: '咖啡',
+  about: '商店里多一种强化：打得更快，但更怕疼',
+  numbers: { rules: { startBytes: 100 } },
+  boosts: {
+    coffee: {
+      name: '咖啡',
+      about: '攻击更快，受伤更多，并回复生命',
+      price: 16,
+      max: 3,
+      like: { haste: 2, armor: -1 },
+      buy(game, count) {
+        game.heal(10 * count);
+      },
+    },
+  },
+});</code></pre></figure>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">写什么</th><th scope="col">意思</th></tr></thead><tbody><tr><td><code>price, max</code></td><td>价格 0 到 200。最多买几次，1 到 99，不写是 5。</td></tr><tr><td><code>like</code></td><td>相当于几份游戏自带的强化，写 -10 到 10，编号看前面的强化表。负数就是反效果。<code>maxHp</code> 不能写在这里。</td></tr><tr><td><code>buy(game, count)</code></td><td>买下时调用。<code>count</code> 是现在一共有几份。</td></tr></tbody></table></div>
+</section>
+
+<section id="game"><h2>game 能做什么</h2>
+<p>你的函数都会收到 <code>game</code>。它是 Mod 和游戏之间唯一的通道。</p>
+<h3>看情况</h3>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">写什么</th><th scope="col">意思</th></tr></thead><tbody><tr><td><code>game.wave</code></td><td>现在第几波，从 1 开始。</td></tr><tr><td><code>game.time, game.left</code></td><td>这一波过了几秒，还剩几秒。</td></tr><tr><td><code>game.kills, game.bytes</code></td><td>打掉了几个敌人，身上有多少字节。</td></tr><tr><td><code>game.field</code></td><td>场地的 <code>x</code>、<code>y</code>、<code>w</code>、<code>h</code>。手机上比电脑上小，不要写死坐标。</td></tr><tr><td><code>game.player</code></td><td>玩家的 <code>x</code>、<code>y</code>、<code>hp</code>、<code>maxHp</code>、<code>angle</code>。</td></tr><tr><td><code>game.run</code></td><td>给你记东西的空盒子，每局清空。</td></tr><tr><td><code>game.foes(range, from)</code></td><td>附近的敌人，近的在前。不写距离就是全部。</td></tr><tr><td><code>game.clear(a, b)</code></td><td>两点之间有没有东西挡着，没有就是 <code>true</code>。</td></tr><tr><td><code>game.has(id)</code></td><td>某种强化买了几份，或某把武器几级。没有就是 0。</td></tr></tbody></table></div>
+<h3>随机</h3>
+<p>凡是影响输赢的随机都用这三个，不要用 <code>Math.random()</code>。这样同一个种子每次打出来都一样，以后做联机也要靠它。</p>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">写什么</th><th scope="col">意思</th></tr></thead><tbody><tr><td><code>game.random()</code></td><td>0 到 1 之间的数。</td></tr><tr><td><code>game.between(low, high)</code></td><td>两个数之间的数。</td></tr><tr><td><code>game.pick(list)</code></td><td>从列表里挑一个。</td></tr></tbody></table></div>
+<h3>动手</h3>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">写什么</th><th scope="col">意思</th></tr></thead><tbody><tr><td><code>game.shoot({ angle, dmg, … })</code></td><td>打一发子弹。还可以写 <code>speed</code>、<code>range</code>、<code>x</code>、<code>y</code>、<code>color</code>、<code>picture</code>，以及 <code>pierce</code>（穿透）、<code>blast</code>（爆炸范围）、<code>spin</code>（旋转）。</td></tr><tr><td><code>game.damage(foe, dmg, push)</code></td><td>直接伤害一个敌人，<code>push</code> 是推开的力度。</td></tr><tr><td><code>game.blast(x, y, range, dmg)</code></td><td>在一个地方爆炸。</td></tr><tr><td><code>game.spawn(kind, at, now)</code></td><td>放出一个敌人，可以是游戏里的，也可以是你做的。<code>now</code> 写 <code>true</code> 就不先警告。场上满了会返回 <code>false</code>。全屏广告不能放。</td></tr><tr><td><code>game.bullet({ x, y, angle, speed, dmg })</code></td><td>一颗打玩家的红色子弹。</td></tr><tr><td><code>game.hurtPlayer(dmg)</code></td><td>让玩家受伤。</td></tr><tr><td><code>game.heal(hp)</code></td><td>给玩家回血。</td></tr><tr><td><code>game.drop(x, y, bytes)</code></td><td>在地上掉字节。</td></tr><tr><td><code>game.after(secs, fn)</code></td><td>过几秒再做。这一波结束了就取消。</td></tr></tbody></table></div>
+<h3>画面和声音</h3>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">写什么</th><th scope="col">意思</th></tr></thead><tbody><tr><td><code>game.text(x, y, words, color)</code></td><td>飘起来的小字。</td></tr><tr><td><code>game.banner(big, small)</code></td><td>屏幕上的大标题和小字。</td></tr><tr><td><code>game.bolt(a, b, color)</code></td><td>两点之间的一道闪电，没有伤害。</td></tr><tr><td><code>game.burst(x, y, color, pieces)</code></td><td>一把碎片。</td></tr><tr><td><code>game.sound(name)</code></td><td>放一个声音：<code>shot</code>、<code>rocket</code>、<code>hit</code>、<code>punch</code>、<code>boom</code>、<code>crash</code>、<code>coin</code>、<code>ok</code>、<code>fail</code>、<code>door</code>、<code>siren</code>。</td></tr></tbody></table></div>
+<p>接口说明是一个 TypeScript 文件，写着每一项的类型和默认值。和你的 Mod 放在同一个文件夹，用 VS Code 这类编辑器打开时会有提示。</p>
+<p><a class="btn" href="mods/browsiege-mod.d.ts" download>下载接口说明</a></p>
+</section>
+
+<section id="limits"><h2>限制</h2>
+<ul><li>Mod 在隔离的框里跑，不能联网，不能加载图片和别的脚本，也读不到网页、账号和存储。所有东西都要写在这一个文件里。</li><li>场上最多 60 个敌人。你的子弹最多 300 发，敌方子弹最多 400 发，超出的不会出现。</li><li>每个 Mod 最多加 12 把武器、12 种敌人和 12 种强化，编号不能和游戏自带的重复。</li><li>函数出错时，只停用出错的那一个，游戏继续，屏幕下方会显示原因。</li><li>不要写停不下来的循环。它会卡住整个页面，只能关掉标签页。</li></ul>
+</section>
+
+<section id="errors"><h2>出错了怎么办</h2>
+<p>提示是英文的，冒号前面是出错的位置。最常见的几种：</p>
+<div class="scroll" tabindex="0"><table class="pairs"><thead><tr><th scope="col">看到的提示</th><th scope="col">怎么办</th></tr></thead><tbody><tr><td><code>not valid JSON: …</code></td><td>JSON 写坏了。多半是少了逗号、最后一项后面多了逗号，或者用了中文引号。</td></tr><tr><td><code>Browsiege.mod() was not called</code></td><td>文件里没有调用 <code>Browsiege.mod()</code>，或者把 JSON 存成了 <code>.js</code>。</td></tr><tr><td><code>numbers.foes.poup: unknown key</code></td><td>名字拼错了，这里应该是 <code>popup</code>。</td></tr><tr><td><code>numbers.player.speed: needs a number from 80 to 400</code></td><td>数字超出范围，或者给数字加了引号。</td></tr><tr><td><code>id: is missing</code></td><td>少了必须写的一项。</td></tr><tr><td><code>foes.bug.look.frames: all frames and rows need the same size</code></td><td>像素图有一行长短不一样。</td></tr><tr><td><code>bug.dies: there is no foe called gost</code></td><td>代码运行时出了错。这里是 <code>game.spawn()</code> 的编号拼错了。</td></tr></tbody></table></div>
+</section>
+
+<section id="share"><h2>给别人玩</h2>
+<p>把文件发给朋友，对方在<a href="mod.html">玩自己写的 Mod</a>里打开就能玩，手机和电脑都行。以后我们会开一个公开仓库，提交的 Mod 审过以后会放到 <a href="mods.html">Mods 页</a>上。</p>
+<p>想看更完整的例子，可以读 Mods 页上这三个：</p>
+<ul><li><a href="mods/double-tide.json">double-tide.json</a>：只改数值，难度重新调过。</li><li><a href="mods/static-coil.js">static-coil.js</a>：一把在敌人之间跳的闪电。</li><li><a href="mods/zombie-tab.js">zombie-tab.js</a>：自己画的敌人，关掉以后会再来一次。</li></ul>
+<p class="go"><a class="btn" href="mod.html">玩自己写的 Mod</a> <a class="btn" href="mods.html">返回 Mods</a></p>
+</section>
+</article>
+</div>
+</main>
+
+<footer><nav class="map-all in" aria-label="网站导航"><ul><li><a href="./">首页</a></li><li><a href="./#city">拆城</a></li><li><a href="./#tide">弹窗潮</a></li><li><a href="./#play">怎么玩</a></li><li><a href="./#install">安装</a></li></ul><ul><li><a href="games.html">全部游戏</a></li><li><a href="tide.html">弹窗潮免安装版</a></li><li><a href="level-daily.html">今日网页</a></li><li><a href="level-sale.html">午夜大促</a></li><li><a href="level-inbox.html">通知中心</a></li></ul><ul><li><a href="mods.html">全部 Mod</a></li><li><a href="mods.html#play">点开就玩</a></li><li><a href="mod-guide.html" aria-current="page">Mod 教程</a></li><li><a href="packs.html">美术包</a></li><li><a href="packs.html#skins">换装</a></li><li><a href="packs.html#stickers">贴纸</a></li><li><a href="packs.html#walls">壁纸</a></li><li><a href="packs.html#make">自己画</a></li></ul><ul><li><b>语言版本</b></li><li><a href="mod-guide.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh" aria-current="true">中文</a></li><li><a href="en/mod-guide.html" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="fr/mod-guide.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="de/mod-guide.html" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="pt/mod-guide.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></li></ul></nav>
+<p class="in fine">换装、贴纸和壁纸供个人使用，可以出现在直播、视频和截图里。请不要转卖，也不要拿去做商品。</p></footer>
+<script src="ui.js"></script>
+<script>{
+// Copy a sample, or hand it to mod.html, which plays what it finds under this key.
+const said = "已复制";
+for (const f of document.querySelectorAll('.code')) {
+  const text = f.querySelector('pre').textContent;
+  const copy = f.querySelector('.copy');
+  const label = copy.textContent;
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      copy.textContent = said;
+      setTimeout(() => (copy.textContent = label), 1500);
+    } catch {
+      getSelection().selectAllChildren(f.querySelector('pre')); // no permission: select it, so that the keys work
+    }
+  };
+  f.querySelector('.run')?.addEventListener('click', () => {
+    sessionStorage.setItem('browsiege-try', JSON.stringify({ text, file: f.dataset.file, back: f.closest('section').id }));
+    location.assign('mod.html#try');
+  });
+}
+}</script>
+</body>
+</html>

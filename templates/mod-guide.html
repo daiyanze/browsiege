@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="{{htmlLang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{g_title}}</title>
+<meta name="description" content="{{g_desc}}">
+<meta property="og:title" content="{{g_title}}">
+<meta property="og:description" content="{{g_desc}}">
+<meta property="og:image" content="https://daiyanze.github.io/browsiege/og{{ogSuffix}}.png">
+{{head}}
+<link rel="icon" href="{{root}}icon.png">
+<link rel="stylesheet" href="{{root}}style.css">
+<link rel="stylesheet" href="{{root}}poster.css">
+<link rel="stylesheet" href="{{root}}guide.css">
+</head>
+<body>
+<header class="solid"><div class="in">
+  <a class="logo" href="./"><img src="{{root}}icon.png" alt="">Browsiege</a>
+  {{nav}}
+  {{tools}}
+  {{menu}}
+</div></header>
+
+<main>
+<section class="top"><div class="in">
+  <div><h1>{{g_h1}}</h1><p>{{g_intro}}</p></div>
+  <img src="{{root}}home/raised.svg" width="500" height="750" alt="">
+</div></section>
+
+<div class="in doc">
+<nav class="toc" aria-label="{{g_toc}}"><b>{{g_toc}}</b><ol>{{contents}}</ol></nav>
+<article>
+<section id="first"><h2>{{g_h_first}}</h2>
+<p>{{g_first1}}</p>
+{{firstCode}}
+<ol><li>{{g_first2}}</li><li>{{g_first3}}</li><li>{{g_first4}}</li></ol>
+<p>{{g_first5}}</p>
+</section>
+
+<section id="head"><h2>{{g_h_head}}</h2>
+<p>{{g_head1}}</p>
+{{headList}}
+<p>{{g_head2}}</p>
+{{wordsCode}}
+</section>
+
+<section id="numbers"><h2>{{g_h_numbers}}</h2>
+<p>{{g_num1}}</p>
+{{numbersCode}}
+<p>{{g_num2}}</p>
+<h3>{{g_numPlayer}}</h3>
+{{playerTable}}
+<h3>{{g_numFoes}}</h3>
+<p>{{g_numFoes1}}</p>
+{{foesTable}}
+<h3>{{g_numWeapons}}</h3>
+<p>{{g_numWeapons1}}</p>
+{{weaponsTable}}
+<h3>{{g_numBoosts}}</h3>
+<p>{{g_numBoosts1}}</p>
+{{boostsTable}}
+<h3>{{g_numRules}}</h3>
+{{rulesTable}}
+<h3>{{g_numWaves}}</h3>
+<p>{{g_numWaves1}}</p>
+</section>
+
+<section id="hooks"><h2>{{g_h_hooks}}</h2>
+<p>{{g_hooks1}}</p>
+{{hooksCode}}
+<p>{{g_hooks2}}</p>
+{{hooksList}}
+</section>
+
+<section id="weapon"><h2>{{g_h_weapon}}</h2>
+<p>{{g_weapon1}}</p>
+{{weaponCode}}
+{{weaponList}}
+<p>{{g_weapon2}}</p>
+{{shotList}}
+</section>
+
+<section id="foe"><h2>{{g_h_foe}}</h2>
+<p>{{g_foe1}}</p>
+{{foeCode}}
+{{foeList}}
+<p>{{g_foe2}}</p>
+</section>
+
+<section id="picture"><h2>{{g_h_picture}}</h2>
+<p>{{g_pic1}}</p>
+{{pictureCode}}
+<p>{{g_pic2}}</p>
+</section>
+
+<section id="boost"><h2>{{g_h_boost}}</h2>
+<p>{{g_boost1}}</p>
+{{boostCode}}
+{{boostList}}
+</section>
+
+<section id="game"><h2>{{g_h_game}}</h2>
+<p>{{g_game1}}</p>
+<h3>{{g_gameSee}}</h3>
+{{seeList}}
+<h3>{{g_gameLuck}}</h3>
+<p>{{g_gameLuck1}}</p>
+{{luckList}}
+<h3>{{g_gameAct}}</h3>
+{{actList}}
+<h3>{{g_gameShow}}</h3>
+{{showList}}
+<p>{{g_game2}}</p>
+<p><a class="btn" href="{{root}}mods/browsiege-mod.d.ts" download>{{oApi}}</a></p>
+</section>
+
+<section id="limits"><h2>{{g_h_limits}}</h2>
+<ul><li>{{g_limit1}}</li><li>{{g_limit2}}</li><li>{{g_limit3}}</li><li>{{g_limit4}}</li><li>{{g_limit5}}</li></ul>
+</section>
+
+<section id="errors"><h2>{{g_h_errors}}</h2>
+<p>{{g_errors1}}</p>
+{{errorsTable}}
+</section>
+
+<section id="share"><h2>{{g_h_share}}</h2>
+<p>{{g_share1}}</p>
+<p>{{g_share2}}</p>
+<ul><li><a href="{{root}}mods/double-tide.json">double-tide.json</a>{{g_ex1}}</li><li><a href="{{root}}mods/static-coil.js">static-coil.js</a>{{g_ex2}}</li><li><a href="{{root}}mods/zombie-tab.js">zombie-tab.js</a>{{g_ex3}}</li></ul>
+<p class="go"><a class="btn" href="mod.html">{{oOpen}}</a> <a class="btn" href="mods.html">{{oBack}}</a></p>
+</section>
+</article>
+</div>
+</main>
+
+<footer>{{sitemap}}
+<p class="in fine">{{lic}}</p></footer>
+<script src="{{root}}ui.js"></script>
+<script>{
+// Copy a sample, or hand it to mod.html, which plays what it finds under this key.
+const said = {{g_copiedJson}};
+for (const f of document.querySelectorAll('.code')) {
+  const text = f.querySelector('pre').textContent;
+  const copy = f.querySelector('.copy');
+  const label = copy.textContent;
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      copy.textContent = said;
+      setTimeout(() => (copy.textContent = label), 1500);
+    } catch {
+      getSelection().selectAllChildren(f.querySelector('pre')); // no permission: select it, so that the keys work
+    }
+  };
+  f.querySelector('.run')?.addEventListener('click', () => {
+    sessionStorage.setItem('browsiege-try', JSON.stringify({ text, file: f.dataset.file, back: f.closest('section').id }));
+    location.assign('mod.html#try');
+  });
+}
+}</script>
+</body>
+</html>
