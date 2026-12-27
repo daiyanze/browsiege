@@ -136,3 +136,4 @@ header nav{display:flex;gap:28px}@media(max-width:900px){header nav{display:none
 
 /* The badger is nearly black, so dark sections give it a light outline. */
 :root[data-theme=dark] .safe img,footer img{filter:drop-shadow(1.5px 0 #77718a) drop-shadow(-1.5px 0 #77718a) drop-shadow(0 1.5px #77718a) drop-shadow(0 -1.5px #77718a)}
+@media(max-width:1330px){:root:not(:lang(zh)) header nav{display:none}}

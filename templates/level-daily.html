@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="{{htmlLang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1100">
+<title>{{cName}} | Browsiege</title>
+<meta name="description" content="{{gCityP}}">
+{{head}}
+<link rel="icon" href="{{root}}icon.png">
+<link rel="stylesheet" href="{{root}}level.css">
+</head>
+<body class="town" style="height:calc(246*var(--u))">
+<section class="bar" style="--y:0;--h:9">
+  <h1 style="--em:{{cEm}};--x:17;--y:2.2;--w:23;--h:5">{{cName}}</h1>
+  <a href="level-sale.html" style="--x:42;--y:3.5;--w:9;--h:2.4">{{cNav1}}</a>
+  <a href="level-inbox.html" style="--x:52;--y:3.5;--w:9;--h:2.4">{{cNav2}}</a>
+  <input type="search" placeholder="{{cSearch}}" aria-label="{{cSearch}}" style="--x:64;--y:2.7;--w:16;--h:3.6">
+</section>
+
+<section style="--y:9;--h:50">
+  <img src="{{root}}picture.svg" alt="{{cHeroA}}" style="--x:6;--y:6;--w:44;--h:24">
+  <h2 style="--x:6;--y:34;--w:44;--h:8">{{cHero}}</h2>
+  <p style="--x:6;--y:42;--w:44;--h:7">{{cHeroP}}</p>
+  <div class="ad" style="--x:58;--y:6;--w:17;--h:14">{{cAd0}}</div>
+  <img src="{{root}}play/weather.svg" alt="{{cSunA}}" style="--x:82;--y:6;--w:12;--h:14">
+  <h3 style="--x:82;--y:23.5;--w:16;--h:4">{{cSun}}</h3>
+  <h3 style="--x:58;--y:29;--w:36;--h:4">{{cSide}}</h3>
+  <p style="--x:58;--y:33;--w:36;--h:9">{{cSideP}}</p>
+  <button type="button" style="--x:58;--y:43;--w:12;--h:3.8">{{cBtn1}}</button>
+</section>
+<div class="road" style="--x:0;--y:63;--w:100"></div>
+
+<section style="--y:68;--h:52">
+  <img src="{{root}}play/chart.svg" alt="{{cN1}}" style="--x:6;--y:0;--w:16;--h:13">
+  <h3 style="--x:6;--y:16;--w:18;--h:4">{{cN1}}</h3><p style="--x:6;--y:20.2;--w:17;--h:4">{{cN1p}}</p>
+  <img src="{{root}}play/bus.svg" alt="{{cN2}}" style="--x:30;--y:0;--w:16;--h:13">
+  <h3 style="--x:30;--y:16;--w:18;--h:4">{{cN2}}</h3><p style="--x:30;--y:20.2;--w:17;--h:4">{{cN2p}}</p>
+  <img src="{{root}}packs/cyber-desktop.webp" alt="{{cN3}}" style="--x:54;--y:0;--w:16;--h:13;object-position:72% 0">
+  <h3 style="--x:54;--y:16;--w:18;--h:4">{{cN3}}</h3><p style="--x:54;--y:20.2;--w:17;--h:4">{{cN3p}}</p>
+  <img src="{{root}}play/ball.svg" alt="{{cN4}}" style="--x:78;--y:0;--w:16;--h:13">
+  <h3 style="--x:78;--y:16;--w:18;--h:4">{{cN4}}</h3><p style="--x:78;--y:20.2;--w:17;--h:4">{{cN4p}}</p>
+
+  <img src="{{root}}packs/knight-desktop.webp" alt="{{cN5}}" style="--x:6;--y:28;--w:28;--h:14">
+  <h3 style="--x:6;--y:45;--w:28;--h:4">{{cN5}}</h3><p style="--x:6;--y:49.2;--w:28;--h:4">{{cN5p}}</p>
+  <img src="{{root}}play/server.svg" alt="{{cN6}}" style="--x:42;--y:28;--w:16;--h:14">
+  <h3 style="--x:42;--y:45;--w:20;--h:4">{{cN6}}</h3><p style="--x:42;--y:49.2;--w:18;--h:4">{{cN6p}}</p>
+  <img src="{{root}}packs/crime-desktop.webp" alt="{{cN7}}" style="--x:66;--y:28;--w:28;--h:14">
+  <h3 style="--x:66;--y:45;--w:28;--h:4">{{cN7}}</h3><p style="--x:66;--y:49.2;--w:28;--h:4">{{cN7p}}</p>
+</section>
+<div class="road" style="--x:0;--y:126;--w:100"></div>
+
+<section class="turf" style="--y:131;--h:42">
+  <div class="ad" style="--x:8;--y:5;--w:20;--h:12">{{cAd1}}</div>
+  <div class="ad" style="--x:72;--y:5;--w:20;--h:12">{{cAd2}}</div>
+  <h2 style="--x:36;--y:9;--w:30;--h:7">{{cTurf}}</h2>
+  <p style="--x:36;--y:17;--w:28;--h:8">{{cTurfP}}</p>
+  <div class="ad" style="--x:8;--y:26;--w:14;--h:10">{{cAd3}}</div>
+  <button type="button" style="--x:36;--y:29;--w:12;--h:3.8">{{cBtn2}}</button>
+  <div class="ad" style="--x:62;--y:26;--w:30;--h:10">{{cAd4}}</div>
+</section>
+<div class="road" style="--x:0;--y:178;--w:100"></div>
+
+<section class="bank" style="--y:183;--h:40">
+  <h2 style="--x:6;--y:4;--w:40;--h:4">{{cBank}}</h2>
+  <p style="--x:6;--y:9;--w:38;--h:5">{{cBankP}}</p>
+  <input type="text" placeholder="{{cF1}}" aria-label="{{cF1}}" style="--x:6;--y:17;--w:24;--h:4.4">
+  <input type="text" placeholder="{{cF2}}" aria-label="{{cF2}}" style="--x:6;--y:28;--w:24;--h:4.4">
+  <button type="button" style="--x:37;--y:28;--w:11;--h:4.4">{{cBtn3}}</button>
+  <img src="{{root}}packs/odyssey-desktop.webp" alt="{{cN8}}" style="--x:58;--y:5;--w:36;--h:18">
+  <h3 style="--x:58;--y:27;--w:36;--h:4">{{cN8}}</h3>
+  <p style="--x:58;--y:31.2;--w:36;--h:7">{{cN8p}}</p>
+</section>
+
+<section class="exits" style="--y:226;--h:20">
+  <h2 style="--x:6;--y:4;--w:88;--h:4">{{cNext}}</h2>
+  <a href="level-sale.html" style="--x:6;--y:10.5;--w:27;--h:3.4">{{sName}}</a>
+  <a href="level-inbox.html" style="--x:37;--y:10.5;--w:27;--h:3.4">{{nName}}</a>
+  <a href="play.html" style="--x:68;--y:10.5;--w:27;--h:3.4">{{gBack}}</a>
+</section>
+</body>
+</html>

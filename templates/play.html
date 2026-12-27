@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="{{htmlLang}}" style="--h1em:{{h1em}};--g1em:{{g1em}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{gTitle}}</title>
+<meta name="description" content="{{gDesc}}">
+<meta property="og:title" content="{{gTitle}}">
+<meta property="og:description" content="{{gDesc}}">
+<meta property="og:image" content="https://daiyanze.github.io/browsiege/og{{ogSuffix}}.png">
+{{head}}
+<link rel="icon" href="{{root}}icon.png">
+<link rel="stylesheet" href="{{root}}style.css">
+<link rel="stylesheet" href="{{root}}packs.css">
+<link rel="stylesheet" href="{{root}}play.css">
+</head>
+<body>
+<header><div class="in">
+  <a class="logo" href="./"><img src="{{root}}icon.png" alt="">Browsiege</a>
+  <nav aria-label="{{navA}}"><a href="#city">{{gCity}}</a><a href="#tide">{{gTide}}</a><a href="#start">{{gHow}}</a></nav>
+  <a class="btn back" href="./#install">{{getGame}}</a>
+  {{tools}}
+</div></header>
+
+<main>
+<section class="top in">
+  <h1>{{gH1}}</h1>
+  <p>{{gIntro}}</p>
+</section>
+
+<section id="city" class="lv" style="--bg:#cf343a;--fg:#fff"><div class="in">
+  <div><h2>{{cName}}</h2><p>{{gCityP}}</p>
+    <dl><dt>{{gMode}}</dt><dd>{{gCity}}</dd><dt>{{gSize}}</dt><dd>{{gCityS}}</dd></dl>
+    <a class="btn" href="level-daily.html">{{gGo}}</a></div>
+  <a class="bd" href="level-daily.html" tabindex="-1"><img src="{{root}}play/daily-{{shot}}.webp" width="1088" height="656" alt="{{gCityA}}"></a>
+</div></section>
+
+<div id="tide" class="duo">
+  <section class="lv" style="--bg:#ffbdd6;--fg:#000"><div class="in">
+    <a class="bd" href="level-sale.html" tabindex="-1"><img src="{{root}}play/sale-{{shot}}.webp" width="1088" height="656" loading="lazy" alt="{{gSaleA}}"></a>
+    <div><h2>{{sName}}</h2><p>{{gSaleP}}</p>
+      <dl><dt>{{gMode}}</dt><dd>{{gTide}}</dd><dt>{{gSize}}</dt><dd>{{gSaleS}}</dd></dl>
+      <a class="btn" href="level-sale.html">{{gGo}}</a></div>
+  </div></section>
+  <section class="lv" style="--bg:#16264a;--fg:#eef3ff"><div class="in">
+    <a class="bd" href="level-inbox.html" tabindex="-1"><img src="{{root}}play/inbox-{{shot}}.webp" width="1088" height="656" loading="lazy" alt="{{gInboxA}}"></a>
+    <div><h2>{{nName}}</h2><p>{{gInboxP}}</p>
+      <dl><dt>{{gMode}}</dt><dd>{{gTide}}</dd><dt>{{gSize}}</dt><dd>{{gInboxS}}</dd></dl>
+      <a class="btn" href="level-inbox.html">{{gGo}}</a></div>
+  </div></section>
+</div>
+
+<section id="start" class="how in">
+  <h2>{{gHow}}</h2>
+  <ol>
+    <li>{{gHow1}} <a href="./#install">{{how1a}}</a></li>
+    <li>{{gHow2}}</li>
+    <li>{{gHow3}}</li>
+  </ol>
+  <p class="tip">{{gTip}}</p>
+</section>
+</main>
+
+<footer class="end"><div class="in"><p>{{gFree}}</p><a class="btn" href="./">{{home}}</a></div></footer>
+<script src="{{root}}ui.js"></script>
+</body>
+</html>

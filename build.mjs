@@ -3,15 +3,16 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const BASE = 'https://daiyanze.github.io/browsiege/';
-// h1em and p1em: width of the longest title line on each page, in em. They size the titles.
+// h1em, p1em, g1em: width of the longest title line on the home, art pack and level pages, in em.
+// sEm, nEm, cEm: width of the three level names. They size the titles.
 const LANGS = [
-  { code: 'zh', dir: '', html: 'zh-CN', og: 'zh_CN', name: '中文', h1em: 5, p1em: 5 },
-  { code: 'en', dir: 'en/', html: 'en', og: 'en_US', name: 'English', h1em: 5.2, p1em: 5.55 },
-  { code: 'fr', dir: 'fr/', html: 'fr', og: 'fr_FR', name: 'Français', h1em: 6.05, p1em: 4.6 },
-  { code: 'de', dir: 'de/', html: 'de', og: 'de_DE', name: 'Deutsch', h1em: 5.9, p1em: 4.75 },
-  { code: 'pt', dir: 'pt/', html: 'pt-BR', og: 'pt_BR', name: 'Português', h1em: 6.55, p1em: 4.6 },
+  { code: 'zh', dir: '', html: 'zh-CN', og: 'zh_CN', name: '中文', h1em: 5, p1em: 5, g1em: 4, sEm: 4, nEm: 4, cEm: 4 },
+  { code: 'en', dir: 'en/', html: 'en', og: 'en_US', name: 'English', h1em: 5.2, p1em: 5.55, g1em: 5.85, sEm: 6.9, nEm: 2.9, cEm: 5.25 },
+  { code: 'fr', dir: 'fr/', html: 'fr', og: 'fr_FR', name: 'Français', h1em: 6.05, p1em: 4.6, g1em: 5.45, sEm: 8.35, nEm: 6.5, cEm: 7.65 },
+  { code: 'de', dir: 'de/', html: 'de', og: 'de_DE', name: 'Deutsch', h1em: 5.9, p1em: 4.75, g1em: 5.2, sEm: 6.9, nEm: 6.3, cEm: 5.4 },
+  { code: 'pt', dir: 'pt/', html: 'pt-BR', og: 'pt_BR', name: 'Português', h1em: 6.55, p1em: 4.6, g1em: 4.1, sEm: 8.3, nEm: 6.2, cEm: 6.8 },
 ];
-const PAGES = { 'index.html': '', 'packs.html': 'packs.html' };
+const PAGES = { 'index.html': '', ...Object.fromEntries(['packs.html', 'play.html', 'level-daily.html', 'level-sale.html', 'level-inbox.html'].map((f) => [f, f])) };
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const keys = Object.keys(JSON.parse(read('i18n/zh.json')));
@@ -37,6 +38,11 @@ for (const lang of LANGS) {
       htmlLang: lang.html,
       h1em: lang.h1em,
       p1em: lang.p1em,
+      g1em: lang.g1em,
+      sEm: lang.sEm,
+      nEm: lang.nEm,
+      cEm: lang.cEm,
+      shot: lang.code,
       ogSuffix: lang.dir ? `-${lang.code}` : '',
       head: [
         `<meta property="og:url" content="${BASE}${lang.dir}${path}">`,
