@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR" style="--h1em:6.55;--p1em:4.6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Browsiege: o jogo do Chrome em que você quebra páginas</title>
+<meta name="description" content="Clique no ícone e a página que você está lendo vira uma cidade em pixels. Você é um ratel com uma tecla DEL no lugar do martelo, e tudo quebra: textos, imagens e botões.">
+<meta property="og:title" content="Browsiege: Esta página? Quebra tudo.">
+<meta property="og:description" content="Uma extensão do Chrome que transforma qualquer página em uma cidade para demolir.">
+<meta property="og:image" content="https://daiyanze.github.io/browsiege/og-pt.png">
+<meta property="og:url" content="https://daiyanze.github.io/browsiege/pt/">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://daiyanze.github.io/browsiege/pt/">
+<link rel="alternate" hreflang="zh-CN" href="https://daiyanze.github.io/browsiege/">
+<link rel="alternate" hreflang="en" href="https://daiyanze.github.io/browsiege/en/">
+<link rel="alternate" hreflang="fr" href="https://daiyanze.github.io/browsiege/fr/">
+<link rel="alternate" hreflang="de" href="https://daiyanze.github.io/browsiege/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://daiyanze.github.io/browsiege/pt/">
+<link rel="alternate" hreflang="x-default" href="https://daiyanze.github.io/browsiege/en/">
+<script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="page">
+<header><div class="in">
+  <a class="logo" href="#top"><img src="../icon.png" alt="">Browsiege</a>
+  <nav aria-label="Nesta página"><a href="#map">O que quebra</a><a href="#play">Controles</a><a href="#install">Instalar</a><a href="packs.html">Pacotes</a></nav>
+  <div class="ban"><span>Nível de ban</span><span id="lv" role="img" aria-label="Nível de ban 0"><i></i><i></i><i></i><i></i><i></i></span><button class="btn" id="fix" disabled>Restaurar</button></div>
+  <div class="tools"><details class="langs"><summary aria-label="Idioma: Português">Português</summary><div><a href="../" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/" lang="en" hreflang="en" data-lang="en">English</a><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../pt/" lang="pt-BR" hreflang="pt-BR" data-lang="pt" aria-current="true">Português</a></div></details><button id="theme" type="button" aria-label="Modo escuro" title="Modo escuro"></button></div>
+</div></header>
+
+<main id="top">
+<section class="hero in">
+  <h1 aria-label="Esta página? Quebra tudo."><div>Esta página?</div><div>Quebra tudo.</div></h1>
+  <div class="low">
+    <div class="t"><p class="k">Browsiege é um jogo em forma de extensão do Chrome. Clique no ícone e a página que você está lendo vira uma cidade. Você é um ratel com uma tecla DEL no lugar do martelo. Treine aqui mesmo: onde você clicar, ele bate.</p>
+      <a class="btn go" href="#install">Baixar versão de teste</a></div>
+    <div class="bd" data-s="3"><img src="../smash.webp" alt="Cena do jogo: o ratel martela uma imagem grande em uma página de notícias e abre buracos na parede embaixo dela"></div>
+    <div class="bd ad" data-s="3">Só hoje!<br>Clica, vai</div>
+  </div>
+</section>
+
+<section id="map" class="in">
+  <h2 class="c">Você vê uma página. Ele vê uma cidade.</h2>
+  <div class="map">
+    <div><div><div class="bd" data-s="3"><img src="../picture.svg" alt=""></div></div><h3>Imagens são prédios</h3><p class="k">Têm paredes e janelas. Derrube um e caem acessos, o dinheiro daqui.</p></div>
+    <div><div><span class="fake" data-s="2">Comprar</span></div><h3>Botões são máquinas de venda</h3><p class="k">Vendem munição, foguetes e patches que curam.</p></div>
+    <div><div><span class="field" data-s="2">Digite a senha</span></div><h3>Campos são cofres</h3><p class="k">Chegue perto, segure E e arrombe.</p></div>
+    <div><div><div class="bd ad" data-s="3">Não dá pra fechar!</div></div><h3>Anúncios são área de gangue</h3><p class="k">Capangas tomam conta. Derrube um e ganhe a recompensa.</p></div>
+    <div><div><span class="big c">Notícias</span></div><h3>Títulos são marcos</h3><p class="k">Ficam deitados no chão. Passe por cima ou arranque tudo.</p></div>
+    <div><div><span class="lnk" data-s="1">Leia mais</span></div><h3>Links são acessos à rodovia</h3><p class="k">Aperte E para seguir até a próxima página.</p></div>
+    <div class="wide"><div><p class="k">O texto é o chão. As balas caem, os foguetes explodem, as rodas passam por cima, e as palavras voam e se espalham por todo lado.</p></div><h3>O texto é o chão</h3><p class="k">Os espaços entre os elementos são as ruas.</p></div>
+  </div>
+</section>
+
+<section class="band heat"><div class="in">
+  <div><h2 class="c">Quebrou demais? Lá vêm os mods.</h2><p class="k">Aqui a polícia são os moderadores e admins. Demolir e arrombar cofres aumenta seu nível de ban. São cinco níveis, e a cada um aparecem mais deles.</p><p class="k">Fique fora da vista por alguns segundos e o nível começa a cair.</p></div>
+  <div class="bd" data-s="4"><img src="../chase.webp" alt="Cena do jogo: nível de ban cinco, admins chegando perto e o ratel acabou de explodir uma imagem grande com o lança-foguetes"></div>
+</div></section>
+
+<section class="band ride"><div class="in">
+  <div><h2 class="c">Perna curta? Roube um carro.</h2><p class="k">Há carros de pacotes parados na rua. Chegue perto e aperte F para levar um. Acelere do cabeçalho ao rodapé e bata no que aparecer.</p></div>
+  <div class="bd" data-s="4"><img src="../drive.webp" alt="Cena do jogo: um carrinho verde atravessa a página e as rodas jogam as palavras para o alto"></div>
+</div></section>
+
+<section class="jobs"><div class="in">
+  <h2 class="c">Cada endereço é um novo capítulo.</h2>
+  <ul>
+    <li><b class="c">Demolição</b><p class="k">Alguém paga em acessos para uns prédios sumirem da web.</p></li>
+    <li><b class="c">Entrega urgente</b><p class="k">Atravesse a página com um “arquivo zip” antes que o cache expire.</p></li>
+    <li><b class="c">Primeiro!</b><p class="k">Passe por todos os títulos em ordem. Quem demora só assiste.</p></li>
+    <li><b class="c">Assalto ao cofre</b><p class="k">Arrombe um campo e chegue ao esconderijo antes do ban no site inteiro.</p></li>
+    <li><b class="c">Caça ao bot</b><p class="k">Ache o bot que enche a página de spam e tire ele do ar para sempre.</p></li>
+  </ul>
+  <p class="k n">As missões saem do conteúdo da página, até três por página. O mesmo endereço dá sempre as mesmas missões, então mande para um amigo e comparem.</p>
+</div></section>
+
+<section id="play" class="in">
+  <h2 class="c">Teclado para andar. Mouse para quebrar.</h2>
+  <div class="keys">
+    <div><span><kbd data-s="1">W</kbd><kbd data-s="1">A</kbd><kbd data-s="1">S</kbd><kbd data-s="1">D</kbd></span><span>Andar, dirigir</span></div>
+    <div><span><kbd data-s="1">Clique</kbd></span><span>Atacar na mira</span></div>
+    <div><span><kbd data-s="1">1</kbd><kbd data-s="1">2</kbd><kbd data-s="1">3</kbd></span><span>Martelo, pistola, lança-foguetes</span></div>
+    <div><span><kbd data-s="1">Shift</kbd></span><span>Correr</span></div>
+    <div><span><kbd data-s="1">F</kbd></span><span>Entrar e sair do carro</span></div>
+    <div><span><kbd data-s="1">E</kbd></span><span>Links, compras, cofres</span></div>
+    <div><span><kbd data-s="1">T</kbd></span><span>Ler as missões</span></div>
+    <div><span><kbd data-s="1">Espaço</kbd></span><span>Freio de mão</span></div>
+    <div><span><kbd data-s="1">Esc</kbd></span><span>Pausar ou sair</span></div>
+  </div>
+</section>
+
+<section class="wear"><div class="in">
+  <div><h2 class="c">Dá para trocar de roupa.</h2><p class="k">Óculos escuros, fones neon, elmo com penacho, louros dourados. Os quatro trajes são grátis por enquanto. Quer desenhar o seu? Tem um modelo em branco.</p><a class="btn" href="packs.html">Ver os pacotes</a></div>
+  <div class="row"><img src="../packs/badger-crime.png" alt=""><img src="../packs/badger-cyber.png" alt=""><img src="../packs/badger-knight.png" alt=""><img src="../packs/badger-odyssey.png" alt=""></div>
+</div></section>
+
+<section class="safe"><div class="in g">
+  <img src="../face-win.svg" alt="" data-s="4">
+  <div><h2 class="c">Quebrou tudo, não estragou nada.</h2>
+  <dl>
+    <div><dt>Saiu, voltou ao normal</dt><dd class="k">O estrago é só um efeito visual. O conteúdo e o layout da página não mudam.</dd></div>
+    <div><dt>Sem cliques por engano</dt><dd class="k">Durante o jogo, teclado e mouse são do jogo. Ele não faz compras nem envia formulários por você.</dd></div>
+    <div><dt>Desligado até você clicar</dt><dd class="k">Ele só entra em uma página quando você clica no ícone. Sua navegação normal não muda.</dd></div>
+    <div><dt>Privado por padrão</dt><dd class="k">Seu progresso fica no seu navegador. Dados como o domínio e os títulos só vão para o Claude se você ligar a “história com IA” e informar uma chave.</dd></div>
+  </dl></div>
+</div></section>
+
+<section id="install" class="in">
+  <h2 class="c">Instale. Quebre o resto.</h2>
+  <ol>
+    <li><div><h3>Baixe e descompacte</h3><p>Deixe a pasta em um lugar onde você não vá apagar.</p></div></li>
+    <li><div><h3>Abra a página de extensões</h3><p>Digite <code>chrome://extensions</code> na barra de endereço e ative o “Modo do desenvolvedor” no canto superior direito.</p></div></li>
+    <li><div><h3>Carregue a pasta</h3><p>Clique em “Carregar sem compactação” e escolha a pasta descompactada.</p></div></li>
+    <li><div><h3>Pode quebrar</h3><p>Abra qualquer página e clique no ratel na barra de ferramentas. Clique de novo para sair.</p></div></li>
+  </ol>
+  <div class="get"><a class="btn go" id="dl" href="../browsiege-0.5.0.zip" download>Baixar browsiege-0.5.0.zip</a><p>187 KB. Precisa do Chrome 111 ou mais recente no computador. Não funciona na Chrome Web Store nem em endereços chrome://. Por enquanto, os textos do jogo estão só em chinês.</p></div>
+</section>
+</main>
+
+<footer><div class="in"><div class="t"><h2 class="c" id="sum">Esta página ainda está inteira.</h2><p>Vai mesmo embora assim?</p><a class="btn" href="#top">Voltar ao topo e continuar</a></div><img src="../front.svg" alt="O ratel com seu martelo de tecla DEL"></div></footer>
+</div>
+<canvas id="war" aria-hidden="true"></canvas>
+<script type="application/json" id="words">{"level":"Nível de ban","sum0":"Esta página ainda está inteira.","sumOne":"Você quebrou 1 coisa.","sumMany":"Você quebrou {n} coisas.","sumAll":"Esta página já era.","shouts":["Parado aí!","Aviso de ban!","Você foi denunciado","Não corre!"]}</script>
+<script src="../ui.js"></script>
+<script src="../siege.js"></script>
+</body>
+</html>

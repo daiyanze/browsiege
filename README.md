@@ -2,11 +2,28 @@
 
 线上地址：https://daiyanze.github.io/browsiege/
 
-纯静态网站，没有构建步骤，文件都在 `site/`。推送后由 `.github/workflows/pages.yml` 自动发布到 GitHub Pages。
+纯静态网站，发布的文件都在 `site/`。合并到 `main` 后由 `.github/workflows/pages.yml` 自动发布到 GitHub Pages。
 
-- `index.html` 内容，`style.css` 样式，`siege.js` 砸页面的效果。
-- 想让一个元素能砸，加 `data-s="次数"`。正文加 `class="k"`（按句拆），标题加 `class="c"`（按字拆）。
-- `noto.woff2` 是只含两个页面用字的思源黑体（SIL OFL 许可）。改了标题文案，要用 `pyftsubset` 重新裁一次，否则新字会显示成系统字体。
-- `packs.html`、`packs.css`、`packs.js` 是美术包页，下载文件和预览图在 `site/packs/`。每套换装是一个 zip 和一张 16 帧横排预览图，由游戏源码里的 `make-packs.mjs` 和 `tools/skins/` 生成。插件设置页会链接到这一页，别改文件名。
-- 发新版插件时，替换 zip，并改 `index.html` 里的文件名和大小。上架 Chrome 商店后，把下载按钮换成商店链接，再精简安装步骤。
-- 换域名时，把 `index.html` 里 `og:image` 的网址一起改掉。
+## 改内容
+
+网页由模板和译文拼成，不要直接改 `site/` 里的 `.html`，下次生成会被覆盖。
+
+1. 结构改 `templates/index.html`、`templates/packs.html`，文字改 `i18n/` 里的五个 json（zh、en、fr、de、pt，键要一致）。
+2. 运行 `node build.mjs`（不用装依赖），把生成的 `site/` 一起提交。中文在根目录，其他语言在 `site/en/` 等子目录。
+3. 改了标题文案，要重新裁 `site/noto.woff2`（思源黑体 Noto Sans SC 900，SIL OFL 许可），它只含五种语言用到的字。用 `pyftsubset` 裁，字表里去掉弯引号 `‘’“”„`，因为这款字体的弯引号是全角的，去掉后会用系统字体显示。
+4. 首屏标题的最长一行变了，改 `build.mjs` 里的 `h1em`、`p1em`（那一行有几个字宽），字号按它算。
+
+加一种语言：加一个 json，在 `build.mjs` 的 `LANGS` 里加一行，再放一张 1200×630 的 `site/og-<语言>.png`。
+
+## 语言和暗色
+
+- 第一次打开根目录时按浏览器语言跳转，不支持的语言去英文版。访客在菜单里选过，就以选择为准。搜索引擎爬虫不跳转。
+- 暗色默认跟随系统，点右上角的按钮后记住选择。颜色都是 `style.css` 开头的变量，两套主题各一份。
+- 菜单和按钮的代码在 `site/ui.js`。
+
+## 其他
+
+- `siege.js` 是砸页面的效果。想让一个元素能砸，加 `data-s="次数"`。正文加 `class="k"`（按句拆），标题加 `class="c"`（按字拆）。
+- `packs.html` 是美术包页，下载文件和预览图在 `site/packs/`。每套换装是一个 zip 和一张 16 帧横排预览图，由游戏源码里的 `make-packs.mjs` 和 `tools/skins/` 生成。插件设置页会链接到这一页，别改文件名。
+- 发新版插件时，替换 zip，并改 `templates/index.html` 和五个 json 里的文件名和大小。上架 Chrome 商店后，把下载按钮换成商店链接，再精简安装步骤。游戏支持其他语言后，删掉各 json 里的 `note`。
+- 换域名时，改 `build.mjs` 里的 `BASE` 和模板里 `og:image` 的网址。

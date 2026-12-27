@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" style="--h1em:5;--p1em:5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,6 +8,17 @@
 <meta property="og:title" content="Browsiege：这个网页，欢迎来砸。">
 <meta property="og:description" content="把任意网页变成一座能拆的城，Chrome 插件游戏。">
 <meta property="og:image" content="https://daiyanze.github.io/browsiege/og.png">
+<meta property="og:url" content="https://daiyanze.github.io/browsiege/">
+<meta property="og:locale" content="zh_CN">
+<link rel="canonical" href="https://daiyanze.github.io/browsiege/">
+<link rel="alternate" hreflang="zh-CN" href="https://daiyanze.github.io/browsiege/">
+<link rel="alternate" hreflang="en" href="https://daiyanze.github.io/browsiege/en/">
+<link rel="alternate" hreflang="fr" href="https://daiyanze.github.io/browsiege/fr/">
+<link rel="alternate" hreflang="de" href="https://daiyanze.github.io/browsiege/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://daiyanze.github.io/browsiege/pt/">
+<link rel="alternate" hreflang="x-default" href="https://daiyanze.github.io/browsiege/en/">
+<script>(function(){if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;var l;try{l=localStorage.getItem('browsiege-lang')}catch(e){}if(!l){var a=navigator.languages||[navigator.language||''];for(var i=0;i<a.length&&!l;i++){var c=a[i].slice(0,2).toLowerCase();if(/^(zh|en|fr|de|pt)$/.test(c))l=c}l=l||'en'}if(/^(en|fr|de|pt)$/.test(l))location.replace(l+'/'+location.hash)})()</script>
+<script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -17,6 +28,7 @@
   <a class="logo" href="#top"><img src="icon.png" alt="">Browsiege</a>
   <nav aria-label="本页内容"><a href="#map">什么能拆</a><a href="#play">怎么玩</a><a href="#install">安装</a><a href="packs.html">美术包</a></nav>
   <div class="ban"><span>封禁等级</span><span id="lv" role="img" aria-label="封禁等级 0"><i></i><i></i><i></i><i></i><i></i></span><button class="btn" id="fix" disabled>还原页面</button></div>
+  <div class="tools"><details class="langs"><summary aria-label="语言: 中文">中文</summary><div><a href="./" lang="zh-CN" hreflang="zh-CN" data-lang="zh" aria-current="true">中文</a><a href="en/" lang="en" hreflang="en" data-lang="en">English</a><a href="fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="de/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="pt/" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></details><button id="theme" type="button" aria-label="切换暗色模式" title="切换暗色模式"></button></div>
 </div></header>
 
 <main id="top">
@@ -111,6 +123,8 @@
 <footer><div class="in"><div class="t"><h2 class="c" id="sum">这一页还完整。</h2><p>你确定要就这么走了吗？</p><a class="btn" href="#top">回到顶部接着砸</a></div><img src="front.svg" alt="扛着 DEL 键锤的蜜獾"></div></footer>
 </div>
 <canvas id="war" aria-hidden="true"></canvas>
+<script type="application/json" id="words">{"level":"封禁等级","sum0":"这一页还完整。","sumOne":"你拆了 1 处。","sumMany":"你拆了 {n} 处。","sumAll":"这一页没了。","shouts":["站住！","封号警告！","你被举报了","别跑！"]}</script>
+<script src="ui.js"></script>
 <script src="siege.js"></script>
 </body>
 </html>
