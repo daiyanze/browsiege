@@ -64,7 +64,7 @@
   let sprite = {};
   const bake = () => {
     const dark = document.documentElement.dataset.theme === 'dark';
-    const q = mid(0.75, big * dpr, 2);
+    const q = mid(0.5, k * dpr * 1.2, 2);
     sprite = {};
     for (const name of ART) {
       const img = art[name];
@@ -88,13 +88,8 @@
   let H = 0;
   let dpr = 1;
   let foot = 0; // where the poster ends
-  let big = 1; // size of the badger on the poster and below it
-  let small = 0.3;
-  const size = (y) => {
-    const t = mid(0, (y - foot) / (H * 0.3), 1);
-    return big + (small - big) * t;
-  };
-  const home = () => (narrow.matches ? { x: W * 0.64, y: $('.say').offsetTop + 6 } : { x: W * 0.745, y: foot - 10 });
+  let k = 0.34; // size of the badger
+  const home = () => (narrow.matches ? { x: W * 0.7, y: $('.say').offsetTop - 4 } : { x: W * 0.68, y: foot * 0.94 });
 
   const HIT = 0.4; // seconds for one blow, the hammer lands after LAND
   const LAND = 0.14;
@@ -127,15 +122,14 @@
     canvas.height = H * dpr;
     foot = hero.offsetHeight;
     const wide = !narrow.matches;
-    big = wide ? Math.min((foot * 0.9) / 750, (W * 0.44) / 500) : Math.min(($('.say').offsetTop - 70) / 710, (W * 0.62) / 500);
-    small = wide ? 0.4 : 0.24;
+    k = wide ? 0.34 : 0.24;
     sky.width = hero.clientWidth;
     sky.height = foot;
     const say = $('.say');
-    const [fx, fy, fw, fh] = wide ? [0.745, 0.6, 0.17, 0.5] : [0.62, 0.36, 0.42, 0.3];
+    const [fx, fy, fw, fh] = wide ? [0.68, 0.8, 0.09, 0.18] : [0.7, 0.42, 0.24, 0.14];
     dust = DUST.map((p) => ({ ...p, x: p.x * W, y: p.y * foot, s: wide ? p.s : p.s * 0.6 })).filter((p) => Math.hypot((p.x - W * fx) / (W * fw), (p.y - foot * fy) / (foot * fh)) > 1
       && !(p.x < say.offsetLeft + say.offsetWidth + 20 && p.y > say.offsetTop - 30) && (wide || p.y < foot / 2) && p.y > 80
-      && !(wide && p.x > W * 0.8 && p.y > foot * 0.28 && p.y < foot * 0.5));
+      && !(wide && p.x > W * 0.72 && p.y > foot * 0.4 && (p.y < foot * 0.62 || p.y > foot * 0.8)));
   };
 
   const box = (el) => {
@@ -190,11 +184,11 @@
     const { b, out } = chunks(el);
     const floor = b.y + b.h;
     const spread = Math.min(b.h * 0.28, 60);
-    const drop = floor < foot ? Math.min(240, foot - 14 - floor) : 14; // on the poster rubble rains down
-    const push = Math.min(320, b.w + 80);
+    const drop = floor < foot ? Math.min(230, foot - 14 - floor) : 14; // on the poster rubble rains down
+    const push = Math.min(floor < foot ? 130 : 320, b.w + 80);
     for (const c of out) {
       if (near && Math.hypot(c.x - at.x, c.y - at.y) > near) continue;
-      const y = near ? at.y + rnd(near * 0.5, near * 1.6) : rnd(floor - (drop > 14 ? 0 : spread), floor + drop);
+      const y = near ? at.y + rnd(near * 0.5, near * 1.6) : (drop > 14 ? floor - spread + (drop + spread) * Math.random() ** 1.7 : rnd(floor - spread, floor + drop));
       bits.push({ x: c.x, y, z: Math.max(0, y - c.y), q: c.q * rnd(0.7, 1.15), c: c.c, vx: rnd(-1, 1) * push + mid(-260, (c.x - at.x) * 1.6, 260), vz: rnd(80, 520), live: true });
     }
     if (bits.length > MAX_BITS) bits.splice(0, bits.length - MAX_BITS);
@@ -235,7 +229,6 @@
   function land() {
     me.landed = true;
     const at = me.at;
-    const k = size(me.y);
     shake = calm ? 0 : 5 + k * 9;
     rings.push({ ...at, r: 150 * k, t: 0 });
     const el = me.target && !me.target.classList.contains('dead') ? me.target : null;
@@ -260,13 +253,7 @@
 
   // Where to stand so that the hammer comes down on a point: beside it, or below it when it is high up.
   function stance(p) {
-    let y = Math.max(p.y + 6, scrollY + 76);
-    for (let i = 0; i < 3; i++) { // the size depends on the place, so close in on it
-      const k = size(y);
-      y = mid(p.y + 6, scrollY + 80 + 540 * k, p.y + (SHOULDER + REACH * 0.86) * k);
-      y = Math.min(y, page.offsetHeight - 8);
-    }
-    const k = size(y);
+    const y = Math.min(mid(p.y + 6, scrollY + 80 + 540 * k, p.y + (SHOULDER + REACH * 0.86) * k), page.offsetHeight - 8);
     const up = y - SHOULDER * k - p.y;
     const dx = Math.sqrt(Math.max(0, (REACH * k) ** 2 - up * up));
     const edge = 120 * k;
@@ -276,7 +263,6 @@
   }
 
   function swing(at, target) {
-    const k = size(me.y);
     const dx = at.x - me.x;
     const dy = me.y - SHOULDER * k - at.y;
     Object.assign(me, { at, target, hit: HIT, landed: false, idle: 0, moving: false, angle: Math.atan2(dx, dy), arm: mid(0.5, Math.hypot(dx, dy) / (REACH * k), 1.2) });
@@ -285,7 +271,6 @@
   // Space: the nearest whole thing within reach, or the ground in front.
   function swingHere() {
     if (me.hit > 0) return;
-    const k = size(me.y);
     const from = { x: me.x, y: me.y - SHOULDER * k };
     let best = null;
     let least = REACH * k * 1.15;
@@ -350,7 +335,6 @@
       me.hit -= dt;
       if (!me.landed && me.hit < HIT - LAND) land();
     }
-    const k = size(me.y);
     const top = scrollY + 68;
     const bottom = scrollY + H;
     let vx = 0;
@@ -368,9 +352,9 @@
       if (above || me.y - 600 * k > bottom) {
         const h = home();
         const back = scrollY < foot * 0.35;
-        me.y = above ? top + 12 : bottom + 420 * size(bottom);
-        me.x = back ? h.x : W - 200 * size(me.y);
-        if (!queue.length) walk = back ? h : { x: W - 200 * small, y: scrollY + H * 0.86 };
+        me.y = above ? top + 12 : bottom + 420 * k;
+        me.x = back ? h.x : W - 200 * k;
+        if (!queue.length) walk = back ? h : { x: W - 200 * k, y: scrollY + H * 0.86 };
       }
       if (me.hit <= 0) {
         while (queue.length && queue[0].el.classList.contains('dead')) queue.shift();
@@ -456,7 +440,6 @@
   };
 
   function drawBadger() {
-    const k = size(me.y);
     g.fillStyle = '#0003';
     g.beginPath();
     g.ellipse(me.x, me.y - 4 * k, 150 * k, 24 * k, 0, 0, 7);
@@ -503,24 +486,24 @@
   }
 
   function drawMod(m) {
-    const k = size(m.y) * 0.55 + 0.2;
-    const hop = m.moving && !m.z ? Math.abs(Math.sin(m.t * 12)) * 10 * k : 0;
+    const mk = k * 0.55 + 0.2;
+    const hop = m.moving && !m.z ? Math.abs(Math.sin(m.t * 12)) * 10 * mk : 0;
     g.fillStyle = '#0003';
     if (!m.z) {
       g.beginPath();
-      g.ellipse(m.x, m.y, 60 * k, 12 * k, 0, 0, 7);
+      g.ellipse(m.x, m.y, 60 * mk, 12 * mk, 0, 0, 7);
       g.fill();
     }
     g.save();
     g.translate(m.x, m.y - m.z - hop);
     if (m.z) g.rotate(m.t * 9 * Math.sign(m.vx));
-    put('mod', k, -96, -296);
+    put('mod', mk, -96, -296);
     g.restore();
     if (m.sayT > 0) {
       g.font = '700 15px system-ui,"PingFang SC","Microsoft YaHei",sans-serif';
       const w = g.measureText(m.say).width + 18;
       const x = mid(4, m.x - w / 2, W - w - 4);
-      const y = m.y - 300 * k - 32;
+      const y = m.y - 300 * mk - 32;
       g.fillStyle = '#1d1a24';
       g.fillRect(x, y, w, 28);
       g.fillStyle = '#fff';
