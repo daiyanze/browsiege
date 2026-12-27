@@ -6,11 +6,11 @@ const BASE = 'https://daiyanze.github.io/browsiege/';
 // h1em, p1em, g1em: width of the longest title line on the home, art pack and level pages, in em.
 // sEm, nEm, cEm: width of the three level names. They size the titles.
 const LANGS = [
-  { code: 'zh', dir: '', html: 'zh-CN', og: 'zh_CN', name: '中文', h1em: 5, p1em: 5, g1em: 4, sEm: 4, nEm: 4, cEm: 4 },
-  { code: 'en', dir: 'en/', html: 'en', og: 'en_US', name: 'English', h1em: 5.2, p1em: 5.55, g1em: 5.85, sEm: 6.9, nEm: 2.9, cEm: 5.25 },
-  { code: 'fr', dir: 'fr/', html: 'fr', og: 'fr_FR', name: 'Français', h1em: 6.05, p1em: 4.6, g1em: 5.45, sEm: 8.35, nEm: 6.5, cEm: 7.65 },
-  { code: 'de', dir: 'de/', html: 'de', og: 'de_DE', name: 'Deutsch', h1em: 5.9, p1em: 4.75, g1em: 5.2, sEm: 6.9, nEm: 6.3, cEm: 5.4 },
-  { code: 'pt', dir: 'pt/', html: 'pt-BR', og: 'pt_BR', name: 'Português', h1em: 6.55, p1em: 4.6, g1em: 4.1, sEm: 8.3, nEm: 6.2, cEm: 6.8 },
+  { code: 'zh', dir: '', html: 'zh-CN', og: 'zh_CN', name: '中文', h1em: 3.2, p1em: 5, g1em: 4, sEm: 4, nEm: 4, cEm: 4 },
+  { code: 'en', dir: 'en/', html: 'en', og: 'en_US', name: 'English', h1em: 3.95, p1em: 5.55, g1em: 5.85, sEm: 6.9, nEm: 2.9, cEm: 5.25 },
+  { code: 'fr', dir: 'fr/', html: 'fr', og: 'fr_FR', name: 'Français', h1em: 4.65, p1em: 4.6, g1em: 5.45, sEm: 8.35, nEm: 6.5, cEm: 7.65 },
+  { code: 'de', dir: 'de/', html: 'de', og: 'de_DE', name: 'Deutsch', h1em: 4.55, p1em: 4.75, g1em: 5.2, sEm: 6.9, nEm: 6.3, cEm: 5.4 },
+  { code: 'pt', dir: 'pt/', html: 'pt-BR', og: 'pt_BR', name: 'Português', h1em: 4.7, p1em: 4.6, g1em: 4.1, sEm: 8.3, nEm: 6.2, cEm: 6.8 },
 ];
 const PAGES = { 'index.html': '', ...Object.fromEntries(['packs.html', 'play.html', 'level-daily.html', 'level-sale.html', 'level-inbox.html'].map((f) => [f, f])) };
 
@@ -38,7 +38,7 @@ const siteNav = (text, file, root, langLinks) => {
     nav: `<nav class="site" aria-label="${text.navSite}">${homeLink}<details class="drop"><summary${file === 'play.html' ? ' class="here"' : ''}>${text.navLv}</summary><div>${levels.join('')}</div></details>${packs}${install}</nav>`,
     menu: `<details class="drop menu"><summary aria-label="${text.navMenu}"></summary><div>${homeLink}${levels[0]}<div class="sub">${levels.slice(1).join('')}</div>${packs}${install}<div class="row">${langLinks.join('')}</div></div></details>`,
     sitemap: `<nav class="map-all in" aria-label="${text.navSite}">${[
-      [homeLink, link(`${home}#map`, text.navMap), link(`${home}#play`, text.navPlay), install],
+      [homeLink, link(`${home}#city`, text.city), link(`${home}#tide`, text.gTide), link(`${home}#play`, text.navPlay), install],
       levels,
       [packs, onPacks('skins', text.skins), onPacks('stickers', text.stickers), onPacks('walls', text.walls), onPacks('make', text.navMake)],
       [`<b>${text.navLangs}</b>`, ...langLinks],
@@ -78,7 +78,6 @@ for (const lang of LANGS) {
       ].join('\n'),
       tools: `<div class="tools"><details class="drop langs"><summary aria-label="${text.lang}: ${lang.name}">${lang.name}</summary><div>${links.join('')}</div></details><button id="theme" type="button" aria-label="${text.dark}" title="${text.dark}"></button></div>`,
       ...siteNav(text, file, root, links),
-      words: JSON.stringify(Object.fromEntries(['level', 'sum0', 'sumOne', 'sumMany', 'sumAll', 'shouts'].map((k) => [k, text[k]]))),
     };
     const page = read(`templates/${file}`).replace(/\{\{(\w+)\}\}/g, (_, k) => {
       if (!(k in values)) throw new Error(`templates/${file}: unknown {{${k}}}`);

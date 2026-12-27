@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="--h1em:5.2;--p1em:5.55">
+<html lang="en" style="--h1em:3.95">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,112 +20,94 @@
 <script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../home.css">
 </head>
 <body>
-<div id="page">
 <header><div class="in">
   <a class="logo" href="#top"><img src="../icon.png" alt="">Browsiege</a>
   <nav class="site" aria-label="Site"><a href="#top" aria-current="page">Home</a><details class="drop"><summary>Levels</summary><div><a href="play.html">All levels</a><a href="level-daily.html">Daily Page</a><a href="level-sale.html">Midnight Sale</a><a href="level-inbox.html">Inbox</a></div></details><a href="packs.html">Art packs</a><a href="#install">Install</a></nav>
-  <div class="ban"><span>Ban level</span><span id="lv" role="img" aria-label="Ban level 0"><i></i><i></i><i></i><i></i><i></i></span><button class="btn" id="fix" disabled>Restore</button></div>
   <div class="tools"><details class="drop langs"><summary aria-label="Language: English">English</summary><div><a href="../" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../pt/" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></details><button id="theme" type="button" aria-label="Dark mode" title="Dark mode"></button></div>
   <details class="drop menu"><summary aria-label="Menu"></summary><div><a href="#top" aria-current="page">Home</a><a href="play.html">All levels</a><div class="sub"><a href="level-daily.html">Daily Page</a><a href="level-sale.html">Midnight Sale</a><a href="level-inbox.html">Inbox</a></div><a href="packs.html">Art packs</a><a href="#install">Install</a><div class="row"><a href="../" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../pt/" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></div></details>
 </div></header>
 
 <main id="top">
-<section class="hero in">
-  <h1 aria-label="This page? Smash it."><div>This page?</div><div>Smash it.</div></h1>
-  <div class="low">
-    <div class="t"><p class="k">Browsiege is a Chrome extension game. Click the icon and the page you are reading becomes a city. You are a honey badger with a DEL key for a hammer. Practise on this page: whatever you click gets hit.</p>
-      <a class="btn go" href="#install">Get the test build</a></div>
-    <div class="bd" data-s="3"><img src="../smash.webp" alt="Game screenshot: the honey badger hammers a large picture on a news page and knocks holes in the wall below it"></div>
-    <div class="bd ad" data-s="3">Limited offer!<br>Go on, click</div>
-  </div>
+<section class="hero">
+  <svg class="sky" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="far" d="M0 250h190v-60h150v120h110v-150h200v110h130v-70h180v150h90v-210h210v130h180v360H0z"/><path class="near" d="M0 370h130v-70h170v110h150v-60h180v90h170v-120h150v100h140v-60h190v90h160v170H0z"/><path class="sign" d="M474 178h150v8H474zM1074 118h170v8h-170zM804 218h130v8H804z"/><path class="lamp" d="M496 208h28v20h-28zM548 208h28v20h-28zM1096 150h30v20h-30zM1150 150h30v20h-30zM1204 150h30v20h-30zM1096 194h30v20h-30zM826 250h28v20h-28zM880 250h28v20h-28z"/></svg>
+  <div class="bit b1" data-d="30" aria-hidden="true"><img src="../picture.svg" alt=""></div>
+  <div class="bit b5" data-d="18" aria-hidden="true">Read more</div>
+  <div class="bit b2" data-d="44" aria-hidden="true">Can’t close me!</div>
+  <div class="hold"><img src="../home/swing.svg" alt="The honey badger raises its DEL key hammer overhead"></div>
+  <div class="bit b3" data-d="56" aria-hidden="true">Buy now</div>
+  <div class="bit b4" data-d="70" aria-hidden="true">Enter password</div>
+  <div class="say"><h1 aria-label="This page? Smash it."><span aria-hidden="true">This page?</span><span aria-hidden="true">Smash it.</span></h1><p>Browsiege is a Chrome extension game. Click the icon and the page you are reading becomes a battlefield. You are a honey badger with a DEL key for a hammer.</p><a class="btn" href="#install">Get the test build</a></div>
+  <canvas id="bits" aria-hidden="true"></canvas>
 </section>
 
-<section id="map" class="in">
-  <h2 class="c">You see a page. It sees a city.</h2>
-  <div class="map">
-    <div><div><div class="bd" data-s="3"><img src="../picture.svg" alt=""></div></div><h3>Pictures are buildings</h3><p class="k">They have walls and windows. Wreck one and it drops traffic, which is money here.</p></div>
-    <div><div><span class="fake" data-s="2">Buy now</span></div><h3>Buttons are vending machines</h3><p class="k">They sell ammo, rockets and patches that heal you.</p></div>
-    <div><div><span class="field" data-s="2">Enter password</span></div><h3>Input boxes are vaults</h3><p class="k">Walk up, hold E and crack it open.</p></div>
-    <div><div><div class="bd ad" data-s="3">Can’t close me!</div></div><h3>Ads are gang turf</h3><p class="k">Thugs guard them. Tear one down for a bounty.</p></div>
-    <div><div><span class="big c">Headlines</span></div><h3>Headings are landmarks</h3><p class="k">They lie flat on the ground. Walk over them, or knock them out.</p></div>
-    <div><div><span class="lnk" data-s="1">Read more</span></div><h3>Links are highway ramps</h3><p class="k">Press E to take one to the next page.</p></div>
-    <div class="wide"><div><p class="k">Body text is the ground. Bullets land, rockets go off, wheels roll over it, and the words fly up and come down all over the place.</p></div><h3>Text is the ground</h3><p class="k">The gaps between elements are the streets.</p></div>
-  </div>
+<section class="mode city" id="city"><div class="in">
+  <div><h2>Wreck the city</h2><p>Pictures are buildings, buttons are vending machines, input boxes are vaults and ads are gang turf. Knock down walls, steal cars, take jobs. Smash too much and the admins come for you.</p>
+    <div class="nums"><span><b>5</b>ban levels</span><span><b>5</b>kinds of job</span></div></div>
+  <div class="win"><video src="../home/city-en.mp4" poster="../home/city-en.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="Gameplay: the honey badger blows up a news page’s main picture with a rocket launcher while admins close in"></video></div>
+</div></section>
+
+<section class="mode tide" id="tide"><div class="in">
+  <div class="win"><video src="../home/tide-en.mp4" poster="../home/tide-en.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="Gameplay: popups pour in from all sides of a shopping page"></video></div>
+  <div><h2>Popup Tide</h2><p>Popups pour in from every side. Dodge, shoot, and pick weapons and upgrades between waves. In the last wave, the full-screen ad turns up in person.</p>
+    <div class="nums"><span><b>10</b>waves</span><span><b>6</b>weapons</span><span><b>12</b>upgrades</span></div></div>
+</div></section>
+
+<section class="levels" aria-label="Levels">
+  <a class="l1" href="level-daily.html"><div><h2>Daily Page</h2><p>City. Wide roads, a page of ads and a vault at the bottom.</p></div><div class="win"><img src="../play/daily-en.webp" width="1088" height="656" loading="lazy" alt="Game screenshot: the badger on the streets of the Daily Page"></div></a>
+  <a class="l2" href="level-sale.html"><div><h2>Midnight Sale</h2><p>Popup Tide. Lots of open space, good for a first run.</p></div><div class="win"><img src="../play/sale-en.webp" width="1088" height="656" loading="lazy" alt="Game screenshot: the badger fighting popups in the Midnight Sale"></div></a>
+  <a class="l3" href="level-inbox.html"><div><h2>Inbox</h2><p>Popup Tide. Little cover, and popups from all four corners.</p></div><div class="win"><img src="../play/inbox-en.webp" width="1088" height="656" loading="lazy" alt="Game screenshot: the badger fighting popups in the Inbox"></div></a>
 </section>
 
-<section class="band heat"><div class="in">
-  <div><h2 class="c">Smash too much and the mods show up.</h2><p class="k">Moderators and admins are the police here. Wrecking things and cracking vaults raise your ban level. There are five levels, and each one brings more of them.</p><p class="k">Stay out of sight for a few seconds and the level starts to drop.</p></div>
-  <div class="bd" data-s="4"><img src="../chase.webp" alt="Game screenshot: ban level five, admins closing in, and the honey badger has just blown up a large picture with a rocket launcher"></div>
-</div></section>
-
-<section class="band ride"><div class="in">
-  <div><h2 class="c">Short legs? Steal a car.</h2><p class="k">Packet cars are parked on the street. Walk up and press F to take one. Race from the header to the footer and hit whatever is in the way.</p></div>
-  <div class="bd" data-s="4"><img src="../drive.webp" alt="Game screenshot: a small green car drives across a page and its wheels throw the words into the air"></div>
-</div></section>
-
-<section class="jobs"><div class="in">
-  <h2 class="c">Every address is a new chapter.</h2>
-  <ul>
-    <li><b class="c">Takedown</b><p class="k">Someone is paying traffic to have a few buildings vanish from the web.</p></li>
-    <li><b class="c">Rush delivery</b><p class="k">Carry a “zip file” across the page before the cache expires.</p></li>
-    <li><b class="c">First!</b><p class="k">Race through every heading in order. Come late and you only get to watch.</p></li>
-    <li><b class="c">Form heist</b><p class="k">Crack an input box and reach the safe house before the sitewide ban lands.</p></li>
-    <li><b class="c">Bot cleanup</b><p class="k">Find the bot that floods the page and take it offline for good.</p></li>
-  </ul>
-  <p class="k n">Jobs are built from what is on the page, up to three per page. The same address always gives the same jobs, so you can send it to a friend and compare.</p>
-</div></section>
-
-<section id="play" class="in">
-  <h2 class="c">Keys to walk. Mouse to wreck.</h2>
+<section class="ctl" id="play"><div class="in">
+  <h2>Keys to walk. Mouse to wreck.</h2>
   <div class="keys">
-    <div><span><kbd data-s="1">W</kbd><kbd data-s="1">A</kbd><kbd data-s="1">S</kbd><kbd data-s="1">D</kbd></span><span>Walk, drive</span></div>
-    <div><span><kbd data-s="1">Click</kbd></span><span>Attack where you aim</span></div>
-    <div><span><kbd data-s="1">1</kbd><kbd data-s="1">2</kbd><kbd data-s="1">3</kbd></span><span>Hammer, pistol, rocket launcher</span></div>
-    <div><span><kbd data-s="1">Shift</kbd></span><span>Run</span></div>
-    <div><span><kbd data-s="1">F</kbd></span><span>Get in, get out</span></div>
-    <div><span><kbd data-s="1">E</kbd></span><span>Take links, buy, crack vaults</span></div>
-    <div><span><kbd data-s="1">T</kbd></span><span>Read job messages</span></div>
-    <div><span><kbd data-s="1">Space</kbd></span><span>Handbrake</span></div>
-    <div><span><kbd data-s="1">Esc</kbd></span><span>Pause or quit</span></div>
+    <div><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>Walk, drive</div>
+    <div><span><kbd>Click</kbd></span>Attack where you aim</div>
+    <div><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></span>Hammer, pistol, rocket launcher</div>
+    <div><span><kbd>Shift</kbd></span>Run</div>
+    <div><span><kbd>F</kbd></span>Get in, get out</div>
+    <div><span><kbd>E</kbd></span>Take links, buy, crack vaults</div>
+    <div><span><kbd>T</kbd></span>Read job messages</div>
+    <div><span><kbd>Space</kbd></span>Handbrake</div>
+    <div><span><kbd>Esc</kbd></span>Pause or quit</div>
   </div>
-</section>
-
-<section class="wear"><div class="in">
-  <div><h2 class="c">New outfits, too.</h2><p class="k">Shades, neon headphones, a plumed helmet, a golden laurel. All four outfits are free for now. Want to draw your own? There is a blank template.</p><a class="btn" href="packs.html">See the art packs</a></div>
-  <div class="row"><img src="../packs/badger-crime.png" alt=""><img src="../packs/badger-cyber.png" alt=""><img src="../packs/badger-knight.png" alt=""><img src="../packs/badger-odyssey.png" alt=""></div>
 </div></section>
 
-<section class="safe"><div class="in g">
-  <img src="../face-win.svg" alt="" data-s="4">
-  <div><h2 class="c">Smashed, but not broken.</h2>
+<section class="wear"><div class="in hd"><h2>Dress up, then smash</h2><a class="btn" href="packs.html">See the art packs</a></div>
+  <div class="four"><div><img src="../home/outfit-crime.svg" loading="lazy" alt="Modern crime"></div><div><img src="../home/outfit-cyber.svg" loading="lazy" alt="Cyberpunk"></div><div><img src="../home/outfit-knight.svg" loading="lazy" alt="Medieval"></div><div><img src="../home/outfit-odyssey.svg" loading="lazy" alt="Odyssey"></div></div>
+</section>
+
+<section class="back-to"><div class="in">
+  <h2>Quit and it’s all back</h2>
+  <div class="ba">
+    <div><div class="win"><img src="../home/after-en.webp" width="1088" height="656" loading="lazy" alt="A smashed page with craters where the main picture was"></div><p>While you play, the damage is only a visual effect.</p></div>
+    <div><div class="win"><img src="../home/before-en.webp" width="1088" height="656" loading="lazy" alt="The same page after quitting, back to normal"></div><p>Press Esc and quit. The page is just as it was.</p></div>
+  </div>
   <dl>
-    <div><dt>Quit and it’s all back</dt><dd class="k">The damage is only a visual effect. The page’s content and layout stay as they were.</dd></div>
-    <div><dt>No accidental clicks</dt><dd class="k">While you play, the keyboard and mouse belong to the game. It won’t place an order or submit a form for you.</dd></div>
-    <div><dt>Off until you click</dt><dd class="k">It enters a page only when you click its icon. Normal browsing is not affected.</dd></div>
-    <div><dt>Private by default</dt><dd class="k">Your progress stays in your own browser. Page details such as the domain and headings go to Claude only if you switch on “AI story” and enter a key.</dd></div>
-  </dl></div>
+    <div><dt>No accidental clicks</dt><dd>While you play, the keyboard and mouse belong to the game. It won’t place an order or submit a form for you.</dd></div>
+    <div><dt>Off until you click</dt><dd>It enters a page only when you click its icon. Normal browsing is not affected.</dd></div>
+    <div><dt>Private by default</dt><dd>Your progress stays in your own browser. Page details such as the domain and headings go to Claude only if you switch on “AI story” and enter a key.</dd></div>
+  </dl>
 </div></section>
 
-<section id="install" class="in">
-  <h2 class="c">Install it. Smash the rest.</h2>
-  <ol>
-    <li><div><h3>Download and unzip</h3><p>Put the folder somewhere you won’t delete it.</p></div></li>
-    <li><div><h3>Open the extensions page</h3><p>Type <code>chrome://extensions</code> in the address bar and switch on “Developer mode” at the top right.</p></div></li>
-    <li><div><h3>Load the folder</h3><p>Click “Load unpacked” and choose the folder you just unzipped.</p></div></li>
-    <li><div><h3>Start smashing</h3><p>Open any page and click the honey badger in the toolbar. Click it again to quit. <a href="play.html">Not sure where to start smashing? Try the levels</a></p></div></li>
-  </ol>
-  <div class="get"><a class="btn go" id="dl" href="../browsiege-0.8.0.zip" download>Download browsiege-0.8.0.zip</a><p>244 KB. Needs Chrome 111 or later on a computer. It can’t run on Chrome Web Store pages or addresses that start with chrome://.</p></div>
-</section>
+<section class="get" id="install"><div class="in">
+  <div><h2>Install it, smash it</h2>
+    <ol>
+      <li><b>Download and unzip</b><p>Put the folder somewhere you won’t delete it.</p></li>
+      <li><b>Open the extensions page</b><p>Type <code>chrome://extensions</code> in the address bar and switch on “Developer mode” at the top right.</p></li>
+      <li><b>Load the folder</b><p>Click “Load unpacked” and choose the folder you just unzipped.</p></li>
+      <li><b>Start smashing</b><p>Open any page and click the honey badger in the toolbar. Click it again to quit. <a href="play.html">Not sure where to start smashing? Try the levels</a></p></li>
+    </ol>
+    <a class="btn" id="dl" href="../browsiege-0.8.0.zip" download>Download browsiege-0.8.0.zip</a><p class="note">244 KB. Needs Chrome 111 or later on a computer. It can’t run on Chrome Web Store pages or addresses that start with chrome://.</p></div>
+  <img src="../home/front.svg" loading="lazy" alt="The honey badger with its DEL key hammer">
+</div></section>
 </main>
 
-<footer><div class="in bye"><div class="t"><h2 class="c" id="sum">This page is still in one piece.</h2><p>Are you really going to leave it like this?</p><a class="btn" href="#top">Back to the top for more</a></div><img src="../front.svg" alt="The honey badger with its DEL key hammer"></div>
-<nav class="map-all in" aria-label="Site"><ul><li><a href="#top" aria-current="page">Home</a></li><li><a href="#map">What breaks</a></li><li><a href="#play">Controls</a></li><li><a href="#install">Install</a></li></ul><ul><li><a href="play.html">All levels</a></li><li><a href="level-daily.html">Daily Page</a></li><li><a href="level-sale.html">Midnight Sale</a></li><li><a href="level-inbox.html">Inbox</a></li></ul><ul><li><a href="packs.html">Art packs</a></li><li><a href="packs.html#skins">Outfits</a></li><li><a href="packs.html#stickers">Stickers</a></li><li><a href="packs.html#walls">Wallpapers</a></li><li><a href="packs.html#make">Draw your own</a></li></ul><ul><li><b>Languages</b></li><li><a href="../" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a></li><li><a href="../en/" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a></li><li><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></li></ul></nav></footer>
-</div>
-<canvas id="war" aria-hidden="true"></canvas>
-<script type="application/json" id="words">{"level":"Ban level","sum0":"This page is still in one piece.","sumOne":"You smashed 1 thing.","sumMany":"You smashed {n} things.","sumAll":"This page is gone.","shouts":["Stop right there!","Ban warning!","You’ve been reported","Don’t run!"]}</script>
+<footer><nav class="map-all in" aria-label="Site"><ul><li><a href="#top" aria-current="page">Home</a></li><li><a href="#city">Wreck the city</a></li><li><a href="#tide">Popup Tide</a></li><li><a href="#play">Controls</a></li><li><a href="#install">Install</a></li></ul><ul><li><a href="play.html">All levels</a></li><li><a href="level-daily.html">Daily Page</a></li><li><a href="level-sale.html">Midnight Sale</a></li><li><a href="level-inbox.html">Inbox</a></li></ul><ul><li><a href="packs.html">Art packs</a></li><li><a href="packs.html#skins">Outfits</a></li><li><a href="packs.html#stickers">Stickers</a></li><li><a href="packs.html#walls">Wallpapers</a></li><li><a href="packs.html#make">Draw your own</a></li></ul><ul><li><b>Languages</b></li><li><a href="../" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a></li><li><a href="../en/" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a></li><li><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></li></ul></nav></footer>
 <script src="../ui.js"></script>
-<script src="../siege.js"></script>
+<script src="../home.js"></script>
 </body>
 </html>
