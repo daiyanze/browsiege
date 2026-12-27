@@ -260,5 +260,6 @@
  "cF1": "Conta do cofre",
  "cF2": "Senha do cofre",
  "cBtn3": "Senha",
- "cNext": "Acessos à rodovia"
+ "cNext": "Acessos à rodovia",
+"navHome": "Início", "navMenu": "Menu", "navSite": "Navegação do site", "navLangs": "Idiomas"
 }
