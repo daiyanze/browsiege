@@ -8,10 +8,10 @@
 
 网页由模板和译文拼成，不要直接改 `site/` 里的 `.html`，下次生成会被覆盖。
 
-1. 结构改 `templates/index.html`、`templates/packs.html`，文字改 `i18n/` 里的五个 json（zh、en、fr、de、pt，键要一致）。
+1. 结构改 `templates/` 里的模板，文字改 `i18n/` 里的五个 json（zh、en、fr、de、pt，键要一致）。
 2. 运行 `node build.mjs`（不用装依赖），把生成的 `site/` 一起提交。中文在根目录，其他语言在 `site/en/` 等子目录。
 3. 改了标题文案，要重新裁 `site/noto.woff2`（思源黑体 Noto Sans SC 900，SIL OFL 许可），它只含五种语言用到的字。用 `pyftsubset` 裁，字表里去掉弯引号 `‘’“”„`，因为这款字体的弯引号是全角的，去掉后会用系统字体显示。
-4. 首屏标题的最长一行变了，改 `build.mjs` 里的 `h1em`、`p1em`（那一行有几个字宽），字号按它算。
+4. 首屏标题的最长一行变了，改 `build.mjs` 里的 `h1em`、`p1em`、`g1em`（那一行有几个字宽，关卡名是 `sEm`、`nEm`、`cEm`），字号按它算。
 
 加一种语言：加一个 json，在 `build.mjs` 的 `LANGS` 里加一行，再放一张 1200×630 的 `site/og-<语言>.png`。
 
@@ -21,9 +21,20 @@
 - 暗色默认跟随系统，点右上角的按钮后记住选择。颜色都是 `style.css` 开头的变量，两套主题各一份。
 - 菜单和按钮的代码在 `site/ui.js`。
 
+## 关卡
+
+`play.html` 是关卡大厅，`level-daily.html`（城市）、`level-sale.html` 和 `level-inbox.html`（弹窗潮）是三个专门用来玩的假网站，样式在 `site/level.css`，图在 `site/play/`。
+
+- 每样东西用 `--x --y --w --h` 定死位置。城市关的单位是窗口宽度的 1%，弹窗潮的横向是窗口宽度的 1%、纵向是高度的 1%，所以换窗口大小和语言，地图都一样。
+- 游戏认标签：`img` 是楼，`class="ad"` 是广告帮地盘，`button` 是售货机，`input` 是金库，链接是高速入口，标题和正文是平地。
+- 城市关的街道至少留 6 个单位宽，才开得了车。弹窗潮一屏里能走的面积留 65% 到 85%，广告位放两侧，顶部 110 像素会被游戏界面盖住，别放东西。
+- 加一关：在 `templates/` 加模板，在 `build.mjs` 的 `PAGES` 里加文件名，在大厅里加一块，五个 json 都补上文字。
+- `site/play/<关卡>-<语言>.webp` 是大厅用的游戏截图，1088×656。
+- 弹窗潮要插件 0.6.0 或更新版本，网站提供的 zip 不能比这个旧。
+
 ## 其他
 
 - `siege.js` 是砸页面的效果。想让一个元素能砸，加 `data-s="次数"`。正文加 `class="k"`（按句拆），标题加 `class="c"`（按字拆）。
 - `packs.html` 是美术包页，下载文件和预览图在 `site/packs/`。每套换装是一个 zip 和一张 16 帧横排预览图，由游戏源码里的 `make-packs.mjs` 和 `tools/skins/` 生成。插件设置页会链接到这一页，别改文件名。
-- 发新版插件时，替换 zip，并改 `templates/index.html` 和五个 json 里的文件名和大小。上架 Chrome 商店后，把下载按钮换成商店链接，再精简安装步骤。游戏支持其他语言后，删掉各 json 里的 `note`。
+- 发新版插件时，替换 zip，并改 `templates/index.html` 和五个 json 里的文件名和大小。上架 Chrome 商店后，把下载按钮换成商店链接，再精简安装步骤。
 - 换域名时，改 `build.mjs` 里的 `BASE` 和模板里 `og:image` 的网址。

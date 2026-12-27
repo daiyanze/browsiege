@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" style="--h1em:5.2;--g1em:5.85">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Browsiege levels: web pages made for smashing</title>
+<meta name="description" content="Three web pages built for Browsiege: one city you can drive through and two Popup Tide arenas.">
+<meta property="og:title" content="Browsiege levels: web pages made for smashing">
+<meta property="og:description" content="Three web pages built for Browsiege: one city you can drive through and two Popup Tide arenas.">
+<meta property="og:image" content="https://daiyanze.github.io/browsiege/og-en.png">
+<meta property="og:url" content="https://daiyanze.github.io/browsiege/en/play.html">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://daiyanze.github.io/browsiege/en/play.html">
+<link rel="alternate" hreflang="zh-CN" href="https://daiyanze.github.io/browsiege/play.html">
+<link rel="alternate" hreflang="en" href="https://daiyanze.github.io/browsiege/en/play.html">
+<link rel="alternate" hreflang="fr" href="https://daiyanze.github.io/browsiege/fr/play.html">
+<link rel="alternate" hreflang="de" href="https://daiyanze.github.io/browsiege/de/play.html">
+<link rel="alternate" hreflang="pt-BR" href="https://daiyanze.github.io/browsiege/pt/play.html">
+<link rel="alternate" hreflang="x-default" href="https://daiyanze.github.io/browsiege/en/play.html">
+<script>(function(d){var s;try{s=localStorage.getItem('browsiege-theme')}catch(e){}d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../packs.css">
+<link rel="stylesheet" href="../play.css">
+</head>
+<body>
+<header><div class="in">
+  <a class="logo" href="./"><img src="../icon.png" alt="">Browsiege</a>
+  <nav aria-label="On this page"><a href="#city">City</a><a href="#tide">Popup Tide</a><a href="#start">How to start</a></nav>
+  <a class="btn back" href="./#install">Get the game</a>
+  <div class="tools"><details class="langs"><summary aria-label="Language: English">English</summary><div><a href="../play.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/play.html" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a><a href="../fr/play.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/play.html" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../pt/play.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></details><button id="theme" type="button" aria-label="Dark mode" title="Dark mode"></button></div>
+</div></header>
+
+<main>
+<section class="top in">
+  <h1>Pick a page.<br>Wreck it.</h1>
+  <p>Some web pages are too empty, others too packed to move. These three were made to be played: wide streets, plenty of cover and more ads than anyone needs.</p>
+</section>
+
+<section id="city" class="lv" style="--bg:#cf343a;--fg:#fff"><div class="in">
+  <div><h2>Daily Page</h2><p>A morning paper that will print anything. Wide roads for speeding, a classified page guarded by thugs, and a vault at the bottom.</p>
+    <dl><dt>Mode</dt><dd>City</dd><dt>Map</dt><dd>Four screens long, five patches of ad turf, three vaults</dd></dl>
+    <a class="btn" href="level-daily.html">Play this level</a></div>
+  <a class="bd" href="level-daily.html" tabindex="-1"><img src="../play/daily-en.webp" width="1088" height="656" alt="Game screenshot: the badger on the streets of the Daily Page"></a>
+</div></section>
+
+<div id="tide" class="duo">
+  <section class="lv" style="--bg:#ffbdd6;--fg:#000"><div class="in">
+    <a class="bd" href="level-sale.html" tabindex="-1"><img src="../play/sale-en.webp" width="1088" height="656" loading="lazy" alt="Game screenshot: the badger fighting popups in the Midnight Sale"></a>
+    <div><h2>Midnight Sale</h2><p>The last three minutes of a sale. Open in the middle, with six products around it for cover. A good first Popup Tide.</p>
+      <dl><dt>Mode</dt><dd>Popup Tide</dd><dt>Map</dt><dd>One screen, two popup exits</dd></dl>
+      <a class="btn" href="level-sale.html">Play this level</a></div>
+  </div></section>
+  <section class="lv" style="--bg:#16264a;--fg:#eef3ff"><div class="in">
+    <a class="bd" href="level-inbox.html" tabindex="-1"><img src="../play/inbox-en.webp" width="1088" height="656" loading="lazy" alt="Game screenshot: the badger fighting popups in the Inbox"></a>
+    <div><h2>Inbox</h2><p>The unread count never drops. There is little cover and popups pour out of all four corners, so choose which exit to seal first.</p>
+      <dl><dt>Mode</dt><dd>Popup Tide</dd><dt>Map</dt><dd>One screen, four popup exits, harder</dd></dl>
+      <a class="btn" href="level-inbox.html">Play this level</a></div>
+  </div></section>
+</div>
+
+<section id="start" class="how in">
+  <h2>How to start</h2>
+  <ol>
+    <li>Install Browsiege first. Popup Tide needs version 0.6.0 or later. <a href="./#install">Go to install</a></li>
+    <li>Open a level and click the honey badger in the toolbar.</li>
+    <li>The city starts right away. For Popup Tide, press Esc and then B.</li>
+  </ol>
+  <p class="tip">You need a computer, and a bigger window is more comfortable. The map stays the same at any window size.</p>
+</section>
+</main>
+
+<footer class="end"><div class="in"><p>All three sites are made up. You can’t buy the goods, and please don’t believe the news.</p><a class="btn" href="./">Back to home</a></div></footer>
+<script src="../ui.js"></script>
+</body>
+</html>

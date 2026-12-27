@@ -1,0 +1,15 @@
+/* The level hall. Shares fonts, header, buttons and headings with style.css, and the title block with packs.css. */
+.top h1{font-size:clamp(44px,62vw/var(--g1em),196px)}
+.lv{background:var(--bg);color:var(--fg);padding-block:clamp(48px,6vw,96px)}
+.lv .in{display:grid;grid-template-columns:4fr 6fr;gap:clamp(28px,5vw,80px);align-items:center}
+.lv .bd{aspect-ratio:1360/820;display:block}
+.lv h2,:root:not(:lang(zh)) .lv h2{font-size:clamp(36px,4.6vw,74px);margin-bottom:16px;hyphens:auto}
+.lv dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:20px 0 28px}
+.lv dt{font-weight:700}.lv dd{margin:0}
+.duo{display:grid;grid-template-columns:1fr 1fr}
+.duo .in{grid-template-columns:1fr;align-content:start;gap:56px;margin:0;max-width:none}
+.duo .lv{display:flex;flex-direction:column}
+.duo .lv:first-child .in{padding-right:clamp(16px,3vw,48px)}.duo .lv:last-child .in{padding-left:clamp(16px,3vw,48px)}
+.how .tip{grid-column:2;color:var(--quiet)}
+@media(max-width:1000px){.lv .in{grid-template-columns:1fr}.lv .bd{order:-1}}
+@media(max-width:760px){.top h1{font-size:calc(88vw/var(--g1em))}.duo{grid-template-columns:1fr}.duo .lv .in{padding-inline:16px!important}.how .tip{grid-column:1}}

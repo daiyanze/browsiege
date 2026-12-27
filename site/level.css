@@ -1,0 +1,51 @@
+/* Level pages. Each one is a make-believe website laid out as a map for the game: everything has a
+   fixed place in units of the window, so every player gets the same map in every window and language.
+   What the game sees: img = building, .ad = ad gang turf, button = vending machine, input = vault,
+   a = highway, h1 to h3 and text = flat ground. Leave streets of at least 6u between solid things. */
+@font-face{font-family:Site;src:url(noto.woff2) format("woff2");font-weight:900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;position:relative;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55}
+body>*,section>*{position:absolute;margin:0;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--v));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--v))}
+img{display:block;object-fit:cover}
+h1,h2,h3{font-family:Site,sans-serif;font-weight:900;line-height:1.12;letter-spacing:-.02em}
+button,input{font:inherit}
+button{border:0;font-weight:700;cursor:pointer}
+.ad{background:#ffd400;color:#000;font-family:Site,sans-serif;font-weight:900;line-height:1.12;overflow:hidden}
+:focus-visible{outline:3px solid #e5484d;outline-offset:3px}
+
+/* One locked screen, for Popup Tide. */
+.arena{--u:1vw;--v:1vh;height:100vh;overflow:hidden;font-size:max(13px,min(1.15vw,2vh))}
+.arena .ad{font-size:min(2.3vw,3.7vh);padding:1.6vh .9vw}
+.arena h1{text-align:center;font-size:min(calc(24vw/var(--em)),8.4vh);white-space:nowrap}
+.arena .c{text-align:center}
+.arena button{font-size:max(12px,min(1.15vw,2vh));padding:0 .4em;line-height:1.1}
+.arena .help{font-weight:600}
+.sale{background:#ffbdd6;color:#000}.sale button{background:#000;color:#fff}.sale .help a{color:#000}
+.inbox{background:#16264a;color:#eef3ff}
+.inbox .msg{background:#243a6b;border:2px solid #3f5b9a;padding:1.4vh 1vw;overflow:hidden}
+.inbox .msg b{display:block;font-weight:700}
+.inbox button{background:#5be3c0;color:#06251d}
+.inbox input{border:0;background:#fff;color:#000;padding:0 1vw}
+.inbox .help a{color:#8fd0ff}
+
+/* A long page, for the city. */
+.town{--u:max(1vw,10px);--v:var(--u);width:calc(100*var(--u));background:#fff;color:#000;font-size:max(13px,calc(1.2*var(--u)))}
+.town section{left:0;width:calc(100*var(--u))}
+.town h1{display:flex;align-items:center;font-size:min(calc(4.2*var(--u)),calc(23*var(--u)/var(--em)));line-height:1.1;white-space:nowrap}
+.town h2{font-size:calc(3.1*var(--u))}.town h3{font-size:calc(1.6*var(--u));line-height:1.2}
+.town .bar{background:#cf343a;color:#fff}
+.town .bar a{color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.town input{border:2px solid #000;background:#fff;color:#000;padding:0 calc(1*var(--u))}
+.town button{background:#000;color:#fff}
+.town .ad{font-size:calc(2.5*var(--u));padding:calc(1.2*var(--u))}
+.town .turf{background:#ffe3ee}
+.town .bank{background:#e4f1ea}
+.town .road{border-top:4px dashed #b9b4c4;height:0}
+.town .exits{background:#0b57ff;color:#fff}
+.town .exits a{color:#fff;font:900 calc(2.6*var(--u))/1.2 Site,sans-serif;text-underline-offset:.15em;white-space:nowrap}
+
+/* Latin words are longer than Chinese ones. */
+:root:not(:lang(zh)) .arena .ad{font-size:min(1.65vw,2.9vh)}
+:root:not(:lang(zh)) .town .ad{font-size:calc(1.9*var(--u))}
+:root:not(:lang(zh)) .town h2{font-size:calc(2.5*var(--u))}
+:root:not(:lang(zh)) .inbox .ad{font-size:min(1.45vw,2.6vh)}
