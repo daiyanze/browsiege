@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="{{htmlLang}}">
+<head>
+<meta charset="utf-8">
+<title>{{oPlayTitle}}</title>
+<meta name="description" content="{{oPlayP}}">
+<meta name="robots" content="noindex">
+{{head}}
+<link rel="icon" href="{{root}}icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{height:100%;margin:0}
+body{background:#16264a;color:#fff;font:18px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{box-sizing:border-box;min-height:100%;max-width:680px;margin:auto;padding:48px 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px}
+h1{margin:0;font-size:clamp(34px,7vw,56px);line-height:1.1}
+p{margin:0}a{color:inherit;text-underline-offset:4px}
+label{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;background:#ffd400;color:#000;font-weight:700;cursor:pointer}
+label:focus-within,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+input{position:absolute;width:1px;height:1px;opacity:0}
+.links{display:flex;flex-wrap:wrap;gap:8px 24px}
+pre{margin:0;max-height:40vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 ui-monospace,Menlo,monospace}
+#wrong{align-self:stretch;background:#ff6a5c;color:#000;padding:16px 20px}
+#wrong b{display:block;margin-bottom:6px}
+#stage{position:fixed;inset:0;overflow:hidden;background:#0b0f1a;touch-action:none;overscroll-behavior:none}
+#slip{position:fixed;left:0;right:0;bottom:0;z-index:2;background:#ff6a5c;color:#000;padding:12px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+#slip button{flex:none;min-height:44px;padding:0 18px;border:0;background:#000;color:#fff;font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main id="pick" hidden>
+  <h1>{{oOpen}}</h1>
+  <p>{{oOpenP}}</p>
+  <div id="wrong" role="alert" hidden><b>{{oWrong}}</b><pre></pre></div>
+  <label><input type="file" id="file" accept=".json,.js">{{oFile}}</label>
+  <p class="links"><a href="{{root}}mods/browsiege-mod.d.ts" download>{{oApi}}</a> <a href="{{root}}mods/static-coil.js">{{oEx}}</a> <a href="mods.html">{{oBack}}</a></p>
+</main>
+<div id="stage" hidden></div>
+<div id="slip" role="alert" hidden><pre></pre><button type="button">{{oOk}}</button></div>
+<script src="{{root}}play/mods.js"></script>
+<script src="{{root}}play/arcade.js"></script>
+<script>{
+// Plays the mod named after the # (mod.html#static-coil), or one from a file on this device.
+// BrowsiegeArcade runs it in a sandboxed frame; this page only picks it and shows what went wrong.
+const $ = (id) => document.getElementById(id);
+let game = null;
+
+function pick(error = '') {
+  game?.stop();
+  game = null;
+  $('stage').hidden = $('slip').hidden = true;
+  $('pick').hidden = false;
+  $('wrong').hidden = !error;
+  $('wrong').lastElementChild.textContent = error;
+}
+
+function run(mod, leave) {
+  game?.stop();
+  $('pick').hidden = $('slip').hidden = true;
+  $('stage').hidden = false;
+  game = BrowsiegeArcade.play($('stage'), {
+    lang: document.documentElement.lang, mod, onExit: leave,
+    onError(text, fatal) {
+      if (fatal) return pick(text);
+      $('slip').firstElementChild.textContent = text;
+      $('slip').hidden = false;
+    },
+  });
+}
+
+function open() {
+  const m = BROWSIEGE_MODS.find((x) => x.id === location.hash.slice(1));
+  if (m) run({ text: m.text, script: m.script, key: `${m.id}@${m.version}` }, () => location.assign('mods.html#play'));
+  else pick();
+}
+
+$('slip').lastElementChild.onclick = () => ($('slip').hidden = true);
+$('file').onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const text = await f.text();
+  e.target.value = '';
+  run({ text, script: f.name.endsWith('.js'), key: 'file:' + f.name }, () => pick());
+};
+addEventListener('hashchange', open);
+open();
+}</script>
+</body>
+</html>

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Browsiege Mods：把游戏改成你的</title>
-<meta name="description" content="给 Browsiege 换角色、自己画美术包。改数值和写代码的 Mod 正在做。">
+<meta name="description" content="Browsiege 的 Mod：点开就能玩新武器、新敌人和改过的规则，也能换角色、写自己的 Mod。">
 <meta property="og:title" content="Browsiege Mods：把游戏改成你的">
-<meta property="og:description" content="给 Browsiege 换角色、自己画美术包。改数值和写代码的 Mod 正在做。">
+<meta property="og:description" content="Browsiege 的 Mod：点开就能玩新武器、新敌人和改过的规则，也能换角色、写自己的 Mod。">
 <meta property="og:image" content="https://daiyanze.github.io/browsiege/og.png">
 <meta property="og:url" content="https://daiyanze.github.io/browsiege/mods.html">
 <meta property="og:locale" content="zh_CN">
@@ -28,36 +28,42 @@
 <div id="page">
 <header><div class="in">
   <a class="logo" href="./"><img src="icon.png" alt="">Browsiege</a>
-  <nav class="site" aria-label="网站导航"><a href="./">首页</a><details class="drop"><summary>Games</summary><div><a href="games.html">全部游戏</a><a href="tide.html">手机版弹窗潮</a><a href="level-daily.html">今日网页</a><a href="level-sale.html">午夜大促</a><a href="level-inbox.html">通知中心</a></div></details><details class="drop"><summary class="here">Mods</summary><div><a href="mods.html" aria-current="page">全部 Mod</a><a href="packs.html">美术包</a><a href="packs.html#make">自己画</a></div></details><a href="./#install">安装</a></nav>
+  <nav class="site" aria-label="网站导航"><a href="./">首页</a><details class="drop"><summary>Games</summary><div><a href="games.html">全部游戏</a><a href="tide.html">弹窗潮免安装版</a><a href="level-daily.html">今日网页</a><a href="level-sale.html">午夜大促</a><a href="level-inbox.html">通知中心</a></div></details><details class="drop"><summary class="here">Mods</summary><div><a href="mods.html" aria-current="page">全部 Mod</a><a href="#play">点开就玩</a><a href="packs.html">美术包</a><a href="packs.html#make">自己画</a></div></details><a href="./#install">安装</a></nav>
   <div class="ban"><span>封禁等级</span><span id="lv" role="img" aria-label="封禁等级 0"><i></i><i></i><i></i><i></i><i></i></span><button id="fix" type="button" disabled>还原页面</button></div>
   <div class="tools"><details class="drop langs"><summary aria-label="语言: 中文">中文</summary><div><a href="mods.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh" aria-current="true">中文</a><a href="en/mods.html" lang="en" hreflang="en" data-lang="en">English</a><a href="fr/mods.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="de/mods.html" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="pt/mods.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></details><button id="theme" type="button" aria-label="切换暗色模式" title="切换暗色模式"></button></div>
-  <details class="drop menu"><summary aria-label="菜单"></summary><div><a href="./">首页</a><a href="games.html">全部游戏</a><div class="sub"><a href="tide.html">手机版弹窗潮</a><a href="level-daily.html">今日网页</a><a href="level-sale.html">午夜大促</a><a href="level-inbox.html">通知中心</a></div><a href="mods.html" aria-current="page">全部 Mod</a><div class="sub"><a href="packs.html">美术包</a><a href="packs.html#make">自己画</a></div><a href="./#install">安装</a><div class="row"><a href="mods.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh" aria-current="true">中文</a><a href="en/mods.html" lang="en" hreflang="en" data-lang="en">English</a><a href="fr/mods.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="de/mods.html" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="pt/mods.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></div></details>
+  <details class="drop menu"><summary aria-label="菜单"></summary><div><a href="./">首页</a><a href="games.html">全部游戏</a><div class="sub"><a href="tide.html">弹窗潮免安装版</a><a href="level-daily.html">今日网页</a><a href="level-sale.html">午夜大促</a><a href="level-inbox.html">通知中心</a></div><a href="mods.html" aria-current="page">全部 Mod</a><div class="sub"><a href="#play">点开就玩</a><a href="packs.html">美术包</a><a href="packs.html#make">自己画</a></div><a href="./#install">安装</a><div class="row"><a href="mods.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh" aria-current="true">中文</a><a href="en/mods.html" lang="en" hreflang="en" data-lang="en">English</a><a href="fr/mods.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="de/mods.html" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="pt/mods.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></div></details>
 </div></header>
 
 <main>
 <section class="hero"><div class="in">
-  <div class="say"><h1 aria-label="规矩 你来改。"><span aria-hidden="true">规矩</span><span aria-hidden="true">你来改。</span></h1><p class="k">现在就能给蜜獾换衣服，或者自己画一个。改数值、写新武器的 Mod 正在做，以后谁都能提交。</p><p class="tip"><span class="k">这一页就能砸：点哪里，它砸哪里。</span> <span class="k keys-tip">WASD 走路，空格挥锤。</span></p><i class="spot"></i></div>
+  <div class="say"><h1 aria-label="规矩 你来改。"><span aria-hidden="true">规矩</span><span aria-hidden="true">你来改。</span></h1><p class="k">挑一个 Mod 点开就玩，手机和电脑都行。也可以给蜜獾换衣服，或者自己写一个。</p><p class="tip"><span class="k">这一页就能砸：点哪里，它砸哪里。</span> <span class="k keys-tip">WASD 走路，空格挥锤。</span></p><i class="spot"></i></div>
   <div class="crew" aria-hidden="true"><img src="home/outfit-crime.svg" data-s="2" data-first width="500" height="644" alt=""><img src="home/outfit-cyber.svg" data-s="2" width="500" height="644" alt=""><img src="home/outfit-knight.svg" data-s="2" width="500" height="644" alt=""><img src="home/outfit-odyssey.svg" data-s="2" width="500" height="644" alt=""></div>
 </div></section>
 
+<section id="play" class="kind k0"><div class="in">
+  <div><h2 class="c">点开就玩</h2><p class="k">这些 Mod 改的是弹窗潮。不用安装，成绩和原版分开记。</p></div>
+  <ul class="games"><li><a href="mod.html#double-tide"><span class="win"><img src="mods/double-tide-zh.webp" width="1080" height="608" loading="lazy" alt="游戏画面：双倍弹窗"></span><h3>双倍弹窗</h3><p>弹窗多出六成，但更脆。一开局就能选火箭筒、霰弹或飞镖。</p></a></li><li><a href="mod.html#static-coil"><span class="win"><img src="mods/static-coil-zh.webp" width="1080" height="608" loading="lazy" alt="游戏画面：静电线圈"></span><h3>静电线圈</h3><p>一把新武器：闪电打中最近的弹窗，再往旁边跳，一串一起电。</p></a></li><li><a href="mod.html#zombie-tab"><span class="win"><img src="mods/zombie-tab-zh.webp" width="1080" height="608" loading="lazy" alt="游戏画面：僵尸标签页"></span><h3>僵尸标签页</h3><p>一种新敌人：关掉以后会自己重新加载，要再关一次。从第 2 波开始出现。</p></a></li></ul>
+  <div class="mine"><h3>玩自己写的 Mod</h3><p>选一个 .json 或 .js 文件，只在这台设备上打开，不会上传。写错了会告诉你错在哪。</p><a class="btn" href="mod.html">选择文件</a></div>
+</div></section>
+
 <section id="art" class="kind k1"><div class="in">
-  <div><p class="state on">现在能用</p><h2 class="c">换样子</h2><p class="k">四套换装可以免费下载，也能用空白模板画自己的角色，导入就能玩。</p>
+  <div><h2 class="c">换样子</h2><p class="k">四套换装可以免费下载，也能用空白模板画自己的角色，导入就能玩。</p>
     <div class="go"><a class="btn" href="packs.html">去看美术包</a><a class="btn ghost" href="packs/browsiege-template.zip" download>下载空白模板</a></div></div>
   <div class="four"><canvas data-sheet="packs/badger-crime.png" width="58" height="68" role="img" aria-label="戴墨镜和金链子的像素蜜獾"></canvas><canvas data-sheet="packs/badger-cyber.png" width="58" height="68" role="img" aria-label="戴霓虹耳机和目镜的像素蜜獾"></canvas><canvas data-sheet="packs/badger-knight.png" width="58" height="68" role="img" aria-label="戴红缨头盔的像素蜜獾"></canvas><canvas data-sheet="packs/badger-odyssey.png" width="58" height="68" role="img" aria-label="戴金色桂冠和红披风的像素蜜獾"></canvas></div>
 </div></section>
 
 <section id="numbers" class="kind k2"><div class="in">
-  <div><p class="state">正在做</p><h2 class="c">改数值</h2><p class="k">敌人跑多快、锤子多重、一波来多少，改几个数字就是另一个游戏。不用会写代码。</p></div>
+  <div><h2 class="c">改数值</h2><p class="k">敌人跑多快、锤子多重、一波来多少，改几个数字就是另一个游戏。一个 JSON 文件就够，不用会写代码。</p><div class="go"><a class="btn" href="mods/double-tide.json">看样例文件</a></div></div>
   <figure><div class="win" data-s="4"><table><tr><td>弹窗速度</td><td><s>92</s></td><td>30</td></tr><tr><td>锤子伤害</td><td><s>20</s></td><td>200</td></tr><tr><td>第一波弹窗</td><td><s>24</s></td><td>240</td></tr></table></div><figcaption>示意图，左边是原来的数值。</figcaption></figure>
 </div></section>
 
 <section id="code" class="kind k3"><div class="in">
-  <div><p class="state">正在做</p><h2 class="c">写代码</h2><p class="k">用 JavaScript 加新武器、新敌人和新规则。写好提交给我们，通过后就放到这一页，点开就能玩。</p></div>
+  <div><h2 class="c">写代码</h2><p class="k">用 JavaScript 加新武器、新敌人和新规则。现在就能在自己的设备上试，以后可以提交到这一页。</p><div class="go"><a class="btn" href="mods/static-coil.js">看样例代码</a><a class="btn ghost" href="mods/browsiege-mod.d.ts" download>下载接口说明</a></div></div>
   <dl><div><dt>关在框里跑</dt><dd class="k">Mod 只在官网的隔离框里运行，碰不到你的账号和别的网页。</dd></div><div><dt>先审再上线</dt><dd class="k">每个 Mod 都要自动检查，再由人看过，才会出现在这里。</dd></div><div><dt>谁都能提交</dt><dd class="k">我们会开一个公开仓库，附上模板和例子。开放时，这里会放入口。</dd></div></dl>
 </div></section>
 </main>
 
-<footer><nav class="map-all in" aria-label="网站导航"><ul><li><a href="./">首页</a></li><li><a href="./#city">拆城</a></li><li><a href="./#tide">弹窗潮</a></li><li><a href="./#play">怎么玩</a></li><li><a href="./#install">安装</a></li></ul><ul><li><a href="games.html">全部游戏</a></li><li><a href="tide.html">手机版弹窗潮</a></li><li><a href="level-daily.html">今日网页</a></li><li><a href="level-sale.html">午夜大促</a></li><li><a href="level-inbox.html">通知中心</a></li></ul><ul><li><a href="mods.html" aria-current="page">全部 Mod</a></li><li><a href="packs.html">美术包</a></li><li><a href="packs.html#skins">换装</a></li><li><a href="packs.html#stickers">贴纸</a></li><li><a href="packs.html#walls">壁纸</a></li><li><a href="packs.html#make">自己画</a></li></ul><ul><li><b>语言版本</b></li><li><a href="mods.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh" aria-current="true">中文</a></li><li><a href="en/mods.html" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="fr/mods.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="de/mods.html" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="pt/mods.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></li></ul></nav>
+<footer><nav class="map-all in" aria-label="网站导航"><ul><li><a href="./">首页</a></li><li><a href="./#city">拆城</a></li><li><a href="./#tide">弹窗潮</a></li><li><a href="./#play">怎么玩</a></li><li><a href="./#install">安装</a></li></ul><ul><li><a href="games.html">全部游戏</a></li><li><a href="tide.html">弹窗潮免安装版</a></li><li><a href="level-daily.html">今日网页</a></li><li><a href="level-sale.html">午夜大促</a></li><li><a href="level-inbox.html">通知中心</a></li></ul><ul><li><a href="mods.html" aria-current="page">全部 Mod</a></li><li><a href="#play">点开就玩</a></li><li><a href="packs.html">美术包</a></li><li><a href="packs.html#skins">换装</a></li><li><a href="packs.html#stickers">贴纸</a></li><li><a href="packs.html#walls">壁纸</a></li><li><a href="packs.html#make">自己画</a></li></ul><ul><li><b>语言版本</b></li><li><a href="mods.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh" aria-current="true">中文</a></li><li><a href="en/mods.html" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="fr/mods.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="de/mods.html" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="pt/mods.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></li></ul></nav>
 <p class="in fine">换装、贴纸和壁纸供个人使用，可以出现在直播、视频和截图里。请不要转卖，也不要拿去做商品。</p></footer>
 </div>
 <canvas id="war" aria-hidden="true"></canvas>

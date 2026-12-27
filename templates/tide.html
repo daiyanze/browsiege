@@ -16,19 +16,27 @@ iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#
 </style>
 </head>
 <body>
-<iframe id="stage" src="tide-field.html" title="{{mTitle}}" allow="autoplay"></iframe>
+<iframe id="stage" title="{{mTitle}}" allow="autoplay"></iframe>
 <script>{
-// The game needs a field of at least 520 by 860 to be fair, which is more than a phone has. So
-// the level gets a window of that size and is drawn smaller. In a wide window it stays upright.
+// The game needs a fair field, which a phone does not have: at least 520 by 860 upright, or 1100
+// by 680 wide. So the level gets a window of that size and is drawn smaller. A computer with a
+// mouse gets the wide level, everyone else the upright one.
 const stage = document.getElementById('stage');
+const touch = !matchMedia('(hover:hover) and (pointer:fine)').matches || innerWidth < innerHeight;
 const fit = () => {
   const w = innerWidth, h = innerHeight;
-  const k = Math.min(w / 520, h / 860);
-  const W = Math.round(Math.min(w / k, 660)), H = Math.round(h / k);
+  const k = touch ? Math.min(w / 520, h / 860) : Math.max(Math.min(1, w / 1100, h / 680), w / 1900);
+  const W = Math.round(touch ? Math.min(w / k, 660) : w / k), H = Math.round(h / k);
   stage.style.cssText = `width:${W}px;height:${H}px;transform:translateX(${Math.max(0, (w - W * k) / 2)}px) scale(${k})`;
 };
 fit();
 addEventListener('resize', fit);
+stage.src = touch ? 'tide-field.html' : 'tide-wide.html';
+// Keys go to the frame that has the focus.
+if (!touch) {
+  stage.onload = () => stage.focus();
+  addEventListener('focus', () => stage.focus());
+}
 }</script>
 </body>
 </html>
