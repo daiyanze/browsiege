@@ -3,16 +3,16 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const BASE = 'https://daiyanze.github.io/browsiege/';
-// h1em, p1em, g1em: width of the longest title line on the home, art pack and level pages, in em.
+// h1em, p1em, g1em, o1em: width of the longest title line on the home, art pack, games and mods pages, in em.
 // sEm, nEm, cEm: width of the three level names. They size the titles.
 const LANGS = [
-  { code: 'zh', dir: '', html: 'zh-CN', og: 'zh_CN', name: '中文', h1em: 3.2, p1em: 4, g1em: 3.2, sEm: 4, nEm: 4, cEm: 4 },
-  { code: 'en', dir: 'en/', html: 'en', og: 'en_US', name: 'English', h1em: 3.95, p1em: 4.2, g1em: 4.4, sEm: 6.9, nEm: 2.9, cEm: 5.25 },
-  { code: 'fr', dir: 'fr/', html: 'fr', og: 'fr_FR', name: 'Français', h1em: 4.65, p1em: 3.35, g1em: 4.05, sEm: 8.35, nEm: 6.5, cEm: 7.65 },
-  { code: 'de', dir: 'de/', html: 'de', og: 'de_DE', name: 'Deutsch', h1em: 4.55, p1em: 3.55, g1em: 3.7, sEm: 6.9, nEm: 6.3, cEm: 5.4 },
-  { code: 'pt', dir: 'pt/', html: 'pt-BR', og: 'pt_BR', name: 'Português', h1em: 4.7, p1em: 2.8, g1em: 3.05, sEm: 8.3, nEm: 6.2, cEm: 6.8 },
+  { code: 'zh', dir: '', html: 'zh-CN', og: 'zh_CN', name: '中文', h1em: 3.2, p1em: 4, g1em: 3.2, o1em: 3.2, sEm: 4, nEm: 4, cEm: 4 },
+  { code: 'en', dir: 'en/', html: 'en', og: 'en_US', name: 'English', h1em: 3.95, p1em: 4.2, g1em: 4.65, o1em: 3.4, sEm: 6.9, nEm: 2.9, cEm: 5.25 },
+  { code: 'fr', dir: 'fr/', html: 'fr', og: 'fr_FR', name: 'Français', h1em: 4.65, p1em: 3.35, g1em: 4.05, o1em: 3.7, sEm: 8.35, nEm: 6.5, cEm: 7.65 },
+  { code: 'de', dir: 'de/', html: 'de', og: 'de_DE', name: 'Deutsch', h1em: 4.55, p1em: 3.55, g1em: 3.7, o1em: 4.05, sEm: 6.9, nEm: 6.3, cEm: 5.4 },
+  { code: 'pt', dir: 'pt/', html: 'pt-BR', og: 'pt_BR', name: 'Português', h1em: 4.7, p1em: 2.8, g1em: 3.05, o1em: 3.6, sEm: 8.3, nEm: 6.2, cEm: 6.8 },
 ];
-const PAGES = { 'index.html': '', ...Object.fromEntries(['packs.html', 'play.html', 'level-daily.html', 'level-sale.html', 'level-inbox.html', 'tide.html', 'tide-field.html'].map((f) => [f, f])) };
+const PAGES = { 'index.html': '', ...Object.fromEntries(['games.html', 'mods.html', 'packs.html', 'level-daily.html', 'level-sale.html', 'level-inbox.html', 'tide.html', 'tide-field.html'].map((f) => [f, f])) };
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const keys = Object.keys(JSON.parse(read('i18n/zh.json')));
@@ -35,18 +35,20 @@ const siteNav = (text, file, root, langLinks) => {
   const link = (href, label) => `<a href="${href}"${href === file ? ' aria-current="page"' : ''}>${label}</a>`;
   const home = file === 'index.html' ? '' : './'; // anchors on the page itself do not reload it
   const homeLink = file === 'index.html' ? `<a href="#top" aria-current="page">${text.navHome}</a>` : link('./', text.navHome);
-  const levels = [link('play.html', text.gBack), link('level-daily.html', text.cName), link('level-sale.html', text.sName), link('level-inbox.html', text.nName), link('tide.html', text.mName)];
+  const games = [link('games.html', text.gBack), link('tide.html', text.mName), link('level-daily.html', text.cName), link('level-sale.html', text.sName), link('level-inbox.html', text.nName)];
   const packs = link('packs.html', text.navPacks);
   const install = link(`${home}#install`, text.navInst);
   const onPacks = (id, label) => link(`${file === 'packs.html' ? '' : 'packs.html'}#${id}`, label);
+  const mods = [link('mods.html', text.oAll), packs, onPacks('make', text.navMake)];
+  const drop = (label, items, files) => `<details class="drop"><summary${files.includes(file) ? ' class="here"' : ''}>${label}</summary><div>${items.join('')}</div></details>`;
   const column = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
   return {
-    nav: `<nav class="site" aria-label="${text.navSite}">${homeLink}<details class="drop"><summary${file === 'play.html' ? ' class="here"' : ''}>${text.navLv}</summary><div>${levels.join('')}</div></details>${packs}${install}</nav>`,
-    menu: `<details class="drop menu"><summary aria-label="${text.navMenu}"></summary><div>${homeLink}${levels[0]}<div class="sub">${levels.slice(1).join('')}</div>${packs}${install}<div class="row">${langLinks.join('')}</div></div></details>`,
+    nav: `<nav class="site" aria-label="${text.navSite}">${homeLink}${drop(text.navGames, games, ['games.html'])}${drop(text.navMods, mods, ['mods.html', 'packs.html'])}${install}</nav>`,
+    menu: `<details class="drop menu"><summary aria-label="${text.navMenu}"></summary><div>${homeLink}${games[0]}<div class="sub">${games.slice(1).join('')}</div>${mods[0]}<div class="sub">${mods.slice(1).join('')}</div>${install}<div class="row">${langLinks.join('')}</div></div></details>`,
     sitemap: `<nav class="map-all in" aria-label="${text.navSite}">${[
       [homeLink, link(`${home}#city`, text.city), link(`${home}#tide`, text.gTide), link(`${home}#play`, text.navPlay), install],
-      levels,
-      [packs, onPacks('skins', text.skins), onPacks('stickers', text.stickers), onPacks('walls', text.walls), onPacks('make', text.navMake)],
+      games,
+      [mods[0], packs, onPacks('skins', text.skins), onPacks('stickers', text.stickers), onPacks('walls', text.walls), onPacks('make', text.navMake)],
       [`<b>${text.navLangs}</b>`, ...langLinks],
     ].map(column).join('')}</nav>`,
   };
@@ -68,6 +70,7 @@ for (const lang of LANGS) {
       h1em: lang.h1em,
       p1em: lang.p1em,
       g1em: lang.g1em,
+      o1em: lang.o1em,
       sEm: lang.sEm,
       nEm: lang.nEm,
       cEm: lang.cEm,
@@ -86,6 +89,7 @@ for (const lang of LANGS) {
       ...siteNav(text, file, root, links),
       ...titleLines(text, 'pH1'),
       ...titleLines(text, 'gH1'),
+      ...titleLines(text, 'oH1'),
       words: JSON.stringify({ level: text.level, shouts: text.shouts }),
     };
     const page = read(`templates/${file}`).replace(/\{\{(\w+)\}\}/g, (_, k) => {
@@ -94,5 +98,20 @@ for (const lang of LANGS) {
     });
     writeFileSync(new URL(`site/${lang.dir}${file}`, import.meta.url), page);
   }
+}
+// The level hall became the games page. Its old address still works.
+for (const lang of LANGS) {
+  writeFileSync(new URL(`site/${lang.dir}play.html`, import.meta.url), `<!DOCTYPE html>
+<html lang="${lang.html}">
+<head>
+<meta charset="utf-8">
+<title>Browsiege</title>
+<link rel="canonical" href="${BASE}${lang.dir}games.html">
+<script>location.replace('games.html' + location.hash)</script>
+<meta http-equiv="refresh" content="0;url=games.html">
+</head>
+<body><a href="games.html">Browsiege</a></body>
+</html>
+`);
 }
 console.log(`Built ${LANGS.length * Object.keys(PAGES).length} pages.`);
