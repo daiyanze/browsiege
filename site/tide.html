@@ -73,7 +73,7 @@ if (location.hash === '#debug') stage.addEventListener('load', async () => {
   w.__browsiege.input.detach();
   for (const [name, on] of [['page', window], ['game', w]]) for (const t of ['touchstart', 'touchend', 'touchcancel', 'pointerdown', 'pointerup', 'pointercancel', 'click', 'blur']) on.addEventListener(t, (e) => {
     const p = e.changedTouches?.[0] || e;
-    put(`${name} ${t} ${Math.round(p.clientX)},${Math.round(p.clientY)} ${w.__browsiege?.debug?.().tide?.phase}`);
+    put(`${name} ${t} ${Math.round(p.clientX)},${Math.round(p.clientY)} ${w.__browsiege?.debug?.().tide?.phase} ${Math.round(w.__browsiege?.debug?.().fps)}fps`);
   }, true);
   w.__browsiege.input.attach();
   put('ready');
