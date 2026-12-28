@@ -1,0 +1,37 @@
+# Opens the site in Safari on an iPhone simulator and taps it like a finger does.
+name: iPhone check
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['ios-check/**', '.github/workflows/ios-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  safari:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Serve this copy of the site
+        run: (cd site && nohup python3 -m http.server 8099 >/tmp/http.log 2>&1 &)
+      - run: |
+          brew install xcodegen >/dev/null 2>&1
+          xcodebuild -version
+          xcrun simctl list devices available | grep -E '^--|iPhone'
+      - name: Tap
+        working-directory: ios-check
+        run: |
+          xcodegen -q
+          DEV=$(xcrun simctl list devices available | grep -E 'iPhone' | tail -1 | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$DEV" && xcrun simctl bootstatus "$DEV" -b | tail -1
+          mkdir -p /tmp/out
+          xcodebuild test -project Check.xcodeproj -scheme Check -destination "id=$DEV" -resultBundlePath /tmp/r.xcresult CODE_SIGNING_ALLOWED=NO > /tmp/out/log.txt 2>&1 || true
+          grep -E 'NOTE|error:|passed|failed' /tmp/out/log.txt | head -150
+          xcrun xcresulttool export attachments --path /tmp/r.xcresult --output-path /tmp/out/shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: iphone, path: /tmp/out, retention-days: 7 }
