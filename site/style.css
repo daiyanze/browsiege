@@ -22,6 +22,8 @@ header .logo{display:flex;align-items:center;gap:10px;font:900 20px/1 Site,sans-
 .drop>div{position:absolute;left:-18px;top:100%;min-width:180px;background:var(--page);border:2px solid var(--ink)}
 .drop a{display:block;padding:9px 16px;white-space:nowrap}
 .drop a:hover{background:var(--ink);color:var(--page);text-decoration:none}
+/* A game that starts right away, with nothing to install. */
+a.play::before{content:"";display:inline-block;width:10px;height:12px;margin-right:9px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 header [aria-current],.here{font-weight:700}
 .langs summary{padding:0 10px}.langs>div{left:auto;right:0}
 .site{display:flex;align-items:center;gap:28px}

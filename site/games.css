@@ -1,46 +1,86 @@
-/* The game library. The poster look itself is in poster.css. */
-:root{--top:#1c49d8;--bar:#1637a8;--g1:#cf343a}
-:root[data-theme=dark]{--top:#10256b;--bar:#0b1a4d;--g1:#6e1b24}
-.hero{background:var(--top);color:#fff;overflow:hidden}
-.hero .in{display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,3vw,56px);align-items:end;min-height:clamp(620px,100svh,960px);padding-block:110px clamp(48px,7vh,88px)}
-h1{font-size:min(39vw/var(--g1em),14vw,230px);line-height:.94}h1>span{display:block;white-space:nowrap}
-.say p{font-size:19px;margin-top:22px;max-width:25em}.say .tip{font-weight:700;margin-top:10px}
-/* Three level windows, thrown on a heap. */
-.pile{position:relative;align-self:stretch;min-height:480px}
-.pile .win{position:absolute;width:62%}
-.w1{right:-7%;top:0;rotate:7deg}.w2{left:0;top:13%;rotate:-7deg}.w3{right:0;top:42%;rotate:3deg}
-.spot{position:absolute;left:8%;bottom:0;width:20%;height:1px}
+/* The games page: pick one and play. The poster look itself is in poster.css.
+   Yellow means one thing here: a click on it starts a game. Nothing else on the page is yellow. */
+:root{--top:#1c49d8;--bar:#1637a8;--g1:#cf343a;--go:#ffd400;--more:#16264a}
+:root[data-theme=dark]{--top:#10256b;--bar:#0b1a4d;--g1:#8a2530;--more:#0b1226}
+.hero{background:var(--top);color:#fff;padding-block:92px clamp(48px,6vw,88px)}
+/* The badger stands on the edge of the first row of cards. */
+.say{position:relative;min-height:222px;padding-right:220px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:30px}
+h1{font-size:min(60vw/var(--g1em),128px);line-height:1}h1>span{display:block;white-space:nowrap}
+.say p{font-size:19px;margin-top:10px}
+.spot{position:absolute;right:20px;bottom:0;width:170px;height:1px}
 
-/* One poster per game: what it is, where it runs, and the pages made for it. */
-.shelf{display:flex;flex-direction:column}
-.g1{background:var(--g1);color:#fff}.g2{background:var(--tide);color:var(--tide-ink)}
-.game dl{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;margin:26px 0 32px;font-size:18px;line-height:1.45}
-.game dt{font-weight:700}.game dd{margin:0}
-.go{display:flex;flex-wrap:wrap;gap:12px}
-main .ghost{background:none;border-color:currentColor;color:inherit}
-.duo{position:relative;padding-left:15%}
-.tel{position:absolute;left:0;bottom:-12%;width:27%;padding:1.1%;border-radius:12% / 7.4%;background:#0c0b0f;box-shadow:0 18px 0 #0003;rotate:-4deg}
-.tel img{display:block;width:100%;height:auto;border-radius:10% / 6%}
-.mode .lv{display:block;margin-top:clamp(56px,7vw,110px)}
-.lv h3{margin:0 0 24px;font-size:22px;line-height:1.3}
-.lv ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:40px clamp(24px,5vw,80px)}
-.lv li{display:grid;grid-template-columns:5fr 6fr;grid-template-rows:auto 1fr;gap:0 24px;align-items:start}
-.lv li:only-child{grid-column:1/-1;grid-template-columns:5fr 7fr;column-gap:clamp(28px,5vw,90px)}
-.lv li a{display:contents;color:inherit;text-decoration:none}
-.lv .win{display:block;grid-row:1/3;order:0;margin:0;rotate:none;box-shadow:0 12px 0 #0003;border-top-width:22px;transition:transform .2s}
-.lv .win::before{top:-15px}
-.lv a:hover .win{transform:translateY(-6px)}.lv a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
-.lv b{font:400 clamp(30px,3vw,46px)/1.05 Poster,system-ui,sans-serif}
-.lv p{margin:10px 0 0;font-size:17px}
-.lv a:focus-visible .win{outline:3px solid currentColor;outline-offset:4px}
+/* As many columns as fit, so ten more games are ten more cards. */
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(18px,2vw,28px)}
+.tile{height:100%;display:flex;flex-direction:column;background:var(--c);color:var(--i);text-decoration:none;box-shadow:0 10px 0 #0003;transition:transform .16s,box-shadow .16s}
+.pic{display:block;position:relative;overflow:hidden;background:#0c0b0f}
+.pic :is(img,video){display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover}
+.pic video{position:absolute;inset:0;height:100%;opacity:0}.pic video.on{opacity:1}
+.what{flex:1;display:block;padding:18px 20px 22px;font-size:16px;line-height:1.5}
+.what b{display:block;margin-bottom:6px;font:400 34px/1.08 Poster,system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+.bar{display:flex;align-items:center;gap:12px;min-height:58px;padding:0 20px;font-size:18px;font-weight:700;line-height:1.2}
+.bar small{margin-left:auto;font-size:14px;font-weight:600;text-align:right}
+.hero .bar{background:var(--go);color:#1d1a24}
+.hero .bar::before{content:"";flex:none;width:17px;height:20px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.tile:hover{transform:translateY(-6px);box-shadow:0 16px 0 #0003}
+.tile:active{transform:translateY(4px);box-shadow:0 6px 0 #0003}
+.tile:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.hero .tile:hover .bar{background:#fff}
 
-@media(hover:none){.keys-tip{display:none}
- /* A phone cannot install the extension: the game it can play comes first. */
- .g2{order:-1}.shelf .hero{order:-2}}
-@media(max-width:1100px){.lv li,.lv li:only-child{grid-template:none;gap:18px 0}.lv .win{grid-row:auto}.lv p{margin-top:-8px}}
-@media(max-width:800px),(max-width:1000px) and (orientation:portrait){
- .hero .in{grid-template-columns:1fr;min-height:0;padding-top:92px;gap:36px}h1{font-size:min(84vw/var(--g1em),24vw)}
- .pile{min-height:0;height:78vw}.pile .win{width:66%}
+/* While there is one game to play right away, it gets the whole row. */
+.hero li:only-child{grid-column:1/-1}
+@media(min-width:900px){
+ .hero li:only-child .tile{display:grid;grid-template-columns:8fr 5fr;grid-template-rows:1fr auto}
+ .hero li:only-child .pic{grid-row:1/3}.hero li:only-child .pic img{height:100%}
+ .hero li:only-child .what{align-self:center;padding:32px clamp(28px,3.4vw,56px);font-size:20px}
+ .hero li:only-child .what b{font-size:clamp(56px,6.4vw,104px);margin-bottom:16px}
+ .hero li:only-child .bar{min-height:104px;padding:0 clamp(28px,3.4vw,56px);font-size:28px}
+ .hero li:only-child .bar::before{width:26px;height:31px}.hero li:only-child .bar small{font-size:17px}
 }
-@media(max-width:800px){.duo{order:2;margin-bottom:8%}.mode .lv .win{order:0}.lv ul{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.lv .win{transition:none}}
+
+/* Needs the extension: a quieter ground, and a bar that only underlines. */
+.more{background:var(--more);color:#eef3ff;padding-block:clamp(56px,7vw,110px)}
+.more .in{display:grid;grid-template-columns:4fr 8fr;gap:36px clamp(28px,5vw,80px);align-items:start}
+.more h2,:root:not(:lang(zh)) .more h2{font-size:clamp(38px,4vw,62px)}
+.why p{margin:16px 0 26px;font-size:18px}
+.why .btn{background:none;border-color:currentColor;color:inherit}
+.more .tiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.more .bar{border-top:2px solid;min-height:52px;font-size:16px}
+.more .bar::after{content:"";width:9px;height:9px;margin-left:auto;border:solid;border-width:2px 2px 0 0;rotate:45deg}
+
+/* The steps for one of those games. */
+dialog{width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:clamp(22px,4vw,40px);border:3px solid var(--dark);background:var(--page);color:var(--ink)}
+dialog:focus{outline:0}
+dialog::backdrop{background:#000a}
+dialog form{float:right;margin:-8px -8px 0 0}
+dialog form button{width:44px;height:44px;border:0;background:linear-gradient(var(--ink),var(--ink)) center/22px 3px no-repeat,linear-gradient(var(--ink),var(--ink)) center/3px 22px no-repeat;rotate:45deg;cursor:pointer}
+dialog h2,:root:not(:lang(zh)) dialog h2{font-size:clamp(36px,6vw,54px)}
+dialog .now{background:var(--go,#ffd400);border-color:#1d1a24;color:#1d1a24;margin-top:18px}
+dialog .pc{display:none;margin-top:14px}
+dialog ol{margin:22px 0 28px;padding-left:1.4em;font-size:18px}dialog ol li{padding:5px 0 5px 4px}dialog ol li::marker{font-weight:700}
+dialog ol a{color:var(--text-link)}
+dialog h3{font:700 17px/1.4 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 0 10px}
+dialog ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+dialog ul a{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;color:inherit;text-decoration:none;font-size:15px;line-height:1.5}
+dialog ul img{display:block;width:100%;height:auto}dialog ul b{display:block;font-size:18px}
+dialog ul a:hover b{text-decoration:underline;text-underline-offset:4px}
+
+/* A phone cannot install the extension. */
+@media(hover:none){dialog .pc{display:block}.why .btn,dialog :is(ol,h3,ul){display:none}}
+@media(max-width:900px){.more .in{grid-template-columns:1fr}}
+@media(hover:none){.why p{margin-bottom:0}}
+@media(max-width:760px){
+ .hero{padding-top:76px}.say{min-height:158px;padding-right:108px;padding-bottom:18px}h1{font-size:min(64vw/var(--g1em),64px)}.say p{font-size:16px;line-height:1.45}
+ .spot{right:0;width:100px}.what b{font-size:32px}
+}
+/* On a phone a card lies down, so four of them fit on the screen. */
+@media(max-width:600px){
+ .tiles{gap:20px}
+ li:not(:only-child)>.tile{display:grid;grid-template-columns:42% 1fr}
+ li:not(:only-child)>.tile .pic :is(img,video){height:100%;aspect-ratio:auto;min-height:118px}
+ li:not(:only-child)>.tile .pic{position:relative}li:not(:only-child)>.tile .pic img{position:absolute;inset:0}
+ li:not(:only-child)>.tile .what{padding:14px 14px 16px;font-size:15px;line-height:1.45}
+ li:not(:only-child)>.tile .what b{font-size:28px}
+ li:not(:only-child)>.tile .bar{grid-column:1/-1;min-height:50px;padding:0 14px}
+}
+@media(max-width:480px){dialog ul a{grid-template-columns:104px 1fr;gap:12px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
