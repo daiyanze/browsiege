@@ -62,6 +62,14 @@
 - 关卡的摆法和其他弹窗潮关一样，单位是窗口宽度的 1% 和操作区以上高度的 1%。`<html data-hall>` 写游戏里“返回列表”去的地址。
 - `site/play/phone-<语言>.webp` 是手机截图，780×1328，现在没有页面在用。
 
+## 撤离 404
+
+`escape.html` 是丧尸撤离游戏，不用装插件，手机和电脑都能玩。
+
+- `site/play/escape.js` 由私有的游戏仓库用 `node build.mjs --escape` 生成（`dist-escape/escape.js`），只放压缩后的文件。五种语言的文字都在里面，按 `<html lang>` 选。
+- `templates/escape.html` 和游戏仓库的 `web/escape.html` 相同，只换了 `<head>` 里的标题和说明、`data-hall` 和脚本地址。游戏改了页面结构或样式，这里要一起改。
+- 卡片用的 `site/play/escape-<语言>.mp4` 和 `.webp` 由游戏仓库的 `tools/escape/film.mjs` 录制。
+
 ## 其他
 
 - 首页、Games、Mods 和美术包页是同一套海报风格，每段一个底色。共用的样式和脚本是 `site/poster.css`、`site/poster.js`，两套主题的颜色都在 `poster.css` 开头；各页自己的版面在 `home.css`、`games.css`、`mods.css`、`packs.css`，素材在 `site/home/`。这四页本身就是一关：点哪里蜜獾砸哪里，也能用 WASD 走、空格挥锤。

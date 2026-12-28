@@ -8,6 +8,7 @@
 // Opens with one click, nothing to install. where: key of the words for the devices it runs on.
 export const PLAY = [
   { id: 'tide', href: 'tide.html', name: 'gTide', line: 'gTideLine', where: 'gBoth', art: 'home/tide', film: true, paint: ['var(--tide)', 'var(--tide-ink)'] },
+  { id: 'escape', href: 'escape.html', name: 'gEscape', line: 'gEscapeLine', where: 'gBoth', art: 'play/escape', film: true, paint: ['#5b3a5c', '#fff6e2'] },
 ];
 
 // Needs the extension. Its card opens a panel with the steps. start: key of the last step.
