@@ -69,10 +69,10 @@
   "video": "Autoplay video, fires rings of bullets",
   "captcha": "CAPTCHA, its squares slow you down",
   "wheel": "Prize wheel",
-  "boss": "The full-screen ad in wave 10"
+  "boss": "The full-screen ad in waves 10, 20 and 30"
  },
  "numWeapons": "Weapons: weapons",
- "numWeapons1": "Damage goes from 1 to 300, the time between shots from 0.08 to 10 seconds, and range from 30 to 800. At levels 2 and 3 a weapon does 1.5 and 2.2 times the damage.",
+ "numWeapons1": "Damage goes from 1 to 300, the time between shots from 0.08 to 10 seconds, and range from 30 to 800. A weapon goes up to level 5. At levels 2 to 5 it does 1.6, 2.4, 3.3 and 4.4 times the damage.",
  "numBoosts": "Boosts: boosts",
  "numBoosts1": "Boosts are sold in the shop between waves. The price goes from 0 to 200 and the number you can buy from 0 to 99. Prices rise with every wave. This is everything the shop sells. The first 12 can also be used in <code>like</code> for new boosts.",
  "numRules": "Rules: rules",
@@ -87,7 +87,7 @@
   "startBytes": "Bytes you start with"
  },
  "numWaves": "First weapons and waves",
- "numWaves1": "<code>starters</code> lists the weapons to choose from at the start, one to four ids. <code>waves</code> rearranges waves 1 to 9: <code>secs</code> is the length in seconds, from 5 to 180, and <code>foes</code> says which enemies come and how many. It replaces all the normal enemies of that wave. Crumbs and the full-screen ad can’t be used here.",
+ "numWaves1": "<code>starters</code> lists the weapons to choose from at the start, one to four ids. <code>waves</code> rearranges waves 1 to 29, except 10 and 20, which have the boss: <code>secs</code> is the length in seconds, from 5 to 180, and <code>foes</code> says which enemies come and how many. It replaces all the normal enemies of that wave. Crumbs and the full-screen ad can’t be used here.",
  "h_hooks": "Write your first code",
  "hooks1": "A code mod is a <code>.js</code> file that calls <code>Browsiege.mod()</code> once and hands the whole mod to the game. This one heals 20 health at the start of each wave and drops 5 extra bytes for every 10 popups you close.",
  "hookName": "Free lunch",
@@ -124,7 +124,7 @@
   "shot.angle": "The direction to it in radians. 0 is right, positive is down.",
   "shot.dmg": "Damage of this hit.",
   "shot.range": "The range right now.",
-  "shot.level": "The weapon’s level, 1 to 3."
+  "shot.level": "The weapon’s level, 1 to 5."
  },
  "h_foe": "Make a new enemy",
  "foe1": "New enemies go into <code>foes</code>. This nesting popup fires at you every 3 seconds and turns into two small popups when you close it.",
@@ -137,7 +137,7 @@
   "flies": "With <code>true</code> it passes over pictures.",
   "heavy": "With <code>true</code> it can’t be pushed back.",
   "move": "Left out, it runs straight at the player. With <code>'none'</code> you move it yourself by changing <code>foe.x</code> and <code>foe.y</code> in <code>step()</code>.",
-  "waves": "How many come in which wave. <code>endless</code> means the waves after 10. Left out, it never comes by itself, only through <code>game.spawn()</code>.",
+  "waves": "How many come in which wave. <code>endless</code> means every wave after 10 that has no number of its own. Left out, it never comes by itself, only through <code>game.spawn()</code>.",
   "step(game, foe, dt)": "Called at every step, to make it do things.",
   "dies(game, foe)": "Called when the player has beaten it."
  },
