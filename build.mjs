@@ -14,7 +14,7 @@ const LANGS = [
   { code: 'de', dir: 'de/', html: 'de', og: 'de_DE', name: 'Deutsch', h1em: 4.55, p1em: 3.55, g1em: 4.73, o1em: 4.05, sEm: 6.9, nEm: 6.3, cEm: 5.4 },
   { code: 'pt', dir: 'pt/', html: 'pt-BR', og: 'pt_BR', name: 'Português', h1em: 4.7, p1em: 2.8, g1em: 5.33, o1em: 3.6, sEm: 8.3, nEm: 6.2, cEm: 6.8 },
 ];
-const PAGES = { 'index.html': '', ...Object.fromEntries(['games.html', 'mods.html', 'mod.html', 'mod-guide.html', 'packs.html', 'level-daily.html', 'level-sale.html', 'level-inbox.html', 'tide.html', 'tide-field.html', 'tide-wide.html', 'escape.html'].map((f) => [f, f])) };
+const PAGES = { 'index.html': '', ...Object.fromEntries(['games.html', 'mods.html', 'mod.html', 'mod-guide.html', 'packs.html', 'level-daily.html', 'level-sale.html', 'level-inbox.html', 'tide.html', 'tide-field.html', 'tide-wide.html', 'escape.html', 'siege.html'].map((f) => [f, f])) };
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const keys = Object.keys(JSON.parse(read('i18n/zh.json')));
