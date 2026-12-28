@@ -52,12 +52,12 @@ final class TapTest: XCTestCase {
   }
 
   func testAll() {
-    XCUIDevice.shared.system.open(URL(string: here)!)
+    XCUIDevice.shared.system.open(URL(string: here.replacingOccurrences(of: "tide", with: "packs"))!)
     sleep(8)
     let app = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
-    for v in ["a-asis", "b-again0", "c-again1000", "d-body", "e-outer", "f-resize", "g-bare", "h-nometa"] {
-      XCUIDevice.shared.system.open(URL(string: "http://localhost:8099/v-\(v).html")!)
-      sleep(6)
+    for v in ["a-asis", "b-again0", "c-again1000", "d-body", "e-outer", "f-resize", "g-bare", "h-nometa", "i-pad", "j-lateload", "k-plain", "l-simple", "mod"] {
+      XCUIDevice.shared.system.open(URL(string: "http://localhost:8099/en/\(v == "mod" ? "mod.html#static-coil" : "v-\(v).html")")!)
+      sleep(5)
       for (x, y) in [(0.433, 0.295), (0.433, 0.295), (0.6, 0.295)] {
         app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap()
         sleep(1)
