@@ -69,10 +69,10 @@
   "video": "Vídeo automático, atira anéis de balas",
   "captcha": "CAPTCHA, seus quadrados deixam você lento",
   "wheel": "Roleta de prêmios",
-  "boss": "O anúncio de tela cheia da onda 10"
+  "boss": "O anúncio de tela cheia das ondas 10, 20 e 30"
  },
  "numWeapons": "Armas: weapons",
- "numWeapons1": "O dano vai de 1 a 300, o tempo entre tiros de 0,08 a 10 segundos e o alcance de 30 a 800. Nos níveis 2 e 3, a arma causa 1,5 e 2,2 vezes o dano.",
+ "numWeapons1": "O dano vai de 1 a 300, o tempo entre tiros de 0,08 a 10 segundos e o alcance de 30 a 800. A arma vai até o nível 5. Nos níveis 2 a 5, ela causa 1,6, 2,4, 3,3 e 4,4 vezes o dano.",
  "numBoosts": "Bônus: boosts",
  "numBoosts1": "Os bônus são vendidos na loja entre as ondas. O preço vai de 0 a 200 e a quantidade de 0 a 99. Os preços sobem a cada onda. Isto é tudo o que a loja vende. Os 12 primeiros também podem ser usados em <code>like</code> para novos bônus.",
  "numRules": "Regras: rules",
@@ -87,7 +87,7 @@
   "startBytes": "Bytes no começo"
  },
  "numWaves": "Armas iniciais e ondas",
- "numWaves1": "<code>starters</code> lista as armas para escolher no começo, de uma a quatro. <code>waves</code> reorganiza as ondas 1 a 9: <code>secs</code> é a duração em segundos, de 5 a 180, e <code>foes</code> diz quais inimigos vêm e quantos. Isso troca todos os inimigos normais da onda. Migalhas e o anúncio de tela cheia não podem ser usados aqui.",
+ "numWaves1": "<code>starters</code> lista as armas para escolher no começo, de uma a quatro. <code>waves</code> reorganiza as ondas 1 a 29, menos a 10 e a 20, que têm o chefe: <code>secs</code> é a duração em segundos, de 5 a 180, e <code>foes</code> diz quais inimigos vêm e quantos. Isso troca todos os inimigos normais da onda. Migalhas e o anúncio de tela cheia não podem ser usados aqui.",
  "h_hooks": "Escreva seu primeiro código",
  "hooks1": "Um mod com código é um arquivo <code>.js</code> que chama <code>Browsiege.mod()</code> uma vez e entrega o mod inteiro ao jogo. Este cura 20 de vida no começo de cada onda e solta 5 bytes extras a cada 10 pop-ups fechados.",
  "hookName": "Almoço grátis",
@@ -124,7 +124,7 @@
   "shot.angle": "A direção até ele em radianos. 0 é à direita, positivo é para baixo.",
   "shot.dmg": "O dano deste acerto.",
   "shot.range": "O alcance neste momento.",
-  "shot.level": "O nível da arma, de 1 a 3."
+  "shot.level": "O nível da arma, de 1 a 5."
  },
  "h_foe": "Crie um inimigo",
  "foe1": "Os inimigos novos ficam em <code>foes</code>. Este pop-up matrioska atira em você a cada 3 segundos e vira dois pop-ups pequenos quando é fechado.",
@@ -137,7 +137,7 @@
   "flies": "Com <code>true</code>, passa por cima das imagens.",
   "heavy": "Com <code>true</code>, não pode ser empurrado.",
   "move": "Sem isso, corre direto até o jogador. Com <code>'none'</code>, você mesmo o move mudando <code>foe.x</code> e <code>foe.y</code> em <code>step()</code>.",
-  "waves": "Quantos vêm em cada onda. <code>endless</code> são as ondas depois da 10. Sem isso, ele nunca vem sozinho, só com <code>game.spawn()</code>.",
+  "waves": "Quantos vêm em cada onda. <code>endless</code> são todas as ondas depois da 10 sem número próprio. Sem isso, ele nunca vem sozinho, só com <code>game.spawn()</code>.",
   "step(game, foe, dt)": "Chamada a cada passo, para ele agir.",
   "dies(game, foe)": "Chamada quando o jogador o vence."
  },

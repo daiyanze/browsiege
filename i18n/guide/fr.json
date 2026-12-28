@@ -69,10 +69,10 @@
   "video": "Vidéo automatique, tire des cercles de balles",
   "captcha": "CAPTCHA, ses cases te ralentissent",
   "wheel": "Roue de la fortune",
-  "boss": "La pub plein écran de la vague 10"
+  "boss": "La pub plein écran des vagues 10, 20 et 30"
  },
  "numWeapons": "Les armes : weapons",
- "numWeapons1": "Les dégâts vont de 1 à 300, le temps entre deux tirs de 0,08 à 10 secondes et la portée de 30 à 800. Aux niveaux 2 et 3, une arme fait 1,5 et 2,2 fois plus de dégâts.",
+ "numWeapons1": "Les dégâts vont de 1 à 300, le temps entre deux tirs de 0,08 à 10 secondes et la portée de 30 à 800. Une arme monte jusqu’au niveau 5. Aux niveaux 2 à 5, ses dégâts sont multipliés par 1,6, 2,4, 3,3 et 4,4.",
  "numBoosts": "Les bonus : boosts",
  "numBoosts1": "Les bonus se vendent à la boutique entre deux vagues. Le prix va de 0 à 200 et le nombre d’achats de 0 à 99. Les prix montent à chaque vague. Voici tout ce que vend la boutique. Les 12 premiers peuvent aussi servir dans <code>like</code> pour de nouveaux bonus.",
  "numRules": "Les règles : rules",
@@ -87,7 +87,7 @@
   "startBytes": "Octets au départ"
  },
  "numWaves": "Armes de départ et vagues",
- "numWaves1": "<code>starters</code> liste les armes proposées au départ, de une à quatre. <code>waves</code> réorganise les vagues 1 à 9 : <code>secs</code> est la durée en secondes, de 5 à 180, et <code>foes</code> dit quels ennemis arrivent et combien. Cela remplace tous les ennemis normaux de la vague. Les miettes et la pub plein écran ne sont pas permises ici.",
+ "numWaves1": "<code>starters</code> liste les armes proposées au départ, de une à quatre. <code>waves</code> réorganise les vagues 1 à 29, sauf la 10 et la 20, qui ont le boss : <code>secs</code> est la durée en secondes, de 5 à 180, et <code>foes</code> dit quels ennemis arrivent et combien. Cela remplace tous les ennemis normaux de la vague. Les miettes et la pub plein écran ne sont pas permises ici.",
  "h_hooks": "Écris ton premier code",
  "hooks1": "Un mod avec du code est un fichier <code>.js</code> qui appelle une fois <code>Browsiege.mod()</code> et remet tout le mod au jeu. Celui-ci rend 20 points de vie au début de chaque vague et lâche 5 octets de plus tous les 10 pop-ups fermés.",
  "hookName": "Repas gratuit",
@@ -124,7 +124,7 @@
   "shot.angle": "Sa direction en radians. 0 est à droite, les nombres positifs vont vers le bas.",
   "shot.dmg": "Les dégâts de ce coup.",
   "shot.range": "La portée actuelle.",
-  "shot.level": "Le niveau de l’arme, de 1 à 3."
+  "shot.level": "Le niveau de l’arme, de 1 à 5."
  },
  "h_foe": "Crée un ennemi",
  "foe1": "Les nouveaux ennemis vont dans <code>foes</code>. Ce pop-up gigogne te tire dessus toutes les 3 secondes et se change en deux petits pop-ups quand tu le fermes.",
@@ -137,7 +137,7 @@
   "flies": "Avec <code>true</code>, il passe au-dessus des images.",
   "heavy": "Avec <code>true</code>, on ne peut pas le repousser.",
   "move": "Par défaut, il court droit sur le joueur. Avec <code>'none'</code>, c’est à toi de le déplacer en changeant <code>foe.x</code> et <code>foe.y</code> dans <code>step()</code>.",
-  "waves": "Combien arrivent à quelle vague. <code>endless</code> désigne les vagues après la 10. Sans cette ligne, il ne vient jamais seul, seulement par <code>game.spawn()</code>.",
+  "waves": "Combien arrivent à quelle vague. <code>endless</code> désigne chaque vague après la 10 qui n’a pas son propre nombre. Sans cette ligne, il ne vient jamais seul, seulement par <code>game.spawn()</code>.",
   "step(game, foe, dt)": "Appelée à chaque pas, pour le faire agir.",
   "dies(game, foe)": "Appelée quand le joueur l’a vaincu."
  },
