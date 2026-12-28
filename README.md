@@ -70,6 +70,14 @@
 - `templates/escape.html` 和游戏仓库的 `web/escape.html` 相同，只换了 `<head>` 里的标题和说明、`data-hall` 和脚本地址。游戏改了页面结构或样式，这里要一起改。
 - 卡片用的 `site/play/escape-<语言>.mp4` 和 `.webp` 由游戏仓库的 `tools/escape/film.mjs` 录制。
 
+## 守住首页
+
+`siege.html` 是塔防游戏，不用装插件，手机和电脑都能玩。
+
+- `site/play/siege.js` 由私有的游戏仓库用 `node build.mjs --siege` 生成（`dist-siege/siege.js`），只放压缩后的文件。五种语言的文字都在里面，按 `<html lang>` 选。
+- `templates/siege.html` 和游戏仓库的 `web/siege.html` 相同，只换了 `<head>` 里的标题和说明、`data-hall` 和脚本地址。游戏改了页面结构或样式，这里要一起改。
+- 卡片用的 `site/play/siege-<语言>.mp4` 和 `.webp` 由游戏仓库的 `tools/siege/film.mjs` 录制。
+
 ## 其他
 
 - 首页、Games、Mods 和美术包页是同一套海报风格，每段一个底色。共用的样式和脚本是 `site/poster.css`、`site/poster.js`，两套主题的颜色都在 `poster.css` 开头；各页自己的版面在 `home.css`、`games.css`、`mods.css`、`packs.css`，素材在 `site/home/`。这四页本身就是一关：点哪里蜜獾砸哪里，也能用 WASD 走、空格挥锤。
