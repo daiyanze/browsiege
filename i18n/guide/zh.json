@@ -69,10 +69,10 @@
   "video": "自动播放的视频，会放一圈子弹",
   "captcha": "验证码，踩到格子会变慢",
   "wheel": "抽奖转盘",
-  "boss": "第 10 波的全屏广告"
+  "boss": "第 10、20、30 波的全屏广告"
  },
  "numWeapons": "武器 weapons",
- "numWeapons1": "伤害可以写 1 到 300，间隔 0.08 到 10 秒，射程 30 到 800。武器升到 2 级和 3 级时，伤害变成 1.5 倍和 2.2 倍。",
+ "numWeapons1": "伤害可以写 1 到 300，间隔 0.08 到 10 秒，射程 30 到 800。武器最高 5 级，2 到 5 级的伤害是 1 级的 1.6、2.4、3.3 和 4.4 倍。",
  "numBoosts": "强化 boosts",
  "numBoosts1": "强化在两波之间的商店里卖。价格可以写 0 到 200，次数 0 到 99。价格会一波比一波贵。下面全是商店里卖的物品。前 12 种还可以写进新强化的 <code>like</code>。",
  "numRules": "规则 rules",
@@ -87,7 +87,7 @@
   "startBytes": "开局带多少字节"
  },
  "numWaves": "起手武器和波次",
- "numWaves1": "<code>starters</code> 是开局能选的武器，写 1 到 4 个编号。<code>waves</code> 用来重排第 1 到第 9 波：<code>secs</code> 是这一波多少秒，写 5 到 180；<code>foes</code> 是来哪些敌人、各来几个，会换掉这一波原来的全部敌人。碎屑和全屏广告不能放进去。",
+ "numWaves1": "<code>starters</code> 是开局能选的武器，写 1 到 4 个编号。<code>waves</code> 用来重排第 1 到第 29 波，第 10 和第 20 波是首领，不能改：<code>secs</code> 是这一波多少秒，写 5 到 180；<code>foes</code> 是来哪些敌人、各来几个，会换掉这一波原来的全部敌人。碎屑和全屏广告不能放进去。",
  "h_hooks": "写第一段代码",
  "hooks1": "代码 Mod 是一个 <code>.js</code> 文件，里面调用一次 <code>Browsiege.mod()</code>，把整个 Mod 交给游戏。这个例子在每波开始时回 20 点生命，每关掉 10 个弹窗多掉 5 字节。",
  "hookName": "免费午餐",
@@ -124,7 +124,7 @@
   "shot.angle": "朝它的角度，单位是弧度，0 朝右，正数朝下。",
   "shot.dmg": "这一下的伤害。",
   "shot.range": "现在的射程。",
-  "shot.level": "武器等级，1 到 3。"
+  "shot.level": "武器等级，1 到 5。"
  },
  "h_foe": "做一种新敌人",
  "foe1": "新敌人放在 <code>foes</code> 里。这个“套娃弹窗”每 3 秒朝你打一颗子弹，被关掉以后变成两个小弹窗。",
@@ -137,7 +137,7 @@
   "flies": "写 <code>true</code>，能飞过图片。",
   "heavy": "写 <code>true</code>，打不退。",
   "move": "不写就直接追玩家。写 <code>'none'</code>，就由你在 <code>step()</code> 里改 <code>foe.x</code> 和 <code>foe.y</code> 来移动。",
-  "waves": "第几波来几个。<code>endless</code> 是第 10 波以后。不写就不会自己出现，只能用 <code>game.spawn()</code> 放出来。",
+  "waves": "第几波来几个。<code>endless</code> 是第 10 波以后没单独写的每一波。不写就不会自己出现，只能用 <code>game.spawn()</code> 放出来。",
   "step(game, foe, dt)": "每一步都调用，用来让它做动作。",
   "dies(game, foe)": "被玩家打掉时调用。"
  },

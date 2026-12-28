@@ -69,10 +69,10 @@
   "video": "Autoplay-Video, schießt Kugelringe",
   "captcha": "CAPTCHA, seine Felder bremsen dich",
   "wheel": "Glücksrad",
-  "boss": "Die Vollbildwerbung in Welle 10"
+  "boss": "Die Vollbildwerbung in Welle 10, 20 und 30"
  },
  "numWeapons": "Waffen: weapons",
- "numWeapons1": "Der Schaden geht von 1 bis 300, die Zeit zwischen Schüssen von 0,08 bis 10 Sekunden und die Reichweite von 30 bis 800. Auf Stufe 2 und 3 macht eine Waffe 1,5-mal und 2,2-mal so viel Schaden.",
+ "numWeapons1": "Der Schaden geht von 1 bis 300, die Zeit zwischen Schüssen von 0,08 bis 10 Sekunden und die Reichweite von 30 bis 800. Eine Waffe geht bis Stufe 5. Auf Stufe 2 bis 5 macht sie 1,6-, 2,4-, 3,3- und 4,4-mal so viel Schaden.",
  "numBoosts": "Verstärkungen: boosts",
  "numBoosts1": "Verstärkungen gibt es zwischen den Wellen im Laden. Der Preis geht von 0 bis 200, die Anzahl von 0 bis 99. Die Preise steigen mit jeder Welle. Das ist alles, was der Laden verkauft. Die ersten 12 gehen auch in <code>like</code> für neue Verstärkungen.",
  "numRules": "Regeln: rules",
@@ -87,7 +87,7 @@
   "startBytes": "Bytes zu Beginn"
  },
  "numWaves": "Startwaffen und Wellen",
- "numWaves1": "<code>starters</code> nennt die Waffen, die am Anfang zur Wahl stehen, eine bis vier. <code>waves</code> ordnet die Wellen 1 bis 9 neu: <code>secs</code> ist die Dauer in Sekunden, von 5 bis 180, und <code>foes</code> sagt, welche Gegner kommen und wie viele. Das ersetzt alle normalen Gegner der Welle. Krümel und die Vollbildwerbung gehen hier nicht.",
+ "numWaves1": "<code>starters</code> nennt die Waffen, die am Anfang zur Wahl stehen, eine bis vier. <code>waves</code> ordnet die Wellen 1 bis 29 neu, außer 10 und 20 mit dem Boss: <code>secs</code> ist die Dauer in Sekunden, von 5 bis 180, und <code>foes</code> sagt, welche Gegner kommen und wie viele. Das ersetzt alle normalen Gegner der Welle. Krümel und die Vollbildwerbung gehen hier nicht.",
  "h_hooks": "Dein erster Code",
  "hooks1": "Ein Code-Mod ist eine <code>.js</code>-Datei, die einmal <code>Browsiege.mod()</code> aufruft und dem Spiel den ganzen Mod übergibt. Dieser hier heilt zu Beginn jeder Welle 20 Leben und lässt für je 10 geschlossene Pop-ups 5 Bytes extra fallen.",
  "hookName": "Gratisessen",
@@ -124,7 +124,7 @@
   "shot.angle": "Die Richtung zu ihm im Bogenmaß. 0 ist rechts, positiv ist unten.",
   "shot.dmg": "Der Schaden dieses Treffers.",
   "shot.range": "Die Reichweite im Moment.",
-  "shot.level": "Die Stufe der Waffe, 1 bis 3."
+  "shot.level": "Die Stufe der Waffe, 1 bis 5."
  },
  "h_foe": "Bau einen neuen Gegner",
  "foe1": "Neue Gegner stehen in <code>foes</code>. Dieses Schachtel-Pop-up schießt alle 3 Sekunden auf dich und wird zu zwei kleinen Pop-ups, wenn du es schließt.",
@@ -137,7 +137,7 @@
   "flies": "Mit <code>true</code> fliegt er über Bilder hinweg.",
   "heavy": "Mit <code>true</code> lässt er sich nicht zurückstoßen.",
   "move": "Ohne Angabe läuft er direkt auf dich zu. Mit <code>'none'</code> bewegst du ihn selbst, indem du in <code>step()</code> <code>foe.x</code> und <code>foe.y</code> änderst.",
-  "waves": "Wie viele in welcher Welle kommen. <code>endless</code> meint die Wellen nach der 10. Ohne Angabe kommt er nie von selbst, nur durch <code>game.spawn()</code>.",
+  "waves": "Wie viele in welcher Welle kommen. <code>endless</code> meint jede Welle nach der 10, die keine eigene Zahl hat. Ohne Angabe kommt er nie von selbst, nur durch <code>game.spawn()</code>.",
   "step(game, foe, dt)": "Läuft bei jedem Schritt und lässt ihn etwas tun.",
   "dies(game, foe)": "Läuft, wenn er besiegt wurde."
  },
