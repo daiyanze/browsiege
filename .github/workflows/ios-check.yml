@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Serve this copy of the site
-        run: (cd site && nohup python3 -m http.server 8099 >/tmp/http.log 2>&1 &)
+        run: python3 ios-check/variants.py; (cd site && nohup python3 -m http.server 8099 >/tmp/http.log 2>&1 &)
       - run: |
           brew install xcodegen >/dev/null 2>&1
           xcodebuild -version

@@ -51,12 +51,18 @@ final class TapTest: XCTestCase {
     play(app, name, low: args.isEmpty ? 0.79 : 0.756)
   }
 
-  func test1Safari() {
-    // The very first link only opens the start page.
-    XCUIDevice.shared.system.open(URL(string: live)!)
-    sleep(6)
-    safari(live, "safari")
+  func testAll() {
+    XCUIDevice.shared.system.open(URL(string: here)!)
+    sleep(8)
+    let app = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+    for v in ["a-asis", "b-again0", "c-again1000", "d-body", "e-outer", "f-resize", "g-bare", "h-nometa"] {
+      XCUIDevice.shared.system.open(URL(string: "http://localhost:8099/v-\(v).html")!)
+      sleep(6)
+      for (x, y) in [(0.433, 0.295), (0.433, 0.295), (0.6, 0.295)] {
+        app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap()
+        sleep(1)
+      }
+      shot(v)
+    }
   }
-  func test2Safari() { safari(here + "#debug", "debug") }
-  func test3WebView() { host(here + "#debug", [], "webview") }
 }
