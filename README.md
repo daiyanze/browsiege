@@ -25,7 +25,11 @@
 
 ## Games 和 Mods
 
-- `games.html` 是我们做的游戏库，一个游戏一段，关卡列在各自的游戏下面。触屏设备上，能直接玩的弹窗潮排在最前。加一个游戏：在 `templates/games.html` 加一段，在 `siteNav` 的 `games` 里加链接。
+- `games.html` 是选游戏的页面，由 `games.mjs` 里的两张表生成，导航菜单和页脚也用这两张表。
+  - `PLAY`：点开就玩、不用装插件的，排在最上面。整张卡片是链接，黄色条表示点了直接进游戏，页面上别的地方不要用黄色。
+  - `EXTENSION`：要装插件的，单独一区。点卡片弹出步骤和专门的地图，地址是 `games.html#<id>`，首页和菜单都链到这里。
+  - 加一个游戏：在对应的表里加一条，五个 json 补上名字和一句话介绍，在 `site/` 放 `<art>-<语言>.webp`（1088×656），有录像就放同名 `.mp4` 并写 `film: true`。中文名有新字要重新裁得意黑。
+  - 只有一个点开就玩的游戏时，它占满一整行；多了自动排成一屏四列，手机上变成横向小卡片。
 - 旧的关卡大厅 `play.html` 由 `build.mjs` 生成跳转页，指向 `games.html`。
 - `mods.html` 是用户能改的内容。“点开就玩”的卡片由 `build.mjs` 按 `site/play/mods.js` 生成，点了去 `mod.html#<编号>`。不带编号的 `mod.html` 用来打开自己的 Mod 文件。开放仓库建好后，在“谁都能提交”那里放入口。
 - `site/play/arcade.js` 和 `mods.js` 由私有的游戏仓库用 `node build.mjs --web` 生成。游戏和 Mod 跑在 `sandbox="allow-scripts"` 的框里，不能联网，也读不到网站的存储。`play()` 会给所在页面加 `frame-src 'none'`，所以 `mod.html` 里不要再嵌别的框。
@@ -46,7 +50,7 @@
 - 每样东西用 `--x --y --w --h` 定死位置。城市关的单位是窗口宽度的 1%，弹窗潮的横向是窗口宽度的 1%、纵向是高度的 1%，所以换窗口大小和语言，地图都一样。
 - 游戏认标签：`img` 是楼，`class="ad"` 是广告帮地盘，`button` 是售货机，`input` 是金库，链接是高速入口，标题和正文是平地。
 - 城市关的街道至少留 6 个单位宽，才开得了车。弹窗潮一屏里能走的面积留 65% 到 85%，广告位放两侧，顶部 110 像素会被游戏界面盖住，别放东西。
-- 加一关：在 `templates/` 加模板，在 `build.mjs` 的 `PAGES` 和 `siteNav` 里加文件名，在 `games.html` 对应的游戏下面加一项，五个 json 都补上文字。
+- 加一关：在 `templates/` 加模板，在 `build.mjs` 的 `PAGES` 里加文件名，在 `games.mjs` 对应游戏的 `levels` 里加一项，五个 json 都补上文字。
 - `site/play/<关卡>-<语言>.webp` 是 Games 页用的游戏截图，1088×656。
 - 弹窗潮要插件 0.6.0 或更新版本，网站提供的 zip 不能比这个旧。
 
@@ -56,7 +60,7 @@
 
 - `site/play/tide.js` 是游戏，由私有的游戏仓库用 `node build.mjs --web` 生成（`dist-web/game.js`），只放压缩后的文件，不放源码和 source map。
 - 关卡的摆法和其他弹窗潮关一样，单位是窗口宽度的 1% 和操作区以上高度的 1%。`<html data-hall>` 写游戏里“返回列表”去的地址。
-- `site/play/phone-<语言>.webp` 是 Games 页用的手机截图，780×1328。
+- `site/play/phone-<语言>.webp` 是手机截图，780×1328，现在没有页面在用。
 
 ## 其他
 

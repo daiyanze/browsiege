@@ -25,7 +25,8 @@
   const films = new IntersectionObserver((list) => {
     for (const e of list) if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
   });
-  for (const v of $$('video')) if (calm) v.controls = true; else films.observe(v);
+  // Films marked data-hover belong to the cards of the games page, see games.js.
+  for (const v of $$('video:not([data-hover])')) if (calm) v.controls = true; else films.observe(v);
 
   // ---- What can break. Titles break per letter, running text per clause.
   const wrap = (el, parts) => {

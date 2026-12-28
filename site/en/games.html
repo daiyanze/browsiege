@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" style="--g1em:4.65">
+<html lang="en" style="--g1em:5.28">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Browsiege Games: everything we have made</title>
-<meta name="description" content="Games you play on web pages: wreck any page like a city, or hold off the Popup Tide on a phone or a computer.">
+<meta name="description" content="Games you play on web pages. Some open with one click on a phone or a computer. With the extension, any page becomes a battlefield.">
 <meta property="og:title" content="Browsiege Games: everything we have made">
-<meta property="og:description" content="Games you play on web pages: wreck any page like a city, or hold off the Popup Tide on a phone or a computer.">
+<meta property="og:description" content="Games you play on web pages. Some open with one click on a phone or a computer. With the extension, any page becomes a battlefield.">
 <meta property="og:image" content="https://daiyanze.github.io/browsiege/og-en.png">
 <meta property="og:url" content="https://daiyanze.github.io/browsiege/en/games.html">
 <meta property="og:locale" content="en_US">
@@ -27,59 +27,33 @@
 <div id="page">
 <header><div class="in">
   <a class="logo" href="./"><img src="../icon.png" alt="">Browsiege</a>
-  <nav class="site" aria-label="Site"><a href="./">Home</a><details class="drop"><summary class="here">Games</summary><div><a href="games.html" aria-current="page">All games</a><a href="tide.html">Popup Tide, no install</a><a href="level-daily.html">Daily Page</a><a href="level-sale.html">Midnight Sale</a><a href="level-inbox.html">Inbox</a></div></details><details class="drop"><summary>Mods</summary><div><a href="mods.html">All mods</a><a href="mods.html#play">Click and play</a><a href="mod-guide.html">Mod guide</a><a href="packs.html">Art packs</a><a href="packs.html#make">Draw your own</a></div></details><a href="./#install">Install</a></nav>
+  <nav class="site" aria-label="Site"><a href="./">Home</a><details class="drop"><summary class="here">Games</summary><div><a href="games.html" aria-current="page">All games</a><a class="play" href="tide.html">Popup Tide</a><a href="#city">Wreck the city</a><a href="#tide-any">Popup Tide anywhere</a></div></details><details class="drop"><summary>Mods</summary><div><a href="mods.html">All mods</a><a href="mods.html#play">Click and play</a><a href="mod-guide.html">Mod guide</a><a href="packs.html">Art packs</a><a href="packs.html#make">Draw your own</a></div></details><a href="./#install">Install</a></nav>
   <div class="ban"><span>Ban level</span><span id="lv" role="img" aria-label="Ban level 0"><i></i><i></i><i></i><i></i><i></i></span><button id="fix" type="button" disabled>Restore</button></div>
   <div class="tools"><details class="drop langs"><summary aria-label="Language: English">English</summary><div><a href="../games.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/games.html" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a><a href="../fr/games.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/games.html" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../pt/games.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></details><button id="theme" type="button" aria-label="Dark mode" title="Dark mode"></button></div>
-  <details class="drop menu"><summary aria-label="Menu"></summary><div><a href="./">Home</a><a href="games.html" aria-current="page">All games</a><div class="sub"><a href="tide.html">Popup Tide, no install</a><a href="level-daily.html">Daily Page</a><a href="level-sale.html">Midnight Sale</a><a href="level-inbox.html">Inbox</a></div><a href="mods.html">All mods</a><div class="sub"><a href="mods.html#play">Click and play</a><a href="mod-guide.html">Mod guide</a><a href="packs.html">Art packs</a><a href="packs.html#make">Draw your own</a></div><a href="./#install">Install</a><div class="row"><a href="../games.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/games.html" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a><a href="../fr/games.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/games.html" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../pt/games.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></div></details>
+  <details class="drop menu"><summary aria-label="Menu"></summary><div><a href="./">Home</a><a href="games.html" aria-current="page">All games</a><div class="sub"><a class="play" href="tide.html">Popup Tide</a><a href="#city">Wreck the city</a><a href="#tide-any">Popup Tide anywhere</a></div><a href="mods.html">All mods</a><div class="sub"><a href="mods.html#play">Click and play</a><a href="mod-guide.html">Mod guide</a><a href="packs.html">Art packs</a><a href="packs.html#make">Draw your own</a></div><a href="./#install">Install</a><div class="row"><a href="../games.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a><a href="../en/games.html" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a><a href="../fr/games.html" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../de/games.html" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../pt/games.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></div></div></details>
 </div></header>
 
-<main class="shelf">
+<main>
 <section class="hero"><div class="in">
-  <div class="say"><h1 aria-label="Pick a game. Wreck it."><span aria-hidden="true">Pick a game.</span><span aria-hidden="true">Wreck it.</span></h1><p class="k">We turn web pages into games. Popup Tide plays right here, on a phone or a computer. To wreck a city, install the extension on a computer.</p><p class="tip"><span class="k">This page breaks too: click anything to smash it.</span> <span class="k keys-tip">WASD to walk, space to swing.</span></p></div>
-  <div class="pile" aria-hidden="true">
-    <div class="win w1" data-s="2"><img src="../play/inbox-en.webp" width="1088" height="656" alt=""></div>
-    <div class="win w2" data-s="2"><img src="../play/sale-en.webp" width="1088" height="656" alt=""></div>
-    <div class="win w3" data-s="2" data-first><img src="../play/daily-en.webp" width="1088" height="656" alt=""></div>
-    <i class="spot"></i>
-  </div>
+  <div class="say"><h1 aria-label="Click and play."><span aria-hidden="true">Click and play.</span></h1><p class="k">A yellow bar means play. Click it and you’re in the game.</p><i class="spot"></i></div>
+  <ul class="tiles"><li><a class="tile" href="tide.html" style="--c:var(--tide);--i:var(--tide-ink)"><span class="pic"><img src="../home/tide-en.webp" width="1088" height="656" alt=""><video src="../home/tide-en.mp4" width="1088" height="656" preload="none" muted loop playsinline data-hover></video></span><span class="what"><b>Popup Tide</b><span>Popups pour in from every side. Dodge, shoot and survive ten waves.</span></span><span class="bar">Play now<small>Phone and computer</small></span></a></li></ul>
 </div></section>
 
-<section id="city" class="mode game g1"><div class="in">
-  <div><h2 class="c">Wreck the city</h2><p class="k">Pictures are buildings, buttons are vending machines, input boxes are vaults and ads are gang turf. Knock down walls, steal cars, take jobs. Smash too much and the admins come for you.</p>
-    <dl><dt>Where</dt><dd>Computer, any web page</dd><dt>Start</dt><dd>Install the extension, click the honey badger in the toolbar</dd></dl>
-    <a class="btn" href="./#install">Get the game</a></div>
-  <div class="win" data-s="4"><video src="../home/city-en.mp4" poster="../home/city-en.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="Gameplay: the honey badger blows up a news page’s main picture with a rocket launcher while admins close in"></video></div>
-</div>
-<div class="in lv"><h3>Web pages made for playing</h3><ul>
-  <li><a href="level-daily.html"><span class="win"><img src="../play/daily-en.webp" width="1088" height="656" loading="lazy" alt="Game screenshot: the badger on the streets of the Daily Page"></span><b>Daily Page</b></a><p>A morning paper that will print anything. Wide roads for speeding, a classified page guarded by thugs, and a vault at the bottom.</p></li>
-</ul></div></section>
-
-<section id="tide" class="mode game g2"><div class="in">
-  <div><h2 class="c">Popup Tide</h2><p class="k">Popups pour in from every side. Dodge, shoot, and pick weapons and upgrades between waves. In the last wave, the full-screen ad turns up in person.</p>
-    <dl><dt>Where</dt><dd>Any browser on a phone or computer. With the extension, any web page</dd><dt>Start</dt><dd>Just open it. With the extension, press Esc, then B</dd></dl>
-    <div class="go"><a class="btn" href="tide.html">Play now</a><a class="btn ghost" href="./#install">Get it for any page</a></div></div>
-  <div class="duo"><div class="win" data-s="4"><video src="../home/tide-en.mp4" poster="../home/tide-en.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="Gameplay: popups pour in from all sides of a shopping page"></video></div>
-  <div class="tel" data-s="3"><img src="../play/phone-en.webp" width="780" height="1328" loading="lazy" alt="Gameplay: Popup Tide on a phone, with the thumb stick at the bottom"></div></div>
-</div>
-<div class="in lv"><h3>Web pages made for playing</h3><ul>
-  <li><a href="level-sale.html"><span class="win"><img src="../play/sale-en.webp" width="1088" height="656" loading="lazy" alt="Game screenshot: the badger fighting popups in the Midnight Sale"></span><b>Midnight Sale</b></a><p>The last three minutes of a sale. Open in the middle, with six products around it for cover. A good first Popup Tide.</p></li>
-  <li><a href="level-inbox.html"><span class="win"><img src="../play/inbox-en.webp" width="1088" height="656" loading="lazy" alt="Game screenshot: the badger fighting popups in the Inbox"></span><b>Inbox</b></a><p>The unread count never drops. There is little cover and popups pour out of all four corners, so choose which exit to seal first.</p></li>
-</ul></div></section>
-
-<section id="start" class="how"><div class="in">
-  <h2 class="c">How to start</h2>
-  <ol class="steps"><li><span class="k">Install Browsiege first. Both games are in it.</span></li><li><span class="k">Open a level and click the honey badger in the toolbar.</span></li><li><span class="k">The city starts right away. For Popup Tide, press Esc and then B.</span></li></ol>
-  <a class="btn" href="./#install">Get the game</a>
-  <p class="tip">Popup Tide also has a version with nothing to install, for phones and computers. The city and the special levels need the extension on a computer, and a bigger window is more comfortable.</p>
+<section id="more" class="more"><div class="in">
+  <div class="why"><h2 class="c">With the extension</h2><p class="k">For Chrome on a computer. Install it once to play everything below, and to turn any page you’re reading into a battlefield.</p><a class="btn" href="./#install">Get the game</a></div>
+  <ul class="tiles"><li><a class="tile" href="#city" style="--c:var(--g1);--i:#fff"><span class="pic"><img src="../home/city-en.webp" width="1088" height="656" alt=""><video src="../home/city-en.mp4" width="1088" height="656" preload="none" muted loop playsinline data-hover></video></span><span class="what"><b>Wreck the city</b><span>Wreck a web page like a city: steal cars, take jobs, dodge the admins.</span></span><span class="bar">How to start</span></a></li><li><a class="tile" href="#tide-any" style="--c:var(--tide);--i:var(--tide-ink)"><span class="pic"><img src="../play/inbox-en.webp" width="1088" height="656" alt=""></span><span class="what"><b>Popup Tide anywhere</b><span>Fight popups on any web page, or on two maps made for it.</span></span><span class="bar">How to start</span></a></li></ul>
 </div></section>
 </main>
 
-<footer><nav class="map-all in" aria-label="Site"><ul><li><a href="./">Home</a></li><li><a href="./#city">Wreck the city</a></li><li><a href="./#tide">Popup Tide</a></li><li><a href="./#play">Controls</a></li><li><a href="./#install">Install</a></li></ul><ul><li><a href="games.html" aria-current="page">All games</a></li><li><a href="tide.html">Popup Tide, no install</a></li><li><a href="level-daily.html">Daily Page</a></li><li><a href="level-sale.html">Midnight Sale</a></li><li><a href="level-inbox.html">Inbox</a></li></ul><ul><li><a href="mods.html">All mods</a></li><li><a href="mods.html#play">Click and play</a></li><li><a href="mod-guide.html">Mod guide</a></li><li><a href="packs.html">Art packs</a></li><li><a href="packs.html#skins">Outfits</a></li><li><a href="packs.html#stickers">Stickers</a></li><li><a href="packs.html#walls">Wallpapers</a></li><li><a href="packs.html#make">Draw your own</a></li></ul><ul><li><b>Languages</b></li><li><a href="../games.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a></li><li><a href="../en/games.html" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a></li><li><a href="../fr/games.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../de/games.html" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="../pt/games.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></li></ul></nav>
+<footer><nav class="map-all in" aria-label="Site"><ul><li><a href="./">Home</a></li><li><a href="./#city">Wreck the city</a></li><li><a href="./#tide">Popup Tide</a></li><li><a href="./#play">Controls</a></li><li><a href="./#install">Install</a></li></ul><ul><li><a href="games.html" aria-current="page">All games</a></li><li><a class="play" href="tide.html">Popup Tide</a></li><li><a href="#city">Wreck the city</a></li><li><a href="#tide-any">Popup Tide anywhere</a></li></ul><ul><li><a href="mods.html">All mods</a></li><li><a href="mods.html#play">Click and play</a></li><li><a href="mod-guide.html">Mod guide</a></li><li><a href="packs.html">Art packs</a></li><li><a href="packs.html#skins">Outfits</a></li><li><a href="packs.html#stickers">Stickers</a></li><li><a href="packs.html#walls">Wallpapers</a></li><li><a href="packs.html#make">Draw your own</a></li></ul><ul><li><b>Languages</b></li><li><a href="../games.html" lang="zh-CN" hreflang="zh-CN" data-lang="zh">中文</a></li><li><a href="../en/games.html" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a></li><li><a href="../fr/games.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../de/games.html" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="../pt/games.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt">Português</a></li></ul></nav>
 <p class="in fine">The sites in the levels are made up. You can’t buy the goods, and please don’t believe the news.</p></footer>
 </div>
+<dialog id="city" aria-labelledby="city-name"><form method="dialog"><button aria-label="Close"></button></form><h2 id="city-name">Wreck the city</h2><p class="pc">This one needs a computer. Phones can’t install the extension.</p><ol><li>Install the Browsiege extension. Skip this if you have it. <a href="./#install">Get the game</a></li><li>Open a map below, or any web page you like.</li><li>Click the honey badger in the toolbar. It starts right away.</li></ol><h3>Maps made for it</h3><ul><li><a href="level-daily.html"><img src="../play/daily-en.webp" width="1088" height="656" loading="lazy" alt=""><span><b>Daily Page</b>A morning paper that will print anything. Wide roads for speeding, a classified page guarded by thugs, and a vault at the bottom.</span></a></li></ul></dialog>
+<dialog id="tide-any" aria-labelledby="tide-any-name"><form method="dialog"><button aria-label="Close"></button></form><h2 id="tide-any-name">Popup Tide anywhere</h2><p class="pc">This one needs a computer. Phones can’t install the extension.</p><a class="btn now" href="tide.html">Play without installing</a><ol><li>Install the Browsiege extension. Skip this if you have it. <a href="./#install">Get the game</a></li><li>Open a map below, or any web page you like.</li><li>Click the honey badger in the toolbar, press Esc, then B.</li></ol><h3>Maps made for it</h3><ul><li><a href="level-sale.html"><img src="../play/sale-en.webp" width="1088" height="656" loading="lazy" alt=""><span><b>Midnight Sale</b>The last three minutes of a sale. Open in the middle, with six products around it for cover. A good first Popup Tide.</span></a></li><li><a href="level-inbox.html"><img src="../play/inbox-en.webp" width="1088" height="656" loading="lazy" alt=""><span><b>Inbox</b>The unread count never drops. There is little cover and popups pour out of all four corners, so choose which exit to seal first.</span></a></li></ul></dialog>
 <canvas id="war" aria-hidden="true"></canvas>
 <script type="application/json" id="words">{"level":"Ban level","shouts":["Stop right there!","Ban warning!","You’ve been reported","Don’t run!"]}</script>
 <script src="../ui.js"></script>
 <script src="../poster.js"></script>
+<script src="../games.js"></script>
 </body>
 </html>

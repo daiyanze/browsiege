@@ -24,53 +24,26 @@
   {{menu}}
 </div></header>
 
-<main class="shelf">
+<main>
 <section class="hero"><div class="in">
-  <div class="say"><h1 aria-label="{{gH1Text}}">{{gH1Lines}}</h1><p class="k">{{gIntro}}</p><p class="tip"><span class="k">{{tip}}</span> <span class="k keys-tip">{{tipKeys}}</span></p></div>
-  <div class="pile" aria-hidden="true">
-    <div class="win w1" data-s="2"><img src="{{root}}play/inbox-{{shot}}.webp" width="1088" height="656" alt=""></div>
-    <div class="win w2" data-s="2"><img src="{{root}}play/sale-{{shot}}.webp" width="1088" height="656" alt=""></div>
-    <div class="win w3" data-s="2" data-first><img src="{{root}}play/daily-{{shot}}.webp" width="1088" height="656" alt=""></div>
-    <i class="spot"></i>
-  </div>
+  <div class="say"><h1 aria-label="{{gH1Text}}">{{gH1Lines}}</h1><p class="k">{{gIntro}}</p><i class="spot"></i></div>
+  <ul class="tiles">{{playTiles}}</ul>
 </div></section>
 
-<section id="city" class="mode game g1"><div class="in">
-  <div><h2 class="c">{{city}}</h2><p class="k">{{cityP}}</p>
-    <dl><dt>{{gWhere}}</dt><dd>{{gWherePc}}</dd><dt>{{gBegin}}</dt><dd>{{gBeginPc}}</dd></dl>
-    <a class="btn" href="./#install">{{getGame}}</a></div>
-  <div class="win" data-s="4"><video src="{{root}}home/city-{{shot}}.mp4" poster="{{root}}home/city-{{shot}}.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="{{altCity}}"></video></div>
-</div>
-<div class="in lv"><h3>{{gLv}}</h3><ul>
-  <li><a href="level-daily.html"><span class="win"><img src="{{root}}play/daily-{{shot}}.webp" width="1088" height="656" loading="lazy" alt="{{gCityA}}"></span><b>{{cName}}</b></a><p>{{gCityP}}</p></li>
-</ul></div></section>
-
-<section id="tide" class="mode game g2"><div class="in">
-  <div><h2 class="c">{{gTide}}</h2><p class="k">{{tideP}}</p>
-    <dl><dt>{{gWhere}}</dt><dd>{{gWhereTide}}</dd><dt>{{gBegin}}</dt><dd>{{gBeginTide}}</dd></dl>
-    <div class="go"><a class="btn" href="tide.html">{{gPhone}}</a><a class="btn ghost" href="./#install">{{gPc}}</a></div></div>
-  <div class="duo"><div class="win" data-s="4"><video src="{{root}}home/tide-{{shot}}.mp4" poster="{{root}}home/tide-{{shot}}.webp" width="1088" height="656" preload="none" muted loop playsinline aria-label="{{altTide}}"></video></div>
-  <div class="tel" data-s="3"><img src="{{root}}play/phone-{{shot}}.webp" width="780" height="1328" loading="lazy" alt="{{mA}}"></div></div>
-</div>
-<div class="in lv"><h3>{{gLv}}</h3><ul>
-  <li><a href="level-sale.html"><span class="win"><img src="{{root}}play/sale-{{shot}}.webp" width="1088" height="656" loading="lazy" alt="{{gSaleA}}"></span><b>{{sName}}</b></a><p>{{gSaleP}}</p></li>
-  <li><a href="level-inbox.html"><span class="win"><img src="{{root}}play/inbox-{{shot}}.webp" width="1088" height="656" loading="lazy" alt="{{gInboxA}}"></span><b>{{nName}}</b></a><p>{{gInboxP}}</p></li>
-</ul></div></section>
-
-<section id="start" class="how"><div class="in">
-  <h2 class="c">{{gHow}}</h2>
-  <ol class="steps"><li><span class="k">{{gHow1}}</span></li><li><span class="k">{{gHow2}}</span></li><li><span class="k">{{gHow3}}</span></li></ol>
-  <a class="btn" href="./#install">{{getGame}}</a>
-  <p class="tip">{{gTip}}</p>
+<section id="more" class="more"><div class="in">
+  <div class="why"><h2 class="c">{{gExt}}</h2><p class="k">{{gExtP}}</p><a class="btn" href="./#install">{{getGame}}</a></div>
+  <ul class="tiles">{{extTiles}}</ul>
 </div></section>
 </main>
 
 <footer>{{sitemap}}
 <p class="in fine">{{gFree}}</p></footer>
 </div>
+{{panels}}
 <canvas id="war" aria-hidden="true"></canvas>
 <script type="application/json" id="words">{{words}}</script>
 <script src="{{root}}ui.js"></script>
 <script src="{{root}}poster.js"></script>
+<script src="{{root}}games.js"></script>
 </body>
 </html>
