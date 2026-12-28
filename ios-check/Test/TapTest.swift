@@ -10,15 +10,24 @@ final class TapTest: XCTestCase {
     sleep(8)
   }
 
-  func look(_ name: String) -> Data {
+  /// The middle of the screen as a few grey dots, so that small things that move do not count.
+  func look(_ name: String) -> [UInt8] {
     let image = XCUIScreen.main.screenshot().image
     let a = XCTAttachment(image: image)
     a.name = name
     a.lifetime = .keepAlways
     add(a)
-    // The heading and the first cards: no clock, nothing that moves by itself.
-    let w = CGFloat(image.cgImage!.width), h = CGFloat(image.cgImage!.height)
-    return UIImage(cgImage: image.cgImage!.cropping(to: CGRect(x: 0, y: h * 0.16, width: w, height: h * 0.4))!).pngData()!
+    let all = image.cgImage!, w = CGFloat(all.width), h = CGFloat(all.height)
+    let part = all.cropping(to: CGRect(x: 0, y: h * 0.16, width: w, height: h * 0.4))!
+    var dots = [UInt8](repeating: 0, count: 40 * 40)
+    let c = CGContext(data: &dots, width: 40, height: 40, bitsPerComponent: 8, bytesPerRow: 40, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0)!
+    c.interpolationQuality = .high
+    c.draw(part, in: CGRect(x: 0, y: 0, width: 40, height: 40))
+    return dots
+  }
+
+  func changed(_ a: [UInt8], _ b: [UInt8]) -> Int {
+    zip(a, b).filter { abs(Int($0) - Int($1)) > 6 }.count
   }
 
   func tap(_ x: Double, _ y: Double) {
@@ -29,15 +38,15 @@ final class TapTest: XCTestCase {
   func start(_ page: String, _ name: String) {
     open(page)
     let first = look(name + "-0")
-    XCTAssertEqual(first, look(name + "-same"), "the screen changes by itself")
+    XCTAssertLessThan(changed(first, look(name + "-same")), 8, "the screen changes by itself")
     tap(0.433, 0.295) // a hero
     let hero = look(name + "-1-hero")
-    XCTAssertNotEqual(first, hero, "\(name): the first tap does nothing")
+    XCTAssertGreaterThan(changed(first, hero), 8, "\(name): the first tap does nothing")
     tap(0.5, 0.756) // on to the weapons
     let arms = look(name + "-2-weapons")
-    XCTAssertNotEqual(hero, arms, "\(name): the button does nothing")
+    XCTAssertGreaterThan(changed(hero, arms), 8, "\(name): the button does nothing")
     tap(0.5, 0.4) // a weapon
-    XCTAssertNotEqual(arms, look(name + "-3-fight"), "\(name): the weapon does nothing")
+    XCTAssertGreaterThan(changed(arms, look(name + "-3-fight")), 8, "\(name): the weapon does nothing")
     app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
       .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.7)), withVelocity: .slow, thenHoldForDuration: 1.5)
     _ = look(name + "-4-walked")
@@ -48,6 +57,10 @@ final class TapTest: XCTestCase {
   func testTaps() {
     // The very first link only opens Safari's start page.
     open("packs.html")
+    open("tide.html")
+    // Safari explains its menu once, over the page.
+    if app.buttons["Close"].firstMatch.waitForExistence(timeout: 5) { app.buttons["Close"].firstMatch.tap() }
+    tap(0.92, 0.6)
     start("tide.html", "tide")
     start("mod.html#static-coil", "mod")
   }
