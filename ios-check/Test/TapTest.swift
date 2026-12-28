@@ -1,68 +1,54 @@
 import XCTest
 
+/// Plays the start of Popup Tide in Safari with touches from the system. Touches made by a script
+/// arrive even where a finger's do not, so nothing else finds that kind of fault.
 final class TapTest: XCTestCase {
-  let live = "https://daiyanze.github.io/browsiege/tide.html"
-  let here = "http://localhost:8099/tide.html"
+  let app = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
 
-  func shot(_ name: String) {
-    let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+  func open(_ page: String) {
+    XCUIDevice.shared.system.open(URL(string: "http://localhost:8099/en/\(page)")!)
+    sleep(8)
+  }
+
+  func look(_ name: String) -> Data {
+    let image = XCUIScreen.main.screenshot().image
+    let a = XCTAttachment(image: image)
     a.name = name
     a.lifetime = .keepAlways
     add(a)
+    // The heading and the first cards: no clock, nothing that moves by itself.
+    let w = CGFloat(image.cgImage!.width), h = CGFloat(image.cgImage!.height)
+    return UIImage(cgImage: image.cgImage!.cropping(to: CGRect(x: 0, y: h * 0.16, width: w, height: h * 0.4))!).pngData()!
   }
 
-  func play(_ app: XCUIApplication, _ name: String, low: Double) {
-    sleep(8)
-    for b in ["Continue", "Not Now", "Close", "Dismiss"] where app.buttons[b].exists { app.buttons[b].firstMatch.tap() }
-    shot(name + "-0")
-    let web = app.webViews.firstMatch
-    print("NOTE", name, "web view", web.exists ? "\(web.frame)" : "none", "screen", app.frame)
-    // A hero, the button to the weapons, then a weapon.
-    for (i, (x, y)) in [(0.433, 0.295), (0.5, low), (0.5, 0.4), (0.5, 0.5)].enumerated() {
-      app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap()
-      sleep(2)
-      shot("\(name)-\(i + 1)")
-      said(app, "\(name) tap \(x) \(y)")
-    }
-    let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
-    from.press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.7)), withVelocity: .slow, thenHoldForDuration: 1)
-    shot(name + "-drag")
-    said(app, name + " drag")
+  func tap(_ x: Double, _ y: Double) {
+    app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap()
+    sleep(1)
   }
 
-  func said(_ app: XCUIApplication, _ what: String) {
-    for t in app.webViews.staticTexts.allElementsBoundByIndex.map(\.label) where t.contains("ready") || t.contains("game ") || t.contains("frame ") {
-      print("NOTE", what, "|", t.replacingOccurrences(of: "\n", with: " / "))
-    }
+  func start(_ page: String, _ name: String) {
+    open(page)
+    let first = look(name + "-0")
+    XCTAssertEqual(first, look(name + "-same"), "the screen changes by itself")
+    tap(0.433, 0.295) // a hero
+    let hero = look(name + "-1-hero")
+    XCTAssertNotEqual(first, hero, "\(name): the first tap does nothing")
+    tap(0.5, 0.756) // on to the weapons
+    let arms = look(name + "-2-weapons")
+    XCTAssertNotEqual(hero, arms, "\(name): the button does nothing")
+    tap(0.5, 0.4) // a weapon
+    XCTAssertNotEqual(arms, look(name + "-3-fight"), "\(name): the weapon does nothing")
+    app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+      .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.7)), withVelocity: .slow, thenHoldForDuration: 1.5)
+    _ = look(name + "-4-walked")
+    tap(0.94, 0.095)
+    _ = look(name + "-5-pause")
   }
 
-  func safari(_ url: String, _ name: String) {
-    let app = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
-    XCUIDevice.shared.system.open(URL(string: url)!)
-    _ = app.wait(for: .runningForeground, timeout: 20)
-    play(app, name, low: 0.756)
-  }
-
-  func host(_ url: String, _ args: [String], _ name: String) {
-    let app = XCUIApplication()
-    app.launchArguments = args
-    app.launchEnvironment["PAGE"] = url
-    app.launch()
-    play(app, name, low: args.isEmpty ? 0.79 : 0.756)
-  }
-
-  func testAll() {
-    XCUIDevice.shared.system.open(URL(string: here.replacingOccurrences(of: "tide", with: "packs"))!)
-    sleep(8)
-    let app = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
-    for v in ["a-asis", "b-again0", "c-again1000", "d-body", "e-outer", "f-resize", "g-bare", "h-nometa", "i-pad", "j-lateload", "k-plain", "l-simple", "mod"] {
-      XCUIDevice.shared.system.open(URL(string: "http://localhost:8099/en/\(v == "mod" ? "mod.html#static-coil" : "v-\(v).html")")!)
-      sleep(5)
-      for (x, y) in [(0.433, 0.295), (0.433, 0.295), (0.6, 0.295)] {
-        app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap()
-        sleep(1)
-      }
-      shot(v)
-    }
+  func testTaps() {
+    // The very first link only opens Safari's start page.
+    open("packs.html")
+    start("tide.html", "tide")
+    start("mod.html#static-coil", "mod")
   }
 }

@@ -3,7 +3,7 @@ name: iPhone check
 on:
   push:
     branches: ['claude/**']
-    paths: ['ios-check/**', '.github/workflows/ios-check.yml']
+    paths: ['ios-check/**', '.github/workflows/ios-check.yml', 'templates/tide*.html', 'templates/mod.html', 'site/play/tide.js', 'site/play/arcade.js']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Serve this copy of the site
-        run: python3 ios-check/variants.py; (cd site && nohup python3 -m http.server 8099 >/tmp/http.log 2>&1 &)
+        run: (cd site && nohup python3 -m http.server 8099 >/tmp/http.log 2>&1 &)
       - run: |
           brew install xcodegen >/dev/null 2>&1
           xcodebuild -version
@@ -29,9 +29,10 @@ jobs:
           DEV=$(xcrun simctl list devices available | grep -E 'iPhone' | tail -1 | grep -oE '[0-9A-F-]{36}')
           xcrun simctl boot "$DEV" && xcrun simctl bootstatus "$DEV" -b | tail -1
           mkdir -p /tmp/out
-          xcodebuild test -project Check.xcodeproj -scheme Check -destination "id=$DEV" -resultBundlePath /tmp/r.xcresult CODE_SIGNING_ALLOWED=NO > /tmp/out/log.txt 2>&1 || true
+          xcodebuild test -project Check.xcodeproj -scheme Check -destination "id=$DEV" -resultBundlePath /tmp/r.xcresult CODE_SIGNING_ALLOWED=NO > /tmp/out/log.txt 2>&1 && ok=1 || ok=0
           grep -E 'NOTE|error:|passed|failed' /tmp/out/log.txt | head -150
           xcrun xcresulttool export attachments --path /tmp/r.xcresult --output-path /tmp/out/shots
+          [ $ok = 1 ]
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: iphone, path: /tmp/out, retention-days: 7 }

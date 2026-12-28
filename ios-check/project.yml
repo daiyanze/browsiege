@@ -6,8 +6,8 @@ targets:
     type: application
     platform: iOS
     sources: [App]
-    settings: { INFOPLIST_KEY_UILaunchScreen_Generation: YES }
-    info: { path: App/Info.plist, properties: { NSAppTransportSecurity: { NSAllowsArbitraryLoads: true }, UILaunchScreen: {} } }
+
+
   Test:
     type: bundle.ui-testing
     platform: iOS
