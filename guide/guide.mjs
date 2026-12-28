@@ -11,8 +11,9 @@ const SECTIONS = ['first', 'head', 'numbers', 'hooks', 'weapon', 'foe', 'picture
 // What the game has: hp, speed, touch damage, bytes / damage, seconds between shots, range / price, how often.
 // The names come from the game's own texts. When its balance changes, change it here too.
 const FOES = { popup: [10, 92, 8, 1], banner: [22, 560, 16, 2], note: [8, 135, 6, 1], timer: [14, 120, 0, 2], cookie: [45, 58, 12, 3], crumb: [6, 125, 5, 0], video: [30, 72, 8, 3], captcha: [36, 60, 8, 3], wheel: [900, 42, 14, 25], boss: [8000, 170, 14, 60] };
-const WEAPONS = { hammer: [20, 0.6, 74], pistol: [8, 0.35, 320], shield: [11, 0.32, 56], rocket: [30, 1.8, 340], spread: [6, 0.9, 185], dart: [12, 1.1, 240] };
-const BOOSTS = { damage: [18, 99], haste: [18, 8], crit: [18, 6], multi: [24, 3], maxHp: [15, 99], regen: [15, 6], armor: [17, 5], dodge: [17, 5], speed: [15, 5], range: [15, 4], magnet: [12, 4], calm: [14, 4] };
+const WEAPONS = { hammer: [20, 0.6, 74], pistol: [8, 0.35, 320], shield: [11, 0.32, 56], rocket: [30, 1.8, 340], spread: [6, 0.9, 185], dart: [12, 1.1, 240], loadBeam: [24, 1.5, 300], pinMine: [34, 1.5, 58], webCrawler: [15, 0.5, 420], wifiRouter: [18, 1.7, 125], scrollSaw: [6, 0.13, 66], lagGun: [11, 0.45, 270] };
+// The first 12 are the ones that `like` accepts.
+const BOOSTS = { damage: [18, 99], haste: [18, 8], crit: [18, 6], multi: [24, 3], maxHp: [15, 99], regen: [15, 6], armor: [17, 5], dodge: [17, 5], speed: [15, 5], range: [15, 4], magnet: [12, 4], calm: [14, 4], boldLine: [17, 5], hotKey: [17, 5], autoClick: [24, 3], redDot: [25, 3], forceQuit: [36, 1], adminMode: [36, 1], passLock: [16, 4], twoFactor: [26, 2], sandBox: [22, 2], fireWall: [24, 2], backupDisk: [40, 1], recycleBin: [17, 5], autoFill: [25, 2], softReload: [25, 2], hardReset: [34, 1], deskLink: [15, 4], turboMode: [19, 2], backKey: [17, 1], preLoad: [22, 2], saleCode: [16, 3], cashBack: [22, 2], thirdParty: [22, 2], forYou: [30, 1], popupSub: [36, 1], zoomIn: [17, 4], doubleClick: [26, 2], shareBtn: [26, 3], fanCount: [34, 1], lowBattery: [32, 1], dockStation: [38, 2], bookMark: [16, 5], muteKey: [18, 1], highPing: [24, 3], cloudSync: [22, 3], mousePad: [16, 5], piggyBank: [24, 1] };
 // Usual value, lowest and highest allowed.
 const RULES = { crowd: [1, 0.2, 3], waveTime: [1, 0.4, 2], bytes: [1, 0, 5], hpGrowth: [0.35, 0, 2], dmgGrowth: [0.04, 0, 0.5], weaponPrice: [20, 0, 200], priceGrowth: [0.15, 0, 1], startBytes: [0, 0, 500] };
 const PLAYER = { hp: [100, 1, 1000], speed: [190, 80, 400], magnet: [90, 20, 600] };
@@ -21,10 +22,10 @@ const PLAYER = { hp: [100, 1, 1000], speed: [190, 80, 400], magnet: [90, 20, 600
 const LISTS = {
   head: ['api', 'id', 'version', 'name', 'about', 'author'],
   hooks: ['runStart(game)', 'waveStart(game)', 'waveEnd(game)', 'step(game, dt)', 'foeDies(game, foe)', 'playerHurt(game, dmg)'],
-  weapon: ['name, about', 'short', 'dmg', 'cd', 'range', 'starter', 'sight', 'hold', 'fire(game, shot)'],
+  weapon: ['name, about', 'short', 'dmg', 'cd', 'range', 'starter', 'sight', 'picture', 'hold', 'fire(game, shot)'],
   shot: ['shot.target', 'shot.angle', 'shot.dmg', 'shot.range', 'shot.level'],
   foe: ['hp, speed, touch, bytes', 'look', 'color', 'flies', 'heavy', 'move', 'waves', 'step(game, foe, dt)', 'dies(game, foe)'],
-  boost: ['price, max', 'like', 'buy(game, count)'],
+  boost: ['price, max', 'tier', 'picture', 'like', 'buy(game, count)'],
   see: ['game.wave', 'game.time, game.left', 'game.kills, game.bytes', 'game.field', 'game.player', 'game.run', 'game.foes(range, from)', 'game.clear(a, b)', 'game.has(id)'],
   luck: ['game.random()', 'game.between(low, high)', 'game.pick(list)'],
   act: ['game.shoot({ angle, dmg, … })', 'game.damage(foe, dmg, push)', 'game.blast(x, y, range, dmg)', 'game.spawn(kind, at, now)', 'game.bullet({ x, y, angle, speed, dmg })', 'game.hurtPlayer(dmg)', 'game.heal(hp)', 'game.drop(x, y, bytes)', 'game.after(secs, fn)'],

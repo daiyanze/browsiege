@@ -59,7 +59,7 @@
 `tide.html` 不用装插件，打开就能玩。手机用竖屏关卡 `tide-field.html`，电脑用宽屏关卡 `tide-wide.html`（`<html data-keys>`，W A S D 走位），放进至少 520×860 或 1100×680 的窗口再缩小显示。
 
 - `site/play/tide.js` 是游戏，由私有的游戏仓库用 `node build.mjs --web` 生成（`dist-web/game.js`），只放压缩后的文件，不放源码和 source map。
-- 关卡的摆法和其他弹窗潮关一样，单位是窗口宽度的 1% 和操作区以上高度的 1%。`<html data-hall>` 写游戏里“返回列表”去的地址。
+- 关卡的摆法和其他弹窗潮关一样，单位是窗口宽度的 1% 和顶部信息栏（`--bar`，60 像素）以下高度的 1%。`tide-field.html` 和游戏仓库的 `web/levels/sale-touch.html` 相同，只换了标题、`data-hall` 和路径，游戏改了界面这里要一起改。`<html data-hall>` 写游戏里“返回列表”去的地址。
 - `site/play/phone-<语言>.webp` 是手机截图，780×1328，现在没有页面在用。
 
 ## 撤离 404
