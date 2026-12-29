@@ -34,18 +34,22 @@ final class GamesTest: XCTestCase {
   override func setUp() {
     continueAfterFailure = true
     XCUIDevice.shared.system.open(URL(string: "http://localhost:8099/en/packs.html")!)
-    sleep(8)
+    sleep(6)
     if app.buttons["Close"].firstMatch.waitForExistence(timeout: 5) { app.buttons["Close"].firstMatch.tap() }
   }
 
-  func testGames() {
-    play("brawl", "Fight", .landscapeLeft)
-    play("combo", "Play", .portrait)
-    play("hoops", "Play", .landscapeLeft)
-    play("closeall", "Go", .landscapeLeft)
-    play("football", "Kick off", .landscapeLeft)
-    play("run", "Go", .landscapeLeft)
-    play("escape", "Start running", .portrait)
-    play("busyline", "First person 3D", .landscapeLeft)
+  /// Leaves the next test an upright phone.
+  override func tearDown() {
+    app.terminate()
+    XCUIDevice.shared.orientation = .portrait
   }
+
+  func testBrawl() { play("brawl", "Fight", .landscapeLeft) }
+  func testCombo() { play("combo", "Play", .portrait) }
+  func testHoops() { play("hoops", "Play", .landscapeLeft) }
+  func testCloseAll() { play("closeall", "Go", .landscapeLeft) }
+  func testFootball() { play("football", "Kick off", .landscapeLeft) }
+  func testRun() { play("run", "Go", .landscapeLeft) }
+  func testEscape() { play("escape", "Start running", .portrait) }
+  func testBusyLine() { play("busyline", "First person 3D", .landscapeLeft) }
 }

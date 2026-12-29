@@ -32,6 +32,15 @@ jobs:
           xcodebuild test -project Check.xcodeproj -scheme Check -destination "id=$DEV" -resultBundlePath /tmp/r.xcresult CODE_SIGNING_ALLOWED=NO > /tmp/out/log.txt 2>&1 && ok=1 || ok=0
           grep -E 'NOTE|error:|passed|failed' /tmp/out/log.txt | head -150
           xcrun xcresulttool export attachments --path /tmp/r.xcresult --output-path /tmp/out/shots
+          # Small copies in the log, for whoever cannot download the pictures.
+          python3 - <<'PY'
+          import base64, json, subprocess
+          for t in json.load(open('/tmp/out/shots/manifest.json')):
+              for a in t['attachments']:
+                  if not a['exportedFileName'].endswith(('.png', '.jpeg', '.heic')): continue
+                  subprocess.run(['sips', '-Z', '520', '-s', 'format', 'jpeg', '-s', 'formatOptions', '45', '/tmp/out/shots/' + a['exportedFileName'], '--out', '/tmp/small.jpg'], capture_output=True)
+                  print('PICTURE', a['suggestedHumanReadableName'].replace(' ', '-'), base64.b64encode(open('/tmp/small.jpg', 'rb').read()).decode())
+          PY
           [ $ok = 1 ]
       - uses: actions/upload-artifact@v4
         if: always()
