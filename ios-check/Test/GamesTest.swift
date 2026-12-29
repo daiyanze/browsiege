@@ -46,7 +46,16 @@ final class GamesTest: XCTestCase {
     XCTAssertFalse(button.exists && button.isHittable, "\(id): the start button does nothing")
     app.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.7))
       .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.32, dy: 0.7)), withVelocity: .slow, thenHoldForDuration: 2)
-    XCTAssertNotEqual(begun, shot("\(id)-2-walked"), "\(id): the picture stands still")
+    // The simulator sometimes stops painting any page for a while, also pages that only have text: FRAMES in the log says 0 then.
+    // A game that really stands still is still the same after a minute.
+    var walked = shot("\(id)-2-walked")
+    let until = Date().addingTimeInterval(60)
+    while walked == begun && Date() < until {
+      print("NOTE \(id): nothing has moved yet")
+      sleep(5)
+      walked = shot("\(id)-2-walked-late")
+    }
+    XCTAssertNotEqual(begun, walked, "\(id): the picture stands still")
   }
 
   /// A new Safari shows tips over the page. One of them covers the start button of the first game and takes its taps.
