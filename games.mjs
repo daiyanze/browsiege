@@ -18,6 +18,7 @@ export const PLAY = [
   { id: 'football', href: 'football.html', name: 'gFootball', line: 'gFootballLine', where: 'gBoth', art: 'play/football', film: true, paint: ['#1d6b34', '#fff'] },
   { id: 'busyline', href: 'busyline.html', name: 'gBusyline', line: 'gBusylineLine', where: 'gBoth', art: 'play/busyline', film: true, paint: ['#7a3d12', '#fff'] },
   { id: 'run', href: 'run.html', name: 'gRun', line: 'gRunLine', where: 'gBoth', art: 'play/run', film: true, paint: ['#8a2f5d', '#fff'] },
+  { id: 'climb', href: 'climb.html', name: 'gClimb', line: 'gClimbLine', where: 'gBoth', art: 'play/climb', film: true, paint: ['#1c5f8a', '#fff'] },
   { id: 'unpack', href: 'unpack.html', name: 'gUnpack', line: 'gUnpackLine', where: 'gPc', art: 'play/unpack', film: true, paint: ['#2d4a57', '#fff'] },
 ];
 
