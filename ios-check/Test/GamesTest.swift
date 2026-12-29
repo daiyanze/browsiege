@@ -45,10 +45,11 @@ final class GamesTest: XCTestCase {
   /// Only on an upright phone: on its side Safari has tabs, and there "Close" closes the page itself.
   func clearTips(_ way: UIDeviceOrientation) {
     guard way == .portrait else { return }
+    // The tip can leave by itself at any moment. A snapshot then throws, where a tap would fail the test.
     let close = app.buttons["Close"].firstMatch
-    guard close.exists else { return }
+    guard close.exists, let at = try? close.snapshot().frame else { return }
     print("NOTE closing a tip of Safari")
-    close.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+    app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: at.midX, dy: at.midY)).tap()
     sleep(2)
   }
 
@@ -58,9 +59,7 @@ final class GamesTest: XCTestCase {
     sleep(6)
     // The first page of a new simulator can take most of a minute.
     _ = app.webViews.links.firstMatch.waitForExistence(timeout: 90)
-    // Safari's own banner. It can leave by itself between the look and the tap, so tap the place, not the button.
-    let close = app.buttons["Close"].firstMatch
-    if close.exists { close.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+    clearTips(.portrait)
   }
 
   /// Leaves the next test an upright phone.
