@@ -64,7 +64,7 @@
 
 ## 撤离 404
 
-`escape.html` 是丧尸撤离游戏，不用装插件，手机和电脑都能玩。
+`escape.html` 是丧尸撤离游戏，不用装插件，手机和电脑都能玩，开局可选俯视、3D 背后或 3D 第一人称。3D 用显卡画，脚本里含 three.js，约 850 KB。
 
 - `site/play/escape.js` 由私有的游戏仓库用 `node build.mjs --escape` 生成（`dist-escape/escape.js`），只放压缩后的文件。五种语言的文字都在里面，按 `<html lang>` 选。
 - `templates/escape.html` 和游戏仓库的 `web/escape.html` 相同，只换了 `<head>` 里的标题和说明、`data-hall` 和脚本地址。游戏改了页面结构或样式，这里要一起改。
