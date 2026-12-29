@@ -37,6 +37,9 @@ final class TapTest: XCTestCase {
 
   func start(_ page: String, _ name: String) {
     open(page)
+    // While the page loads, Safari shows a button to stop. A tap in that time can get lost.
+    print("NOTE \(name) has loaded: \(app.buttons["ReloadButton"].firstMatch.waitForExistence(timeout: 60))")
+    sleep(2)
     let first = look(name + "-0")
     XCTAssertLessThan(changed(first, look(name + "-same")), 8, "the screen changes by itself")
     tap(0.433, 0.295) // a hero

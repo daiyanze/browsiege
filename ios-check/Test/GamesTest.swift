@@ -60,7 +60,15 @@ final class GamesTest: XCTestCase {
     // The first page of a new simulator can take most of a minute.
     _ = app.webViews.links.firstMatch.waitForExistence(timeout: 90)
     clearTips(.portrait)
+    // The first game in a new simulator takes minutes to open, whichever it is. It gets that time here, so
+    // that the first test finds the same Safari as the others. Each test still has to pass by itself.
+    guard !GamesTest.warm else { return }
+    GamesTest.warm = true
+    XCUIDevice.shared.system.open(URL(string: "http://localhost:8099/en/climb.html")!)
+    print("NOTE warm after the first game: \(app.webViews.buttons.firstMatch.waitForExistence(timeout: 240))")
+    sleep(10)
   }
+  static var warm = false
 
   /// Leaves the next test an upright phone.
   override func tearDown() {
@@ -79,4 +87,5 @@ final class GamesTest: XCTestCase {
   func testBackToTop() { play("climb", "Start race", .portrait) }
   func testHiddenPartners() { play("partners", "Deal", .portrait) }
   func testBusyLine() { play("busyline", "First person 3D", .landscapeLeft) }
+  func testZipBomb() { play("unpack", "First person 3D", .landscapeLeft) }
 }
