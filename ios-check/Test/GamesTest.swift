@@ -57,6 +57,7 @@ final class GamesTest: XCTestCase {
 
   func testBrawl() { play("brawl", "Fight", .landscapeLeft) }
   func testCombo() { play("combo", "Play", .portrait) }
+  func testLegion() { play("legion", "Play", .portrait) }
   func testHoops() { play("hoops", "Play", .landscapeLeft) }
   func testCloseAll() { play("closeall", "Go", .landscapeLeft) }
   func testFootball() { play("football", "Kick off", .landscapeLeft) }
