@@ -49,7 +49,7 @@ final class GamesTest: XCTestCase {
   func testHoops() { play("hoops", "Play", .landscapeLeft) }
   func testCloseAll() { play("closeall", "Go", .landscapeLeft) }
   func testFootball() { play("football", "Kick off", .landscapeLeft) }
-  func testRun() { play("run", "Go", .landscapeLeft) }
+  func testScrollToEnd() { play("run", "Go", .landscapeLeft) }
   func testEscape() { play("escape", "Start running", .portrait) }
   func testBusyLine() { play("busyline", "First person 3D", .landscapeLeft) }
 }
