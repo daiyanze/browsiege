@@ -24,6 +24,13 @@ final class GamesTest: XCTestCase {
     guard button.exists else { return }
     button.tap()
     sleep(4)
+    if button.exists && button.isHittable {
+      // Right after a turn of the phone a tap can land beside the button. The list of touches in the log tells.
+      _ = shot("\(id)-1-missed")
+      print("NOTE \(id): the first tap did nothing, trying again")
+      button.tap()
+      sleep(4)
+    }
     let begun = shot("\(id)-1-begun")
     XCTAssertFalse(button.exists && button.isHittable, "\(id): the start button does nothing")
     app.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.7))

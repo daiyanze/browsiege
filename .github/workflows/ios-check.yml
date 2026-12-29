@@ -17,9 +17,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Serve this copy of the site
-        # This copy tells its server about every error on a page and how many frames it drew, see "Errors" below.
+        # This copy tells its server about every error and touch on a page and how many frames it drew, see "Errors" below.
         run: |
-          sed -i '' 's#<head>#<head><script>onerror=(m,s,l,c,e)=>{fetch("/ERR?"+encodeURIComponent(location.pathname+" "+m+" "+(e\&\&e.stack||"").slice(0,400)))};onunhandledrejection=e=>onerror(e.reason,"",0,0,e.reason);(()=>{let n=0;const f=()=>{n++;requestAnimationFrame(f)};f();setInterval(()=>{fetch("/FRAMES?"+location.pathname+"="+n);n=0},2000)})()</script>#' site/en/*.html
+          sed -i '' 's#<head>#<head><script>onerror=(m,s,l,c,e)=>{fetch("/ERR?"+encodeURIComponent(location.pathname+" "+m+" "+(e\&\&e.stack||"").slice(0,400)))};onunhandledrejection=e=>onerror(e.reason,"",0,0,e.reason);(()=>{let n=0;const f=()=>{n++;requestAnimationFrame(f)};f();setInterval(()=>{fetch("/FRAMES?"+location.pathname+"="+n);n=0},2000)})();addEventListener("touchstart",e=>{const t=e.touches[0];fetch("/TOUCH?"+location.pathname+"="+Math.round(t.clientX)+","+Math.round(t.clientY)+"-of-"+innerWidth+","+innerHeight+"-"+(e.target.id||e.target.tagName))},{capture:true,passive:true})</script>#' site/en/*.html
           (cd site && nohup python3 -m http.server 8099 >/tmp/http.log 2>&1 &)
       - run: |
           brew install xcodegen >/dev/null 2>&1
@@ -34,7 +34,7 @@ jobs:
           mkdir -p /tmp/out
           xcodebuild test -project Check.xcodeproj -scheme Check -destination "id=$DEV" -resultBundlePath /tmp/r.xcresult CODE_SIGNING_ALLOWED=NO > /tmp/out/log.txt 2>&1 && ok=1 || ok=0
           grep -E 'NOTE|error:|passed|failed' /tmp/out/log.txt | head -150
-          echo Errors; grep -oE 'GET /(ERR|FRAMES)[^ ]*' /tmp/http.log | uniq -c | awk '!/ERR/ || seen[$0]++ < 3' | head -300
+          echo Errors; grep -oE 'GET /(ERR|FRAMES|TOUCH)[^ ]*' /tmp/http.log | uniq -c | awk '!/ERR/ || seen[$0]++ < 3' | head -300
           xcrun xcresulttool export attachments --path /tmp/r.xcresult --output-path /tmp/out/shots
           # Small copies in the log, for whoever cannot download the pictures.
           python3 - <<'PY'
