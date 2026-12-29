@@ -14,6 +14,17 @@ final class GamesTest: XCTestCase {
     return s.pngRepresentation
   }
 
+  /// Safari explains its menu once, in a banner over the lower half of the page, where the start buttons are.
+  /// It comes when it likes, also after the first page, and it can leave by itself between the look and the tap,
+  /// so tap the place, not the button.
+  func closeBanner() {
+    let close = app.buttons["Close"].firstMatch
+    guard close.exists else { return }
+    print("NOTE closing the banner of Safari")
+    close.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+    _ = close.waitForNonExistence(timeout: 5)
+  }
+
   func play(_ id: String, _ start: String, _ way: UIDeviceOrientation) {
     XCUIDevice.shared.orientation = way
     XCUIDevice.shared.system.open(URL(string: "http://localhost:8099/en/\(id).html")!)
@@ -22,12 +33,14 @@ final class GamesTest: XCTestCase {
     let button = app.webViews.buttons[start].firstMatch
     XCTAssertTrue(button.waitForExistence(timeout: 45), "\(id): no start button")
     guard button.exists else { return }
+    closeBanner()
     button.tap()
     sleep(4)
     if button.exists && button.isHittable {
       // Right after a turn of the phone a tap can land beside the button. The list of touches in the log tells.
       _ = shot("\(id)-1-missed")
       print("NOTE \(id): the first tap did nothing, trying again")
+      closeBanner()
       button.tap()
       sleep(4)
     }
@@ -44,9 +57,7 @@ final class GamesTest: XCTestCase {
     sleep(6)
     // The first page of a new simulator can take most of a minute.
     _ = app.webViews.links.firstMatch.waitForExistence(timeout: 90)
-    // Safari's own banner. It can leave by itself between the look and the tap, so tap the place, not the button.
-    let close = app.buttons["Close"].firstMatch
-    if close.exists { close.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+    closeBanner()
   }
 
   /// Leaves the next test an upright phone.
