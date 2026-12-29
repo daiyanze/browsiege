@@ -19,7 +19,7 @@ final class GamesTest: XCTestCase {
     XCUIDevice.shared.system.open(URL(string: "http://localhost:8099/en/\(id).html")!)
     sleep(7)
     _ = shot("\(id)-0-open")
-    clearTips()
+    clearTips(way)
     let button = app.webViews.buttons[start].firstMatch
     XCTAssertTrue(button.waitForExistence(timeout: 45), "\(id): no start button")
     guard button.exists else { return }
@@ -30,7 +30,7 @@ final class GamesTest: XCTestCase {
       _ = shot("\(id)-1-missed")
       print("NOTE \(id): the first tap did nothing, trying again")
       print("NOTE \(id): buttons on the screen: \(app.buttons.allElementsBoundByIndex.map { $0.label })")
-      clearTips()
+      clearTips(way)
       button.tap()
       sleep(4)
     }
@@ -42,7 +42,9 @@ final class GamesTest: XCTestCase {
   }
 
   /// A new Safari shows tips over the page. One of them covers the start button of the first game and takes its taps.
-  func clearTips() {
+  /// Only on an upright phone: on its side Safari has tabs, and there "Close" closes the page itself.
+  func clearTips(_ way: UIDeviceOrientation) {
+    guard way == .portrait else { return }
     let close = app.buttons["Close"].firstMatch
     guard close.exists else { return }
     print("NOTE closing a tip of Safari")
