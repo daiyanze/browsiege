@@ -14,12 +14,20 @@ final class GamesTest: XCTestCase {
     return s.pngRepresentation
   }
 
-  func play(_ id: String, _ start: String, _ way: UIDeviceOrientation) {
+  /// `first`: how the button begins that leads to the one that starts, if there is a page before it.
+  func play(_ id: String, _ start: String, _ way: UIDeviceOrientation, first: String? = nil) {
     XCUIDevice.shared.orientation = way
     XCUIDevice.shared.system.open(URL(string: "http://localhost:8099/en/\(id).html")!)
     sleep(7)
     _ = shot("\(id)-0-open")
     clearTips(way)
+    if let first {
+      let tile = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", first)).firstMatch
+      XCTAssertTrue(tile.waitForExistence(timeout: 45), "\(id): no \(first)")
+      guard tile.exists else { return }
+      tile.tap()
+      sleep(2)
+    }
     let button = app.webViews.buttons[start].firstMatch
     XCTAssertTrue(button.waitForExistence(timeout: 45), "\(id): no start button")
     guard button.exists else { return }
@@ -87,6 +95,13 @@ final class GamesTest: XCTestCase {
   func testBackToTop() { play("climb", "Start race", .portrait) }
   func testHiddenPartners() { play("partners", "Deal", .portrait) }
   func testEmptyTrash() { play("pool", "Break", .portrait) }
+  func testBlankTabs() {
+    play("patience", "Start", .portrait, first: "Klondike")
+    // The first press shows a move, the second makes it.
+    for _ in 0..<2 { app.webViews.buttons["Hint"].firstMatch.tap(); sleep(3) }
+    XCTAssertTrue(app.webViews.staticTexts["1 move"].firstMatch.exists, "patience: a hint does not move a card")
+    _ = shot("patience-3-moved")
+  }
   func testBusyLine() { play("busyline", "First person 3D", .landscapeLeft) }
   func testZipBomb() { play("unpack", "First person 3D", .landscapeLeft) }
 }
