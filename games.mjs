@@ -20,7 +20,7 @@ export const PLAY = [
   { id: 'run', href: 'run.html', name: 'gRun', line: 'gRunLine', where: 'gBoth', art: 'play/run', film: true, paint: ['#8a2f5d', '#fff'] },
   { id: 'climb', href: 'climb.html', name: 'gClimb', line: 'gClimbLine', where: 'gBoth', art: 'play/climb', film: true, paint: ['#1c5f8a', '#fff'] },
   { id: 'partners', href: 'partners.html', name: 'gPartners', line: 'gPartnersLine', where: 'gBoth', art: 'play/partners', film: true, paint: ['#5a2a86', '#fff'] },
-  { id: 'unpack', href: 'unpack.html', name: 'gUnpack', line: 'gUnpackLine', where: 'gPc', art: 'play/unpack', film: true, paint: ['#2d4a57', '#fff'] },
+  { id: 'unpack', href: 'unpack.html', name: 'gUnpack', line: 'gUnpackLine', where: 'gBoth', art: 'play/unpack', film: true, paint: ['#2d4a57', '#fff'] },
 ];
 
 // Needs the extension. Its card opens a panel with the steps. start: key of the last step.
