@@ -1,0 +1,51 @@
+import XCTest
+
+/// Opens every game that starts with one click, presses its start button and drags a thumb,
+/// all with touches from the system. The start button has to go away. The pictures show the rest.
+final class GamesTest: XCTestCase {
+  let app = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+
+  func shot(_ name: String) -> Data {
+    let s = XCUIScreen.main.screenshot()
+    let a = XCTAttachment(screenshot: s)
+    a.name = name
+    a.lifetime = .keepAlways
+    add(a)
+    return s.pngRepresentation
+  }
+
+  func play(_ id: String, _ start: String, _ way: UIDeviceOrientation) {
+    XCUIDevice.shared.orientation = way
+    XCUIDevice.shared.system.open(URL(string: "http://localhost:8099/en/\(id).html")!)
+    sleep(7)
+    _ = shot("\(id)-0-open")
+    let button = app.webViews.buttons[start].firstMatch
+    XCTAssertTrue(button.waitForExistence(timeout: 15), "\(id): no start button")
+    guard button.exists else { return }
+    button.tap()
+    sleep(4)
+    let begun = shot("\(id)-1-begun")
+    XCTAssertFalse(button.exists && button.isHittable, "\(id): the start button does nothing")
+    app.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.7))
+      .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.32, dy: 0.7)), withVelocity: .slow, thenHoldForDuration: 2)
+    XCTAssertNotEqual(begun, shot("\(id)-2-walked"), "\(id): the picture stands still")
+  }
+
+  override func setUp() {
+    continueAfterFailure = true
+    XCUIDevice.shared.system.open(URL(string: "http://localhost:8099/en/packs.html")!)
+    sleep(8)
+    if app.buttons["Close"].firstMatch.waitForExistence(timeout: 5) { app.buttons["Close"].firstMatch.tap() }
+  }
+
+  func testGames() {
+    play("brawl", "Fight", .landscapeLeft)
+    play("combo", "Play", .portrait)
+    play("hoops", "Play", .landscapeLeft)
+    play("closeall", "Go", .landscapeLeft)
+    play("football", "Kick off", .landscapeLeft)
+    play("run", "Go", .landscapeLeft)
+    play("escape", "Start running", .portrait)
+    play("busyline", "First person 3D", .landscapeLeft)
+  }
+}

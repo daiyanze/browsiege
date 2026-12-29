@@ -19,7 +19,7 @@ header .logo{display:flex;align-items:center;gap:10px;font:900 20px/1 Site,sans-
 .drop summary::-webkit-details-marker{display:none}
 .drop summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 .drop[open] summary::after{transform:translateY(2px) rotate(225deg)}
-.drop>div{position:absolute;left:-18px;top:100%;min-width:180px;background:var(--page);border:2px solid var(--ink)}
+.drop>div{position:absolute;left:-18px;top:100%;min-width:180px;max-height:calc(100dvh - 90px);overflow-y:auto;background:var(--page);border:2px solid var(--ink)}
 .drop a{display:block;padding:9px 16px;white-space:nowrap}
 .drop a:hover{background:var(--ink);color:var(--page);text-decoration:none}
 /* A game that starts right away, with nothing to install. */

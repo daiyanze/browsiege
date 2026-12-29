@@ -3,7 +3,7 @@ name: iPhone check
 on:
   push:
     branches: ['claude/**']
-    paths: ['ios-check/**', '.github/workflows/ios-check.yml', 'templates/tide*.html', 'templates/mod.html', 'site/play/tide.js', 'site/play/arcade.js']
+    paths: ['ios-check/**', '.github/workflows/ios-check.yml', 'templates/**', 'site/play/*.js']
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,7 +13,7 @@ concurrency:
 jobs:
   safari:
     runs-on: macos-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Serve this copy of the site
