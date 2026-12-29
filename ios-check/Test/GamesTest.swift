@@ -1,0 +1,66 @@
+import XCTest
+
+/// Opens every game that starts with one click, presses its start button and drags a thumb,
+/// all with touches from the system. The start button has to go away. The pictures show the rest.
+final class GamesTest: XCTestCase {
+  let app = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+
+  func shot(_ name: String) -> Data {
+    let s = XCUIScreen.main.screenshot()
+    let a = XCTAttachment(screenshot: s)
+    a.name = name
+    a.lifetime = .keepAlways
+    add(a)
+    return s.pngRepresentation
+  }
+
+  func play(_ id: String, _ start: String, _ way: UIDeviceOrientation) {
+    XCUIDevice.shared.orientation = way
+    XCUIDevice.shared.system.open(URL(string: "http://localhost:8099/en/\(id).html")!)
+    sleep(7)
+    _ = shot("\(id)-0-open")
+    let button = app.webViews.buttons[start].firstMatch
+    XCTAssertTrue(button.waitForExistence(timeout: 45), "\(id): no start button")
+    guard button.exists else { return }
+    button.tap()
+    sleep(4)
+    if button.exists && button.isHittable {
+      // Right after a turn of the phone a tap can land beside the button. The list of touches in the log tells.
+      _ = shot("\(id)-1-missed")
+      print("NOTE \(id): the first tap did nothing, trying again")
+      button.tap()
+      sleep(4)
+    }
+    let begun = shot("\(id)-1-begun")
+    XCTAssertFalse(button.exists && button.isHittable, "\(id): the start button does nothing")
+    app.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.7))
+      .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.32, dy: 0.7)), withVelocity: .slow, thenHoldForDuration: 2)
+    XCTAssertNotEqual(begun, shot("\(id)-2-walked"), "\(id): the picture stands still")
+  }
+
+  override func setUp() {
+    continueAfterFailure = true
+    XCUIDevice.shared.system.open(URL(string: "http://localhost:8099/en/packs.html")!)
+    sleep(6)
+    // The first page of a new simulator can take most of a minute.
+    _ = app.webViews.links.firstMatch.waitForExistence(timeout: 90)
+    // Safari's own banner. It can leave by itself between the look and the tap, so tap the place, not the button.
+    let close = app.buttons["Close"].firstMatch
+    if close.exists { close.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+  }
+
+  /// Leaves the next test an upright phone.
+  override func tearDown() {
+    app.terminate()
+    XCUIDevice.shared.orientation = .portrait
+  }
+
+  func testBrawl() { play("brawl", "Fight", .landscapeLeft) }
+  func testCombo() { play("combo", "Play", .portrait) }
+  func testHoops() { play("hoops", "Play", .landscapeLeft) }
+  func testCloseAll() { play("closeall", "Go", .landscapeLeft) }
+  func testFootball() { play("football", "Kick off", .landscapeLeft) }
+  func testScrollToEnd() { play("run", "Go", .landscapeLeft) }
+  func testEscape() { play("escape", "Start running", .portrait) }
+  func testBusyLine() { play("busyline", "First person 3D", .landscapeLeft) }
+}

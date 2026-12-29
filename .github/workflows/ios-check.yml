@@ -3,7 +3,7 @@ name: iPhone check
 on:
   push:
     branches: ['claude/**']
-    paths: ['ios-check/**', '.github/workflows/ios-check.yml', 'templates/tide*.html', 'templates/mod.html', 'site/play/tide.js', 'site/play/arcade.js']
+    paths: ['ios-check/**', '.github/workflows/ios-check.yml', 'templates/**', 'site/play/*.js']
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,11 +13,14 @@ concurrency:
 jobs:
   safari:
     runs-on: macos-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Serve this copy of the site
-        run: (cd site && nohup python3 -m http.server 8099 >/tmp/http.log 2>&1 &)
+        # This copy tells its server about every error and touch on a page and how many frames it drew, see "Errors" below.
+        run: |
+          sed -i '' 's#<head>#<head><script>onerror=(m,s,l,c,e)=>{fetch("/ERR?"+encodeURIComponent(location.pathname+" "+m+" "+(e\&\&e.stack||"").slice(0,400)))};onunhandledrejection=e=>onerror(e.reason,"",0,0,e.reason);(()=>{let n=0;const f=()=>{n++;requestAnimationFrame(f)};f();setInterval(()=>{fetch("/FRAMES?"+location.pathname+"="+n);n=0},2000)})();addEventListener("touchstart",e=>{const t=e.touches[0];fetch("/TOUCH?"+location.pathname+"="+Math.round(t.clientX)+","+Math.round(t.clientY)+"-of-"+innerWidth+","+innerHeight+"-"+(e.target.id||e.target.tagName))},{capture:true,passive:true})</script>#' site/en/*.html
+          (cd site && nohup python3 -m http.server 8099 >/tmp/http.log 2>&1 &)
       - run: |
           brew install xcodegen >/dev/null 2>&1
           xcodebuild -version
@@ -31,7 +34,17 @@ jobs:
           mkdir -p /tmp/out
           xcodebuild test -project Check.xcodeproj -scheme Check -destination "id=$DEV" -resultBundlePath /tmp/r.xcresult CODE_SIGNING_ALLOWED=NO > /tmp/out/log.txt 2>&1 && ok=1 || ok=0
           grep -E 'NOTE|error:|passed|failed' /tmp/out/log.txt | head -150
+          echo Errors; grep -oE 'GET /(ERR|FRAMES|TOUCH)[^ ]*' /tmp/http.log | uniq -c | awk '!/ERR/ || seen[$0]++ < 3' | head -300
           xcrun xcresulttool export attachments --path /tmp/r.xcresult --output-path /tmp/out/shots
+          # Small copies in the log, for whoever cannot download the pictures.
+          python3 - <<'PY'
+          import base64, json, subprocess
+          for t in json.load(open('/tmp/out/shots/manifest.json')):
+              for a in t['attachments']:
+                  if not a['exportedFileName'].endswith(('.png', '.jpeg', '.heic')): continue
+                  subprocess.run(['sips', '-Z', '520', '-s', 'format', 'jpeg', '-s', 'formatOptions', '45', '/tmp/out/shots/' + a['exportedFileName'], '--out', '/tmp/small.jpg'], capture_output=True)
+                  print('PICTURE', a['suggestedHumanReadableName'].replace(' ', '-'), base64.b64encode(open('/tmp/small.jpg', 'rb').read()).decode())
+          PY
           [ $ok = 1 ]
       - uses: actions/upload-artifact@v4
         if: always()
