@@ -94,6 +94,7 @@ final class GamesTest: XCTestCase {
   func testEscape() { play("escape", "Start running", .portrait) }
   func testBackToTop() { play("climb", "Start race", .portrait) }
   func testHiddenPartners() { play("partners", "Deal", .portrait) }
+  func testEmptyTrash() { play("pool", "Break", .portrait) }
   func testBlankTabs() {
     play("patience", "Start", .portrait, first: "Klondike")
     // The first press shows a move, the second makes it.
