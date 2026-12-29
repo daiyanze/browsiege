@@ -20,7 +20,7 @@ final class GamesTest: XCTestCase {
     sleep(7)
     _ = shot("\(id)-0-open")
     let button = app.webViews.buttons[start].firstMatch
-    XCTAssertTrue(button.waitForExistence(timeout: 15), "\(id): no start button")
+    XCTAssertTrue(button.waitForExistence(timeout: 45), "\(id): no start button")
     guard button.exists else { return }
     button.tap()
     sleep(4)
@@ -42,7 +42,11 @@ final class GamesTest: XCTestCase {
     continueAfterFailure = true
     XCUIDevice.shared.system.open(URL(string: "http://localhost:8099/en/packs.html")!)
     sleep(6)
-    if app.buttons["Close"].firstMatch.waitForExistence(timeout: 5) { app.buttons["Close"].firstMatch.tap() }
+    // The first page of a new simulator can take most of a minute.
+    _ = app.webViews.links.firstMatch.waitForExistence(timeout: 90)
+    // Safari's own banner. It can leave by itself between the look and the tap, so tap the place, not the button.
+    let close = app.buttons["Close"].firstMatch
+    if close.exists { close.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
   }
 
   /// Leaves the next test an upright phone.
