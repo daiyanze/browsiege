@@ -19,6 +19,7 @@ final class GamesTest: XCTestCase {
     XCUIDevice.shared.system.open(URL(string: "http://localhost:8099/en/\(id).html")!)
     sleep(7)
     _ = shot("\(id)-0-open")
+    clearTips(way)
     let button = app.webViews.buttons[start].firstMatch
     XCTAssertTrue(button.waitForExistence(timeout: 45), "\(id): no start button")
     guard button.exists else { return }
@@ -28,6 +29,8 @@ final class GamesTest: XCTestCase {
       // Right after a turn of the phone a tap can land beside the button. The list of touches in the log tells.
       _ = shot("\(id)-1-missed")
       print("NOTE \(id): the first tap did nothing, trying again")
+      print("NOTE \(id): buttons on the screen: \(app.buttons.allElementsBoundByIndex.map { $0.label })")
+      clearTips(way)
       button.tap()
       sleep(4)
     }
@@ -38,15 +41,25 @@ final class GamesTest: XCTestCase {
     XCTAssertNotEqual(begun, shot("\(id)-2-walked"), "\(id): the picture stands still")
   }
 
+  /// A new Safari shows tips over the page. One of them covers the start button of the first game and takes its taps.
+  /// Only on an upright phone: on its side Safari has tabs, and there "Close" closes the page itself.
+  func clearTips(_ way: UIDeviceOrientation) {
+    guard way == .portrait else { return }
+    // The tip can leave by itself at any moment. A snapshot then throws, where a tap would fail the test.
+    let close = app.buttons["Close"].firstMatch
+    guard close.exists, let at = try? close.snapshot().frame else { return }
+    print("NOTE closing a tip of Safari")
+    app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: at.midX, dy: at.midY)).tap()
+    sleep(2)
+  }
+
   override func setUp() {
     continueAfterFailure = true
     XCUIDevice.shared.system.open(URL(string: "http://localhost:8099/en/packs.html")!)
     sleep(6)
     // The first page of a new simulator can take most of a minute.
     _ = app.webViews.links.firstMatch.waitForExistence(timeout: 90)
-    // Safari's own banner. It can leave by itself between the look and the tap, so tap the place, not the button.
-    let close = app.buttons["Close"].firstMatch
-    if close.exists { close.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+    clearTips(.portrait)
   }
 
   /// Leaves the next test an upright phone.
