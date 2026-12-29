@@ -19,6 +19,7 @@ final class GamesTest: XCTestCase {
     XCUIDevice.shared.system.open(URL(string: "http://localhost:8099/en/\(id).html")!)
     sleep(7)
     _ = shot("\(id)-0-open")
+    clearTips()
     let button = app.webViews.buttons[start].firstMatch
     XCTAssertTrue(button.waitForExistence(timeout: 45), "\(id): no start button")
     guard button.exists else { return }
@@ -28,6 +29,8 @@ final class GamesTest: XCTestCase {
       // Right after a turn of the phone a tap can land beside the button. The list of touches in the log tells.
       _ = shot("\(id)-1-missed")
       print("NOTE \(id): the first tap did nothing, trying again")
+      print("NOTE \(id): buttons on the screen: \(app.buttons.allElementsBoundByIndex.map { $0.label })")
+      clearTips()
       button.tap()
       sleep(4)
     }
@@ -36,6 +39,15 @@ final class GamesTest: XCTestCase {
     app.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.7))
       .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.32, dy: 0.7)), withVelocity: .slow, thenHoldForDuration: 2)
     XCTAssertNotEqual(begun, shot("\(id)-2-walked"), "\(id): the picture stands still")
+  }
+
+  /// A new Safari shows tips over the page. One of them covers the start button of the first game and takes its taps.
+  func clearTips() {
+    let close = app.buttons["Close"].firstMatch
+    guard close.exists else { return }
+    print("NOTE closing a tip of Safari")
+    close.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+    sleep(2)
   }
 
   override func setUp() {
