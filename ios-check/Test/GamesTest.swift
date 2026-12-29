@@ -86,6 +86,7 @@ final class GamesTest: XCTestCase {
   func testEscape() { play("escape", "Start running", .portrait) }
   func testBackToTop() { play("climb", "Start race", .portrait) }
   func testHiddenPartners() { play("partners", "Deal", .portrait) }
+  func testEmptyTrash() { play("pool", "Break", .portrait) }
   func testBusyLine() { play("busyline", "First person 3D", .landscapeLeft) }
   func testZipBomb() { play("unpack", "First person 3D", .landscapeLeft) }
 }
