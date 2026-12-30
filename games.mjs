@@ -11,6 +11,7 @@ export const PLAY = [
   { id: 'escape', href: 'escape.html', name: 'gEscape', line: 'gEscapeLine', where: 'gBoth', art: 'play/escape', film: true, paint: ['#5b3a5c', '#fff6e2'] },
   { id: 'siege', href: 'siege.html', name: 'gSiege', line: 'gSiegeLine', where: 'gBoth', art: 'play/siege', film: true, paint: ['#0d6b5e', '#fff'] },
   { id: 'brawl', href: 'brawl.html', name: 'gBrawl', line: 'gBrawlLine', where: 'gBoth', art: 'play/brawl', film: true, paint: ['#b3261e', '#fff'] },
+  { id: 'fighter', href: 'fighter.html', name: 'gFighter', line: 'gFighterLine', where: 'gBoth', art: 'play/fighter', film: true, paint: ['#6b2f8f', '#fff'] },
   { id: 'bubbles', href: 'bubbles.html', name: 'gBubbles', line: 'gBubblesLine', where: 'gBoth', art: 'play/bubbles', film: true, paint: ['#1b4a92', '#fff'] },
   { id: 'combo', href: 'combo.html', name: 'gCombo', line: 'gComboLine', where: 'gBoth', art: 'play/combo', film: true, paint: ['#23356e', '#fff'] },
   { id: 'legion', href: 'legion.html', name: 'gLegion', line: 'gLegionLine', where: 'gBoth', art: 'play/legion', film: true, paint: ['#a3410f', '#fff'] },
