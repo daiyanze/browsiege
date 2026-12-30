@@ -58,24 +58,24 @@
 
 `tide.html` 不用装插件，打开就能玩。手机用竖屏关卡 `tide-field.html`，电脑用宽屏关卡 `tide-wide.html`（`<html data-keys>`，W A S D 走位），放进至少 520×860 或 1100×680 的窗口再缩小显示。外面那层框写了 `allow="autoplay; gamepad"`，少了 `gamepad` 手柄就用不了。
 
-- `site/play/tide.js` 是游戏，由私有的游戏仓库用 `bun build.mjs --web` 生成（`dist-web/game.js`），只放压缩后的文件，不放源码和 source map。
-- 关卡的摆法和其他弹窗潮关一样，单位是窗口宽度的 1% 和顶部信息栏（`--bar`，60 像素）以下高度的 1%。`tide-field.html` 和游戏仓库的 `web/levels/sale-touch.html` 相同，只换了标题、`data-hall` 和路径，游戏改了界面这里要一起改。`<html data-hall>` 写游戏里“返回列表”去的地址。
+- `site/play/tide.js` 是游戏，由私有的游戏仓库用 `bun build.mjs --web` 生成（`dist/arcade/game.js`），只放压缩后的文件，不放源码和 source map。
+- 关卡的摆法和其他弹窗潮关一样，单位是窗口宽度的 1% 和顶部信息栏（`--bar`，60 像素）以下高度的 1%。`tide-field.html` 和游戏仓库的 `games/city/web/levels/sale-touch.html` 相同，只换了标题、`data-hall` 和路径，游戏改了界面这里要一起改。`<html data-hall>` 写游戏里“返回列表”去的地址。
 - `site/play/phone-<语言>.webp` 是手机截图，780×1328，现在没有页面在用。
 
 ## 撤离 404
 
 `escape.html` 是丧尸撤离游戏，不用装插件，手机和电脑都能玩，开局可选俯视、3D 背后或 3D 第一人称。3D 用显卡画，脚本里含 three.js，约 850 KB。
 
-- `site/play/escape.js` 由私有的游戏仓库用 `bun build.mjs --escape` 生成（`dist-escape/escape.js`），只放压缩后的文件。五种语言的文字都在里面，按 `<html lang>` 选。
-- `templates/escape.html` 和游戏仓库的 `web/escape.html` 相同，只换了 `<head>` 里的标题和说明、`data-hall` 和脚本地址。游戏改了页面结构或样式，这里要一起改。
+- `site/play/escape.js` 由私有的游戏仓库用 `bun build.mjs --escape` 生成（`dist/escape/escape.js`），只放压缩后的文件。五种语言的文字都在里面，按 `<html lang>` 选。
+- `templates/escape.html` 和游戏仓库的 `games/escape/page.html` 相同，只换了 `<head>` 里的标题和说明、`data-hall` 和脚本地址。游戏改了页面结构或样式，这里要一起改。
 - 卡片用的 `site/play/escape-<语言>.mp4` 和 `.webp` 由游戏仓库的 `tools/escape/film.mjs` 录制。
 
 ## 守住首页
 
 `siege.html` 是塔防游戏，不用装插件，手机和电脑都能玩。
 
-- `site/play/siege.js` 由私有的游戏仓库用 `bun build.mjs --siege` 生成（`dist-siege/siege.js`），只放压缩后的文件。五种语言的文字都在里面，按 `<html lang>` 选。
-- `templates/siege.html` 和游戏仓库的 `web/siege.html` 相同，只换了 `<head>` 里的标题和说明、`data-hall` 和脚本地址。游戏改了页面结构或样式，这里要一起改。
+- `site/play/siege.js` 由私有的游戏仓库用 `bun build.mjs --siege` 生成（`dist/siege/siege.js`），只放压缩后的文件。五种语言的文字都在里面，按 `<html lang>` 选。
+- `templates/siege.html` 和游戏仓库的 `games/siege/page.html` 相同，只换了 `<head>` 里的标题和说明、`data-hall` 和脚本地址。游戏改了页面结构或样式，这里要一起改。
 - 卡片用的 `site/play/siege-<语言>.mp4` 和 `.webp` 由游戏仓库的 `tools/siege/film.mjs` 录制。
 
 ## 其余十六款游戏
