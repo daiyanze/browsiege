@@ -14,7 +14,7 @@ const swap = (text, from, to) => {
 };
 let page = readFileSync(`${game}/web/${id}.html`, 'utf8');
 page = swap(page, '<html lang="zh-CN">', '<html lang="{{htmlLang}}" data-hall="games.html">');
-page = page.replace(/<meta name="claude:search"[^>]*>\n/, '');
+page = page.replace(/<meta name="claude:search"[^>]*>\n/g, '');
 page = swap(page, page.match(/<title>.*<\/title>/)[0], `<title>{{${key}Title}}</title>
 <meta name="description" content="{{${key}Desc}}">
 <meta property="og:title" content="{{${key}Title}}">
