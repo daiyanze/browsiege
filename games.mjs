@@ -21,6 +21,7 @@ export const PLAY = [
   { id: 'climb', href: 'climb.html', name: 'gClimb', line: 'gClimbLine', where: 'gBoth', art: 'play/climb', film: true, paint: ['#1c5f8a', '#fff'] },
   { id: 'partners', href: 'partners.html', name: 'gPartners', line: 'gPartnersLine', where: 'gBoth', art: 'play/partners', film: true, paint: ['#5a2a86', '#fff'] },
   { id: 'pool', href: 'pool.html', name: 'gPool', line: 'gPoolLine', where: 'gBoth', art: 'play/pool', film: true, paint: ['#7d5200', '#fff'] },
+  { id: 'poker', href: 'poker.html', name: 'gPoker', line: 'gPokerLine', where: 'gBoth', art: 'play/poker', film: true, paint: ['#8a1f3c', '#fff'] },
   { id: 'patience', href: 'patience.html', name: 'gPatience', line: 'gPatienceLine', where: 'gBoth', art: 'play/patience', film: true, paint: ['#0f5c63', '#fff'] },
   { id: 'unpack', href: 'unpack.html', name: 'gUnpack', line: 'gUnpackLine', where: 'gBoth', art: 'play/unpack', film: true, paint: ['#2d4a57', '#fff'] },
 ];
