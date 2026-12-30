@@ -1,6 +1,6 @@
 // Takes a finished game over from the private game repository, ready for the website:
-// node take-game.mjs <id> <folder of the game repository> <folder with the card films and words.json>
-// after `node build.mjs --<id>` there. Then `node build.mjs` here. It can be run again for every update.
+// bun take-game.mjs <id> <folder of the game repository> <folder with the card films and words.json>
+// after `bun build.mjs --<id>` there. Then `bun build.mjs` here. It can be run again for every update.
 import { copyFileSync, cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const [id, game, card] = process.argv.slice(2);

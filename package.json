@@ -1,0 +1,10 @@
+{
+  "name": "browsiege-site",
+  "private": true,
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "build": "bun build.mjs",
+    "take": "bun take-game.mjs",
+    "serve": "bunx serve site"
+  }
+}
