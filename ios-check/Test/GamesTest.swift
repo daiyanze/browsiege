@@ -105,6 +105,7 @@ final class GamesTest: XCTestCase {
   func testHiddenPartners() { play("partners", "Deal", .portrait) }
   func testEmptyTrash() { play("pool", "Break", .portrait) }
   func testSelectAll() { play("poker", "Start", .portrait) }
+  func testSendToAll() { play("bubbles", "Start", .portrait) }
   func testBlankTabs() {
     play("patience", "Start", .portrait, first: "Klondike")
     // The first press shows a move, the second makes it.
