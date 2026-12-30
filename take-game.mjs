@@ -9,10 +9,10 @@ const key = `g${id[0].toUpperCase()}${id.slice(1)}`;
 
 // The page: the game's own, with our head, the language and the way back to the list.
 const swap = (text, from, to) => {
-  if (text.split(from).length !== 2) throw new Error(`web/${id}.html: expected once: ${from}`);
+  if (text.split(from).length !== 2) throw new Error(`games/${id}/page.html: expected once: ${from}`);
   return text.replace(from, () => to);
 };
-let page = readFileSync(`${game}/web/${id}.html`, 'utf8');
+let page = readFileSync(`${game}/games/${id}/page.html`, 'utf8');
 page = swap(page, '<html lang="zh-CN">', '<html lang="{{htmlLang}}" data-hall="games.html">');
 page = page.replace(/<meta name="claude:search"[^>]*>\n/g, '');
 page = swap(page, page.match(/<title>.*<\/title>/)[0], `<title>{{${key}Title}}</title>
@@ -24,11 +24,11 @@ page = swap(page, page.match(/<title>.*<\/title>/)[0], `<title>{{${key}Title}}</
 <link rel="icon" href="{{root}}icon.png">`);
 page = swap(page, `<script src="${id}.js"></script>`, `<script src="{{root}}play/${id}.js"></script>`);
 const chinese = page.replace(/<!--.*?-->|\/\*.*?\*\//gs, '').match(/[\u4e00-\u9fff]+/g);
-if (chinese) throw new Error(`web/${id}.html has words of its own: ${chinese.join(' ')}`);
+if (chinese) throw new Error(`games/${id}/page.html has words of its own: ${chinese.join(' ')}`);
 writeFileSync(here(`templates/${id}.html`), page);
-copyFileSync(`${game}/dist-${id}/${id}.js`, here(`site/play/${id}.js`));
+copyFileSync(`${game}/dist/${id}/${id}.js`, here(`site/play/${id}.js`));
 // Pictures that the game only loads when it needs them, one small script for each hero. They have to be beside its script.
-if (existsSync(`${game}/dist-${id}/heroes`)) cpSync(`${game}/dist-${id}/heroes`, here('site/play/heroes'), { recursive: true });
+if (existsSync(`${game}/dist/${id}/heroes`)) cpSync(`${game}/dist/${id}/heroes`, here('site/play/heroes'), { recursive: true });
 
 // The words and the films of the card.
 const words = JSON.parse(readFileSync(`${card}/words.json`, 'utf8'));
