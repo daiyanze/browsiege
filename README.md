@@ -78,12 +78,12 @@
 - `templates/siege.html` 和游戏仓库的 `web/siege.html` 相同，只换了 `<head>` 里的标题和说明、`data-hall` 和脚本地址。游戏改了页面结构或样式，这里要一起改。
 - 卡片用的 `site/play/siege-<语言>.mp4` 和 `.webp` 由游戏仓库的 `tools/siege/film.mjs` 录制。
 
-## 其余十五款游戏
+## 其余十六款游戏
 
-`brawl`（打下线）、`bubbles`（群发）、`combo`（组合键）、`hoops`（弹窗篮球）、`closeall`（全部关闭）、`football`（进网）、`busyline`（占线）、`run`（滚到底）、`climb`（回到顶部）、`legion`（全员上线）、`partners`（谁是队友）、`pool`（清空回收站）、`poker`（全选）、`patience`（空标签页）、`unpack`（拆包）都不用装插件，做法一样，由 `take-game.mjs` 从私有的游戏仓库接过来。
+`brawl`（打下线）、`bubbles`（群发）、`combo`（组合键）、`hoops`（弹窗篮球）、`closeall`（全部关闭）、`football`（进网）、`fighter`（结束任务）、`busyline`（占线）、`run`（滚到底）、`climb`（回到顶部）、`legion`（全员上线）、`partners`（谁是队友）、`pool`（清空回收站）、`poker`（全选）、`patience`（空标签页）、`unpack`（拆包）都不用装插件，做法一样，由 `take-game.mjs` 从私有的游戏仓库接过来。
 
 1. 在游戏仓库运行 `node build.mjs --<编号>`，录好卡片录像，把五种语言的 `<编号>-<语言>.mp4`、`.webp`（1088×656）和 `words.json`（每种语言有 `name`、`line`、`title`、`description`）放进一个文件夹。
-2. 在这里运行 `node take-game.mjs <编号> <游戏仓库> <素材文件夹>`，它写好 `templates/<编号>.html`、`site/play/` 里的文件和五个 json。这些模板不要手改，下次更新会被覆盖。
+2. 在这里运行 `node take-game.mjs <编号> <游戏仓库> <素材文件夹>`，它写好 `templates/<编号>.html`、`site/play/` 里的文件和五个 json。这些模板不要手改，下次更新会被覆盖。“结束任务”的角色图一只一个文件，在 `site/play/heroes/`，也由它复制，要和 `fighter.js` 在同一个文件夹里。
 3. 新游戏还要在 `games.mjs` 加一条，中文名有新字要重新裁得意黑。最后运行 `node build.mjs`。
 
 `ios-check/` 在真 Safari 里点开每一款，按开始、拖动，截图在 Actions 的 iphone 附件里。

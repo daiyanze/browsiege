@@ -1,7 +1,7 @@
 // Takes a finished game over from the private game repository, ready for the website:
 // node take-game.mjs <id> <folder of the game repository> <folder with the card films and words.json>
 // after `node build.mjs --<id>` there. Then `node build.mjs` here. It can be run again for every update.
-import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const [id, game, card] = process.argv.slice(2);
 const here = (path) => new URL(path, import.meta.url);
@@ -27,6 +27,8 @@ const chinese = page.replace(/<!--.*?-->|\/\*.*?\*\//gs, '').match(/[\u4e00-\u9f
 if (chinese) throw new Error(`web/${id}.html has words of its own: ${chinese.join(' ')}`);
 writeFileSync(here(`templates/${id}.html`), page);
 copyFileSync(`${game}/dist-${id}/${id}.js`, here(`site/play/${id}.js`));
+// Pictures that the game only loads when it needs them, one small script for each hero. They have to be beside its script.
+if (existsSync(`${game}/dist-${id}/heroes`)) cpSync(`${game}/dist-${id}/heroes`, here('site/play/heroes'), { recursive: true });
 
 // The words and the films of the card.
 const words = JSON.parse(readFileSync(`${card}/words.json`, 'utf8'));
