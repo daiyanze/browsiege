@@ -1,5 +1,5 @@
 // Writes the finished pages: templates/*.html + i18n/*.json -> site/ (Chinese) and site/<lang>/.
-// Run `node build.mjs` after changing a template or a translation, and commit the result.
+// Run `bun build.mjs` after changing a template or a translation, and commit the result.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { guide } from './guide/guide.mjs';
 import { EXTENSION, PLAY } from './games.mjs';
