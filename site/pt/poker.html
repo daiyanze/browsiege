@@ -43,6 +43,7 @@ a.plain{display:inline-grid;place-items:center;text-decoration:none;color:inheri
 .card>b{position:absolute;left:7%;top:3%;font-size:calc(var(--c)*.38);line-height:1.05;letter-spacing:-.08em}
 .card>b.wide{letter-spacing:-.13em;font-size:calc(var(--c)*.34);left:5%}
 .card>svg{position:absolute;fill:currentColor}
+#paid{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px}#swap:not([hidden]){display:inline-flex;align-items:center;gap:8px}#swap svg{width:24px;height:24px;flex:none}
 .card>.tiny{left:8%;top:33%;width:25%}
 .card>.pip{right:9%;bottom:8%;width:52%}
 .card>img{position:absolute;right:0;bottom:3%;width:74%;image-rendering:pixelated}
@@ -178,18 +179,61 @@ html:lang(de) #four button,html:lang(fr) #four button,html:lang(pt) #four button
 @media(orientation:landscape) and (max-width:620px){#felt{inset-inline:14cqw}.seat{--c:21px}.who b,.who .coins{font-size:12px}.who b.long{font-size:10.500px}.seat em{font-size:11px;padding:0 5px}html:lang(de) #four button{font-size:11.500px;letter-spacing:-.05em;padding:0 1px}}
 @media(orientation:landscape) and (max-height:340px){#title .lead{display:none}#four button{min-height:44px}#b-go{height:95px}#acts{gap:5px;padding-top:4px;padding-bottom:calc(5px + var(--b))}#size,#four{gap:4px 6px}}
 @media(max-width:700px) and (max-height:600px){#middle:has(#say.win) #pot{visibility:hidden}}
-/* ---- upright: three above, two beside my cards ---- */
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Phones on their side: all there is to choose is on one screen. */
+@media(orientation:landscape) and (max-height:500px){
+#look{gap:7px;padding-top:calc(8px + var(--t))}#look h2{font-size:22px}#look #sample{height:clamp(40px,16vh,80px);width:min(300px,100%)}#look #kinds{gap:6px 14px}#look #kinds .plain{min-height:44px;padding:0 10px}#look>.row{padding:5px 0 calc(8px + var(--b))}
+}
+</style>
+<style media="(orientation:portrait) and (max-width:700px)">
+/* An upright phone: the others are plates in a row above the table, with a face and what counts, and the cloth has the rest of the width.
+   A page takes it in after its other styles, with a `media` that says for which screens, and says how many plates there are (--seats) and which stands where (--k, from 0).
+   --p is how tall a plate is, --f its face. scene and seats draw the faces and the table where the places are. */
+#table{--plates:1;--seats:3;--p:62px;--f:44px;--rim:12px;--top:calc(var(--p) + 12px)}
+#s1{--k:2}#s2{--k:1}#s3{--k:0}
+#game #table>#felt{inset:var(--top) 5px 5px;border-width:var(--rim);border-radius:46px}
+#table>.seat{display:block;width:calc((100cqw - 6px)/var(--seats));top:6px;bottom:auto;left:calc(3px + (100cqw - 6px)/var(--seats)*(var(--k) + .5));right:auto;min-height:0;padding:0 3px;translate:-50% 0}
+.seat .body{position:absolute;z-index:4;left:8px;top:calc((var(--p) - var(--f))/2);width:var(--f);height:var(--f)}
+#table .seat .who{display:grid;align-content:center;justify-items:start;gap:1px;width:100%;min-width:0;max-width:none;height:var(--p);margin:0;padding:0 5px 0 calc(var(--f) + 11px);border-radius:14px;line-height:1.2}
+.seat .who>div{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
+/* What somebody did lies on the cloth below the plate, inside the frame. */
+#table .seat .did{left:50%;right:auto;top:calc(var(--top) + var(--rim) + 4px);bottom:auto;translate:-50% 0;--c:24px}
+/* Cards at a slant, as little as the table. */
+#game.tilt :is(.fan,.trick,#board,#kitty>div){transform:perspective(900px) rotateX(10deg)}
+/* The table ends below my cards. */
+#table>#me{bottom:calc(var(--rim) + 12px)}#game.tilt #table>#me{bottom:calc(var(--rim) + 19px)}
+@media(max-width:350px){#table{--f:34px}.seat .body{left:7px}#table .seat .who{padding-left:calc(var(--f) + 8px)}}
+/* Names in letters are longer than names in signs. */
+html:not(:lang(zh)) #table:not(.five){--f:36px}html:not(:lang(zh)) #table:not(.five) .seat .body{left:7px}html:not(:lang(zh)) #table:not(.five) .seat .who{padding:0 2px 0 calc(var(--f) + 9px)}
+html:not(:lang(zh)) #table:not(.five) .seat .who :is(b,b.long){font-size:min(3.050vw,14px);letter-spacing:-.03em}html:not(:lang(zh)) #table:not(.five) .seat .side{font-size:min(3vw,12px);padding:0 4px}
+@media(max-width:350px){html:not(:lang(zh)) #table:not(.five){--f:30px}html:not(:lang(zh)) #table:not(.five) .seat .body{left:6px}html:not(:lang(zh)) #table:not(.five) .seat .who{padding-left:calc(var(--f) + 7px)}}
+#table #s3 .did{translate:calc(-50% + 14px) 0}#table #s1 .did{translate:calc(-50% - 14px) 0}
+/* ---- five plates, for the tables that bet: the face above its name, and the last word hangs from the plate over the wood ---- */
+#table.five{--seats:5;--p:88px;--f:42px;--rim:11px}
+#table.five #s1{--k:0}#table.five #s2{--k:1}#table.five #s3{--k:2}#table.five #s4{--k:3}#table.five #s5{--k:4}
+#table.five>.seat{padding:0 2px}
+#table.five .seat .body{left:calc(50% - var(--f)/2);top:6px}
+#table.five .seat .who{align-content:end;justify-items:center;padding:0 1px 6px}
+#table.five .seat .who>div{align-items:center;justify-items:center;gap:0}
+#table.five .seat em{position:absolute;z-index:4;left:50%;top:calc(var(--p) - 5px);translate:-50% 0;justify-content:center;width:max-content;max-width:calc(100% - 2px);margin:0;padding:0 7px;border-radius:8px;font-size:12px;line-height:1.45;gap:0 .35em;box-shadow:0 0 0 1.5px var(--ink)}
+#table.five .seat em:not(.plus):has(.coins){flex-direction:column}
+#table.five .seat .who>u{left:-1px!important;top:-3px!important;bottom:auto!important;width:19px;height:19px;font-size:12px}
+/* Cards that lie open are on the cloth. The outer ones move in, away from the frame. */
+#table.five .seat{--in:0px}#table.five #s1{--in:24px}#table.five #s2{--in:8px}#table.five #s4{--in:-8px}#table.five #s5{--in:-24px}
+#table.five .seat :is(.fan,.lay){left:calc(50% + var(--in));right:auto;top:calc(var(--top) + var(--rim) + 16px);bottom:auto;translate:-50% 0;--c:30px}
+#table.five .seat .body .fan{top:calc(var(--top) + var(--rim) + 16px - 6px)}
+#table.five .seat .spot{left:calc(50% + var(--in));top:calc(var(--top) + var(--rim) + 30px)}#table.five :is(#s2,#s4) .spot{left:50%}
+@media(max-width:350px){#table.five{--p:80px;--f:36px}#table.five .seat em{font-size:11px;padding:0 4px;letter-spacing:-.02em}#table.five .seat :is(.fan,.lay){--c:25px}#table.five #s1{--in:20px}#table.five #s5{--in:-20px}#table.five #s2,#table.five #s4{--in:0px}#table.five .seat .who>u{width:16px;height:16px;font-size:10.500px}}
+</style>
+<style>
+/* ---- upright: the others above the table, see plates.css ---- */
 @media(orientation:portrait) and (max-width:700px){
-#bar{padding-left:10px;gap:7px;font-size:13.500px;letter-spacing:-.01em}#view{min-width:40px}#pause{width:42px}#bar b{display:none}#no{color:#fff;font-weight:900}#up{font-size:12.500px;padding:1px 6px}#s1 em:has(.coins),#s2 em:has(.coins){justify-self:start}#s5 em:has(.coins),#s4 em:has(.coins){justify-self:end}
-#felt,.seat,#middle,#me{--a:clamp(36px,calc((100cqh - 392px)*.26 + 38px),84px)}#felt{inset:calc(var(--a) + 4px) 5cqw 5px;border-width:15px;border-radius:150px}
-.seat{--c:29px;width:min(30cqw,132px);gap:3px}
-#s2,#s4{top:max(8px,min(100cqh - 450px,26px))}#s1,#s2,#s4,#s5{--y:0}#s2{left:16.5cqw}#s3{left:50cqw;top:8px}#s4{left:83.5cqw}
-#s1,#s5{top:auto;bottom:3px;align-content:start;grid-auto-rows:min-content;min-height:calc(var(--a) + 60px)}#s1{left:16.5cqw}#s5{left:83.5cqw}.spot{top:calc(100% + 16px)}#s1 .spot{left:50%;top:-54px}#s5 .spot{left:50%;top:-54px}
-.who{min-width:84px;padding:0 8px 1px;border-radius:10px;line-height:1.2}.who b{font-size:14px}.who b.long{font-size:12.500px;letter-spacing:-.04em}.who .coins{font-size:13.500px}
-.seat em,#mine em{font-size:12.500px;padding:0 7px;border-radius:8px;gap:.35em;line-height:1.55}.who>u,#mine u{width:21px;height:21px;font-size:13px}.who>u{left:-3px;bottom:-7px}
-#middle{top:calc(var(--a) + 66px + max(0px,min(100cqh - 450px,60px))*.6);width:100cqw;gap:7px;--c:min(15cqw,14.500cqh,76px)}#pot{font-size:17px}#say{font-size:15.500px;padding:0 8px}
-#me{bottom:4px;grid-template:"help" auto "hand" auto "mine" auto/auto;gap:5px;width:auto;justify-items:center}#help{grid-area:auto;left:50%;translate:-50% 0;justify-self:center;display:flex;flex-wrap:wrap;justify-content:center;gap:0 10px;width:max-content;max-width:92cqw;font-size:13.500px;padding:3px 11px;position:absolute;bottom:calc(var(--a) + 66px)}.odds b{font-size:15px}
-#hand{grid-area:hand;gap:4px;--c:min(15.500cqw,15cqh,78px)}#mine{grid-area:mine;justify-self:center;display:flex;gap:5px}#stack{font-size:16px;padding:1px 9px}#mine em{display:none}
+#bar{padding-left:10px;gap:7px;font-size:13.500px;letter-spacing:-.01em}#view{min-width:40px}#pause{width:42px}#bar b{display:none}#no{color:#fff;font-weight:900}#up{font-size:12.500px;padding:1px 6px}
+.who b{font-size:13px}.who b.long{font-size:11.500px;letter-spacing:-.05em}.who .coins{font-size:12.500px}#mine u{width:21px;height:21px;font-size:13px}
+#middle{top:calc(var(--top) + var(--rim) + 66px);bottom:calc(min(16cqw,16cqh,84px)*1.4 + 78px);align-content:space-evenly;width:100cqw;gap:4px;--c:min(14.500cqw,14.500cqh,84px)}#pot{font-size:17px}#say{font-size:15.500px;padding:0 24px}
+#me{grid-template:"hand"/auto;gap:0;width:auto}#hand{grid-area:hand;gap:5px;--c:min(16cqw,16cqh,84px)}
+#mine{position:absolute;right:calc(100% + 12px);top:0;justify-items:end;gap:5px}#stack{font-size:16px;padding:1px 9px}#mine em{display:none}
+#help{position:absolute;left:50%;bottom:calc(100% + 6px);translate:-50% 0;width:max-content;display:flex;flex-wrap:wrap;justify-content:center;gap:0 10px;max-width:88cqw;font-size:13px;line-height:1.35;padding:3px 10px}.odds b{font-size:15px}
 #acts{flex-direction:column;gap:8px;padding:8px 8px calc(10px + var(--b))}
 #size{width:100%}#size button{min-width:62px}
 #four{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#four button{flex-direction:column;gap:1px;min-height:56px;padding:0 2px;font-size:15px}html:lang(de) #four button,html:lang(fr) #four button,html:lang(pt) #four button{font-size:14px;letter-spacing:-.03em}#four .sure{font-size:12.500px!important}#four .coins{font-size:14px}
@@ -198,20 +242,20 @@ html:lang(de) #four button,html:lang(fr) #four button,html:lang(pt) #four button
 #opts{grid-template-columns:1fr}#kinds{grid-template-columns:1fr;gap:6px}#kinds .plain{padding:0 10px;font-size:15px}#title .big{padding:0 30px}
 }
 @media(orientation:portrait) and (max-width:700px) and (max-height:700px){#title{gap:12px}#show{display:none}#paused{align-content:start}}
-@media(orientation:portrait) and (max-width:700px) and (max-height:600px){#say:not(.win){display:none}#help{font-size:12px;padding:2px 8px;line-height:1.3}#middle{--c:min(16cqw,13.500cqh);gap:4px}}
-@media(orientation:portrait) and (max-width:350px){.who b.long{font-size:10.500px}#bar{gap:7px;font-size:13px}html:lang(de) #four button,html:lang(fr) #four button,html:lang(pt) #four button{font-size:12px;letter-spacing:-.04em}.who b{font-size:12.500px}.who .coins{font-size:12px}#up{display:none}.seat em{font-size:11.500px;padding:0 5px}#four button{font-size:13px}#four .sure{font-size:11.500px}#title h1{font-size:34px}#title .lead{font-size:15px}#heroes img{width:27px;height:31px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(orientation:portrait) and (max-width:700px) and (max-height:600px){#table.five{--p:76px}#middle{top:calc(var(--top) + var(--rim) + 50px);bottom:calc(min(16cqw,16cqh,84px)*1.4 + 72px);--c:min(14.500cqw,13cqh)}#say:not(.win){display:none}#help{font-size:12px;padding:2px 8px;line-height:1.3}}
+@media(orientation:portrait) and (max-width:350px){.who b{font-size:11.500px}.who b.long{font-size:9.500px}.who .coins{font-size:11px}#bar{gap:7px;font-size:13px}html:lang(de) #four button,html:lang(fr) #four button,html:lang(pt) #four button{font-size:12px;letter-spacing:-.04em}#up{display:none}#four button{font-size:13px}#four .sure{font-size:11.500px}#title h1{font-size:34px}#title .lead{font-size:15px}#heroes img{width:27px;height:31px}}
 </style>
 </head>
 <body>
 <main id="title" class="page"><div id="show"></div><h1 data-t="title"></h1><p class="lead" data-t="lead"></p><div id="heroes"></div>
 <div id="levels" role="group"></div>
-<div class="row"><button id="resume" class="big" data-t="resume" data-first hidden></button><button id="start" class="big" data-first data-t="start"></button></div>
+<div class="row"><button id="resume" class="big" data-t="resume" data-first hidden></button><button id="start" class="big" data-first data-t="start"></button><button id="practice" class="plain" data-first></button></div>
+<p id="stake" class="small"></p>
 <p id="keys"></p>
 <div class="row"><button id="t-look" class="plain" data-t="style"></button><button id="read" class="plain" data-t="rules"></button><button id="lang" class="plain"></button><a class="plain hall" data-t="hall" hidden></a></div></main>
 <section id="game" hidden>
 <div id="bar"><b data-t="title"></b><span id="no"></span><span id="blinds"></span><span id="up"></span><button id="view"></button><button id="pause"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
-<div id="table"><canvas id="under"></canvas><div id="felt"></div><div class="seat" id="s1"></div><div class="seat" id="s2"></div><div class="seat" id="s3"></div><div class="seat" id="s4"></div><div class="seat" id="s5"></div>
+<div id="table" class="five"><canvas id="under"></canvas><div id="felt"></div><div class="seat" id="s1"></div><div class="seat" id="s2"></div><div class="seat" id="s3"></div><div class="seat" id="s4"></div><div class="seat" id="s5"></div>
 <div id="middle"><div id="pot"></div><div id="board"></div><div id="say" role="status"></div></div>
 <div id="me"><div id="mine"></div><div id="hand"></div><div id="help"></div></div><canvas id="over"></canvas></div>
 <div id="acts"><div id="size"><button id="b-half" data-t="half"></button><input id="range" type="range" min="0" max="1000" step="1"><button id="b-full" data-t="full"></button></div>
@@ -219,7 +263,7 @@ html:lang(de) #four button,html:lang(fr) #four button,html:lang(pt) #four button
 </section>
 <section id="paused" class="page" hidden><h2 data-t="paused"></h2><div id="opts"><button id="m-back" class="big" data-t="back" data-first></button><button id="m-sound" class="plain set"></button><button id="m-help" class="plain set"></button><button id="m-look" class="plain" data-t="style"></button><button id="m-rules" class="plain" data-t="rules"></button><button id="m-quit" class="plain" data-t="quit"></button></div>
 <h3 data-t="notes"></h3><table id="notes"></table><p class="small" data-t="notesHint"></p></section>
-<section id="done" class="page" hidden><h2 id="result"></h2><p id="why" class="lead"></p><div id="ends"></div><div class="row"><button id="again" class="big" data-t="again" data-first></button><button id="home" class="plain" data-t="quit"></button><a class="plain hall" data-t="hall" hidden></a></div></section>
+<section id="done" class="page" hidden><h2 id="result"></h2><p id="why" class="lead"></p><div id="ends"></div><p id="paid"></p><button id="swap" class="plain" hidden></button><div class="row"><button id="again" class="big" data-t="again" data-first></button><button id="free" class="plain" data-first></button><button id="home" class="plain" data-t="quit"></button><a class="plain hall" data-t="hall" hidden></a></div></section>
 <section id="look" class="page" hidden><h2 data-t="style"></h2><canvas id="sample"></canvas><div id="kinds"><h3 data-t="view"></h3><div id="views"></div><h3 data-t="cloth"></h3><div id="cloths"></div><h3 data-t="frame"></h3><div id="woods"></div></div><div class="row"><button id="l-close" class="big" data-t="close" data-first></button></div></section>
 <section id="rules" class="page" hidden><h2 data-t="rules"></h2><div id="list"></div><div class="row"><button id="close" class="big" data-t="close" data-first></button></div></section>
 <script src="../play/poker.js"></script>
