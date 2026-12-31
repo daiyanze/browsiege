@@ -20,6 +20,7 @@ export const PLAY = [
   { id: 'football', href: 'football.html', name: 'gFootball', line: 'gFootballLine', where: 'gBoth', art: 'play/football', film: true, paint: ['#1d6b34', '#fff'] },
   { id: 'busyline', href: 'busyline.html', name: 'gBusyline', line: 'gBusylineLine', where: 'gBoth', art: 'play/busyline', film: true, paint: ['#7a3d12', '#fff'] },
   { id: 'run', href: 'run.html', name: 'gRun', line: 'gRunLine', where: 'gBoth', art: 'play/run', film: true, paint: ['#8a2f5d', '#fff'] },
+  { id: 'slide', href: 'slide.html', name: 'gSlide', line: 'gSlideLine', where: 'gBoth', art: 'play/slide', film: true, paint: ['#9c4524', '#fff'] },
   { id: 'climb', href: 'climb.html', name: 'gClimb', line: 'gClimbLine', where: 'gBoth', art: 'play/climb', film: true, paint: ['#1c5f8a', '#fff'] },
   { id: 'partners', href: 'partners.html', name: 'gPartners', line: 'gPartnersLine', where: 'gBoth', art: 'play/partners', film: true, paint: ['#5a2a86', '#fff'] },
   { id: 'pool', href: 'pool.html', name: 'gPool', line: 'gPoolLine', where: 'gBoth', art: 'play/pool', film: true, paint: ['#7d5200', '#fff'] },
