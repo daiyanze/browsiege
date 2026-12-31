@@ -13,7 +13,7 @@ concurrency:
 jobs:
   safari:
     runs-on: macos-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Serve this copy of the site
