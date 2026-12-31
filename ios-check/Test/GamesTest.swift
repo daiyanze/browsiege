@@ -112,7 +112,7 @@ final class GamesTest: XCTestCase {
   func testPullThePlug() { play("plug", "Go", .landscapeLeft, first: "Play") }
   func testClearHistory() { play("history", "Go ashore", .landscapeLeft) }
   func testPortBlocked() { play("blockade", "Set sail", .landscapeLeft) }
-  func testPatchDay() { play("patch", "Start", .portrait) }
+  func testLoadMore() { play("patch", "Start", .portrait) }
   func testSelectAll() { play("poker", "Start", .portrait) }
   func testSendToAll() { play("bubbles", "Start", .portrait) }
   func testSlideToVerify() { play("slide", "Start", .portrait) }
