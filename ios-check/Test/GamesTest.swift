@@ -102,22 +102,29 @@ final class GamesTest: XCTestCase {
   func testScrollToEnd() { play("run", "Go", .landscapeLeft) }
   func testEscape() { play("escape", "Start running", .portrait) }
   func testBackToTop() { play("climb", "Start race", .portrait) }
-  func testHiddenPartners() { play("partners", "Deal", .portrait) }
-  func testEmptyTrash() { play("pool", "Break", .portrait) }
-  func testRunAsAdmin() { play("admin", "Deal", .portrait) }
-  func testMaximize() { play("maximize", "Deal", .portrait) }
-  func testUnlike() { play("hearts", "Deal", .portrait) }
-  func testOneMoreTab() { play("blackjack", "Practice table", .portrait) }
-  func testPullToRefresh() { play("slots", "Start", .portrait) }
+  func testRedTen() { play("partners", "Deal", .portrait) }
+  func testBilliards() { play("pool", "Break", .portrait) }
+  func testFightTheLandlord() { play("admin", "Deal", .portrait) }
+  func testBigTwo() { play("maximize", "Deal", .portrait) }
+  func testHearts() { play("hearts", "Deal", .portrait) }
+  func testBlackjack() { play("blackjack", "Practice table", .portrait) }
+  func testSlotMachines() { play("slots", "Start", .portrait) }
+  func testClearCache() { play("cache", "Start", .portrait) }
+  func testPinball() { play("pinball", "Start", .portrait) }
+  func testCloseDuplicates() { play("pairs", "Start", .portrait) }
+  func testChess() { play("chess", "Start", .portrait) }
+  func testChineseChess() { play("xiangqi", "Start", .portrait) }
+  func testGomoku() { play("gomoku", "Start", .portrait) }
+  func testMahjong() { play("mahjong", "Deal", .portrait) }
   func testPullThePlug() { play("plug", "Go", .landscapeLeft, first: "Play") }
   func testClearHistory() { play("history", "Go ashore", .landscapeLeft) }
   func testPortBlocked() { play("blockade", "Set sail", .landscapeLeft) }
   func testLoadMore() { play("patch", "Start", .portrait) }
-  func testSelectAll() { play("poker", "Practice table", .portrait) }
+  func testTexasHoldem() { play("poker", "Practice table", .portrait) }
   func testSendToAll() { play("bubbles", "Start", .portrait) }
   func testSlideToVerify() { play("slide", "Start", .portrait) }
   func testEndTask() { play("fighter", "Fight", .landscapeLeft) }
-  func testBlankTabs() {
+  func testSolitaire() {
     play("patience", "Start", .portrait, first: "Klondike")
     // The first press shows a move, the second makes it.
     for _ in 0..<2 { app.webViews.buttons["Hint"].firstMatch.tap(); sleep(3) }

@@ -11,7 +11,7 @@
 <link rel="icon" href="{{root}}icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-:root{--t:env(safe-area-inset-top,0px);--r:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--ink:#0b0f1a;--box:#0b0f1ad6;--line:#2a3554;--us:#6fb4ff;--them:#ff6b6b;--byte:#ffe14d;--dim:#a6b1cc}
+:root{--set-back:#1b2438;--t:env(safe-area-inset-top,0px);--r:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--ink:#0b0f1a;--box:#0b0f1ad6;--line:#2a3554;--us:#6fb4ff;--them:#ff6b6b;--byte:#ffe14d;--dim:#a6b1cc}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:#1b2438;-webkit-user-select:none;user-select:none;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 body{color:#fff;font:15px/1.45 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","WenQuanYi Zen Hei",system-ui,sans-serif}
@@ -88,7 +88,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 .panel{position:fixed;inset:0;overflow:auto;display:grid;align-content:safe center;justify-items:center;gap:16px;padding:20px;background:#1b2438e6}
 h1{margin:0;font-size:clamp(40px,8vmin,76px);line-height:1;font-weight:900}
-.panel h2{margin:0;font-size:clamp(30px,6vmin,52px);line-height:1.1;font-weight:900}
+.panel h2,.settings h2{margin:0;font-size:clamp(30px,6vmin,52px);line-height:1.1;font-weight:900}
 .panel p{margin:0;max-width:44em;text-align:center;font-size:16px;text-wrap:balance}
 #looks,.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
 .go{padding:14px 28px;background:var(--byte);color:var(--ink);font-size:20px;font-weight:900}
@@ -103,9 +103,6 @@ h1{margin:0;font-size:clamp(40px,8vmin,76px);line-height:1;font-weight:900}
 #cast button{padding:2px;background:#2c3a5e}
 #cast canvas{width:100%;display:block;image-rendering:pixelated}
 #who{font-weight:800}
-#hands{flex-wrap:wrap;gap:4px 20px;justify-content:center;margin:0;padding:0;list-style:none;font-size:14px}#hands b{color:var(--byte);margin-right:5px}
-#keys{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center;margin:0;padding:0;list-style:none;font-size:14px;max-width:980px}
-#keys b{color:var(--byte);margin-right:5px}
 
 #deploy{background:#1b2438d9;padding:84px 20px 16px;gap:12px}
 #deploy .two{display:grid;grid-template-columns:minmax(300px,560px) minmax(420px,620px);gap:20px;align-items:start}
@@ -138,6 +135,7 @@ tr .me{color:var(--byte)}
 @media(max-height:760px){.panel{gap:10px}h1{font-size:44px}.kit button{min-height:48px}.kit{margin-bottom:6px}#deploy{padding-top:76px}#deploy .two{grid-template-columns:minmax(300px,460px) minmax(420px,620px)}}
 
 html:not([lang^=zh]) .kit button{font-size:11px;hyphens:auto;overflow-wrap:anywhere;min-width:0}
+[data-guide]{--guide-round:0;--guide-back:#1b2438;--guide-key:#3b4c78;--guide-on:var(--byte)}
 /* ---- gamepads ---- */
 .gamepad :is(button,a):focus{outline:4px solid #fff!important;outline-offset:3px}.gamepad [data-t=numbers]{display:none}.gamepad.on #stage{cursor:none}
 a.plain{color:inherit;text-decoration:none;display:inline-block}
@@ -236,30 +234,53 @@ body:not(.touch) .ph{display:none!important}.touch .pc{display:none!important}.t
 #aim,#pad [data-b=fire]{bottom:calc(120px + var(--b))}
 #pad [data-b=jump]{bottom:calc(112px + var(--b))}#pad [data-b=duck]{bottom:calc(176px + var(--b))}#pad [data-b=zoom]{bottom:calc(226px + var(--b))}#pad [data-b=reload]{bottom:calc(222px + var(--b))}#pad [data-b=use]{bottom:calc(242px + var(--b))}#pad [data-b=night]{bottom:calc(284px + var(--b))}#pad [data-b=item]{right:calc(74px + var(--r));bottom:calc(288px + var(--b))}
 }
-/* Phones on their side: all there is to choose is on one screen, what there is to read comes below. */
-@media(orientation:landscape) and (max-height:500px){
-.touch #start{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-auto-rows:max-content;align-content:start;gap:8px 16px}.touch #start>*{grid-column:1/-1}
-.touch #start h1{grid-area:1/2;align-self:center;font-size:26px}.touch #start #looks{grid-area:1/1}.touch #start .set{grid-area:2/1;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;min-height:calc(100dvh - 94px - var(--t) - var(--b));align-content:start}
-.touch #start #cast{grid-area:2/2;align-self:start;width:100%;grid-template-columns:repeat(9,1fr)}.touch #start .set div{gap:4px}.touch #start .set button{padding:0 8px;font-size:14px}.touch #start .set span{font-size:13px}.touch #start #who{font-size:13px;grid-area:2/2;align-self:end}
-}
+/* What there is to read lies last in the page, to be folded first by the engine's Fit; with enough room it is seen under the name. */
+#start>h1{order:-2}#start>#intro{order:-1}#lead{display:none}#start:has(>#intro[data-folded]):not([data-open])>#lead{display:block}
+#animal,#cars{display:grid;gap:8px;justify-items:center;width:100%}.touch #match button{min-width:44px}
+#start[data-tight]{gap:8px;padding-top:calc(8px + var(--t));padding-bottom:calc(8px + var(--b))}#start[data-tight] h1{font-size:34px}#start[data-tight] .go{padding:10px 24px;font-size:18px}
+#start[data-open]{gap:14px}#start[data-open] .set{gap:12px 26px}
+[data-unfold]{border-radius:0;background:#2c3a5e}[data-unfold]:not(:has(b:empty)) span{color:var(--dim)}
+[data-fold-close]{border-radius:0;min-width:110px;background:var(--byte);color:#1b2438}
+@media(max-width:480px){#start>#intro[data-unfolded]{font-size:14px;line-height:1.45}}
+@media(max-width:900px){.touch #cast{grid-template-columns:repeat(7,1fr);width:min(420px,100%)}}
+@media(max-height:500px){.touch #cast{grid-template-columns:repeat(12,1fr);width:min(620px,100%)}.touch #garage canvas{height:26px}}
+</style>
+<style>
+/* The page of settings, see settings.ts. A game may set --set-back, --set-ink, --set-key and --set-on. */
+.settings{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,1fr);align-content:safe center;justify-items:center;gap:14px;overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px));background:var(--set-back,#1d1a24);color:var(--set-ink,#fff5dc);touch-action:pan-y}
+.settings[hidden],.settings [hidden]{display:none!important}
+.settings h2{margin:0}
+.settings .set-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.settings .set-rows{display:grid;gap:8px;width:min(460px,100%)}
+.settings .set-line{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:17px;font-weight:700;text-align:left}
+.settings .set-line>span{display:flex;align-items:center;gap:6px}
+.settings button{min-width:48px;min-height:44px;padding:0 14px;border-radius:10px;background:var(--set-key,#fff2);font-weight:800}
+.settings button[aria-pressed=true],.settings button[data-waiting]{background:var(--set-on,#ffd447);color:#0b0f1a}
+/* As wide as what stands above it, or a gamepad going up and down passes it by. */
+.settings .set-switch{width:196px}
+.settings .set-switch::before{content:"○"}.settings .set-switch[aria-pressed=true]::before{content:"●"}
+.settings output{width:88px;line-height:44px;border-radius:10px;text-align:center;text-shadow:0 1px 3px #000;background:linear-gradient(90deg,#c97a00 calc(var(--at)*100%),#fff2 0)}
+@media(orientation:landscape) and (max-height:500px){.settings{gap:8px}.settings h2{display:none}.settings .set-rows{grid-template-columns:1fr 1fr;gap:6px 26px;width:min(760px,100%)}.settings .set-line{font-size:15px}}
+@media(max-width:620px){.settings .set-line,.settings .set-line>span{gap:6px}.settings button{min-width:44px}.settings output{width:60px}.settings .set-switch{width:160px}}
+@media(max-width:400px){.settings h2{font-size:28px}}
 </style>
 </head>
 <body>
 <canvas id="stage" tabindex="0"></canvas>
 <div id="start" class="panel">
   <h1 data-t="title"></h1>
-  <p id="intro"></p>
-  <div id="looks"><button class="go" data-look="eyes"></button><button class="go" data-look="above"></button></div>
-  <div class="set">
+  <p id="lead" data-t="lead"></p>
+  <div id="looks"><button class="go" data-first data-look="eyes"></button><button class="go" data-look="above"></button></div>
+  <div class="set" id="match">
     <div id="set-size"><span data-t="people"></span><button data-v="8"></button><button data-v="16"></button><button data-v="24"></button><button data-v="32"></button></div>
     <div id="set-level"><span data-t="computer"></span><button data-v="easy" data-t="easy"></button><button data-v="normal" data-t="normal"></button><button data-v="hard" data-t="hard"></button></div>
     <div id="set-length"><span data-t="round"></span><button data-v="short" data-t="short"></button><button data-v="middle" data-t="middle"></button><button data-v="long" data-t="long"></button></div>
     <div id="set-vehicles"><span data-t="vehicles"></span><button data-v="on" data-t="withCars"></button><button data-v="off" data-t="noCars"></button></div>
   </div>
-  <ul id="hands" class="ph"></ul>
-  <div id="cast"></div><div id="who"></div>
-  <ul id="keys" class="pc"></ul>
-  <h4 id="garage-title" data-t="garage"></h4><div id="garage"></div>
+  <div id="animal"><div id="cast"></div><div id="who"></div></div>
+  <div id="cars"><h4 id="garage-title" data-t="garage"></h4><div id="garage"></div></div>
+  <div class="row" id="aids"><button class="plain" data-settings-open></button><button class="plain" data-guide-open></button></div>
+  <p id="intro"></p>
   <a class="plain hall" data-t="hall" hidden></a>
 </div>
 <div id="deploy" class="panel" hidden>
@@ -300,9 +321,9 @@ body:not(.touch) .ph{display:none!important}.touch .pc{display:none!important}.t
   <div data-b="score"></div><div data-b="flip" data-t="view"></div><div data-b="pause" data-t="pause"></div>
   <div id="slots"><div data-b="slot1"></div><div data-b="slot2"></div><div data-b="slot3"></div><div data-b="slot4"></div><div data-b="slot5"></div></div>
 </div>
-<div id="paused" class="panel" hidden><h2 data-t="paused"></h2><div class="row"><button class="go" id="resume" data-t="resume"></button><button class="plain" id="flip"></button><button class="plain" id="quit-life" data-t="other"></button><button class="plain" id="quit" data-t="restart"></button><a class="plain hall" data-t="hall" hidden></a></div>
-  <div class="set"><div><span data-t="turning"></span><button data-sens="-1" data-t="slower"></button><b id="sens"></b><button data-sens="1" data-t="faster"></button></div><div class="ph"><span data-t="auto"></span><button id="auto"></button></div><div><span data-t="sound"></span><button id="mute"></button></div></div><div class="rates"></div></div>
-<div id="done" class="panel" hidden><h2></h2><p></p><div id="table"></div><div class="rates"></div><div class="row"><button class="go" id="again" data-t="again"></button><a class="plain hall" data-t="hall" hidden></a></div></div>
+<div id="paused" class="panel" hidden><h2 data-t="paused"></h2><div class="row"><button class="go" id="resume" data-first data-t="resume"></button><button class="plain" id="flip"></button><button class="plain" id="quit-life" data-t="other"></button><button class="plain" data-settings-open></button><button class="plain" data-guide-open></button><button class="plain" id="quit" data-t="restart"></button><a class="plain hall" data-t="hall" hidden></a></div>
+  <div class="set"><div><span data-t="turning"></span><button data-sens="-1" data-t="slower"></button><b id="sens"></b><button data-sens="1" data-t="faster"></button></div><div class="ph"><span data-t="auto"></span><button id="auto"></button></div></div><div class="rates"></div></div>
+<div id="done" class="panel" hidden><h2></h2><p></p><div id="table"></div><div class="rates"></div><div class="row"><button class="go" id="again" data-first data-t="again"></button><a class="plain hall" data-t="hall" hidden></a></div></div>
 <div id="broken" class="panel" hidden><h2 data-t="broken"></h2><p data-t="brokenWhy"></p></div>
 <script src="{{root}}play/busyline.js"></script>
 </body>

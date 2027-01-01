@@ -21,6 +21,7 @@
 <link rel="icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
+[data-guide]{--guide-back:var(--ink);--guide-on:var(--yellow)}
 :root{--ink:#0b0f1a;--panel:#2a1a2eeb;--cream:#fff5dc;--yellow:#ffd447;--red:#e8483f;--green:#5dbb6a;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -118,6 +119,25 @@ dl{font-size:14px;gap:1px 14px}#state{width:180px;font-size:12px;padding:5px 8px
 }
 #rivals{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(6px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;max-width:92vw;padding:4px 10px;border-radius:9px;background:#0b0f1ab0;color:#fff;font:700 14px/1.4 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;pointer-events:none}#rivals[hidden]{display:none}body:not(.ingame) #rivals{display:none}#rivals i{display:inline-block;width:10px;height:10px;margin-right:4px;border-radius:50%}#rivals .me{color:#ffd447}#rivals .gone{opacity:.55}#stand{white-space:pre-line;font-weight:700}
 </style>
+<style>
+/* The page of settings, see settings.ts. A game may set --set-back, --set-ink, --set-key and --set-on. */
+.settings{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,1fr);align-content:safe center;justify-items:center;gap:14px;overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px));background:var(--set-back,#1d1a24);color:var(--set-ink,#fff5dc);touch-action:pan-y}
+.settings[hidden],.settings [hidden]{display:none!important}
+.settings h2{margin:0}
+.settings .set-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.settings .set-rows{display:grid;gap:8px;width:min(460px,100%)}
+.settings .set-line{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:17px;font-weight:700;text-align:left}
+.settings .set-line>span{display:flex;align-items:center;gap:6px}
+.settings button{min-width:48px;min-height:44px;padding:0 14px;border-radius:10px;background:var(--set-key,#fff2);font-weight:800}
+.settings button[aria-pressed=true],.settings button[data-waiting]{background:var(--set-on,#ffd447);color:#0b0f1a}
+/* As wide as what stands above it, or a gamepad going up and down passes it by. */
+.settings .set-switch{width:196px}
+.settings .set-switch::before{content:"○"}.settings .set-switch[aria-pressed=true]::before{content:"●"}
+.settings output{width:88px;line-height:44px;border-radius:10px;text-align:center;text-shadow:0 1px 3px #000;background:linear-gradient(90deg,#c97a00 calc(var(--at)*100%),#fff2 0)}
+@media(orientation:landscape) and (max-height:500px){.settings{gap:8px}.settings h2{display:none}.settings .set-rows{grid-template-columns:1fr 1fr;gap:6px 26px;width:min(760px,100%)}.settings .set-line{font-size:15px}}
+@media(max-width:620px){.settings .set-line,.settings .set-line>span{gap:6px}.settings button{min-width:44px}.settings output{width:60px}.settings .set-switch{width:160px}}
+@media(max-width:400px){.settings h2{font-size:28px}}
+</style>
 </head>
 <body>
 <canvas id="stage"></canvas>
@@ -146,7 +166,7 @@ dl{font-size:14px;gap:1px 14px}#state{width:180px;font-size:12px;padding:5px 8px
   <h2 data-t="choose"></h2>
   <p id="next"></p>
   <div id="ups"></div>
-  <button id="redraw" class="plain"><kbd class="gp" data-cap="north"></kbd> <span data-t="redraw"></span></button>
+  <button id="redraw" class="plain"><kbd class="gp" data-act="redraw"></kbd> <span data-t="redraw"></span></button>
   <p class="keys pc" data-line="pickKeys"></p>
 </section>
 <section id="paused" class="panel" hidden>

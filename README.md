@@ -78,9 +78,9 @@
 - `templates/siege.html` 和游戏仓库的 `games/siege/page.html` 相同，只换了 `<head>` 里的标题和说明、`data-hall` 和脚本地址。游戏改了页面结构或样式，这里要一起改。
 - 卡片用的 `site/play/siege-<语言>.mp4` 和 `.webp` 由游戏仓库的 `tools/siege/film.mjs` 录制。
 
-## 其余二十六款游戏
+## 其余三十三款游戏
 
-`brawl`（打下线）、`bubbles`（群发）、`combo`（组合键）、`hoops`（弹窗篮球）、`closeall`（全部关闭）、`football`（进网）、`fighter`（结束任务）、`busyline`（占线）、`run`（滚到底）、`slide`（滑动验证）、`climb`（回到顶部）、`legion`（全员上线）、`partners`（谁是队友）、`pool`（清空回收站）、`poker`（全选）、`admin`（管理员）、`maximize`（最大化）、`hearts`（取消点赞）、`blackjack`（再开一个）、`slots`（下拉刷新）、`plug`（拔网线）、`history`（清除历史记录）、`blockade`（封锁端口）、`patch`（加载更多）、`patience`（空标签页）、`unpack`（拆包）都不用装插件，做法一样，由 `take-game.mjs` 从私有的游戏仓库接过来。
+`brawl`（打下线）、`bubbles`（群发）、`combo`（组合键）、`hoops`（弹窗篮球）、`closeall`（全部关闭）、`football`（进网）、`fighter`（结束任务）、`busyline`（占线）、`run`（滚到底）、`slide`（滑动验证）、`climb`（回到顶部）、`legion`（全员上线）、`partners`（红十）、`pool`（台球）、`poker`（德州扑克）、`admin`（斗地主）、`maximize`（大老二）、`hearts`（红心大战）、`blackjack`（21 点）、`slots`（老虎机）、`plug`（拔网线）、`history`（清除历史记录）、`blockade`（封锁端口）、`patch`（加载更多）、`cache`（清理缓存）、`pinball`（弹珠台）、`pairs`（关闭重复标签页）、`chess`（国际象棋）、`xiangqi`（中国象棋）、`gomoku`（五子棋）、`mahjong`（麻将）、`patience`（纸牌接龙）、`unpack`（拆包）都不用装插件，做法一样，由 `take-game.mjs` 从私有的游戏仓库接过来。
 
 1. 在游戏仓库运行 `bun build.mjs --<编号>`，录好卡片录像，把五种语言的 `<编号>-<语言>.mp4`、`.webp`（1088×656）和 `words.json`（每种语言有 `name`、`line`、`title`、`description`）放进一个文件夹。
 2. 在这里运行 `bun take-game.mjs <编号> <游戏仓库> <素材文件夹>`，它写好 `templates/<编号>.html`、`site/play/` 里的文件和五个 json。这些模板不要手改，下次更新会被覆盖。“结束任务”的角色图一只一个文件，在 `site/play/heroes/`，也由它复制，要和 `fighter.js` 在同一个文件夹里。

@@ -2,9 +2,9 @@
 <html lang="pt-BR" data-hall="games.html">
 <head>
 <meta charset="utf-8">
-<title>One More Tab: um torneio de vinte e um no navegador | Browsiege</title>
+<title>Blackjack: um torneio no navegador | Browsiege</title>
 <meta name="description" content="Um torneio de vinte e um direto no navegador. Com quatro bichos, você joga contra a banca, e as fichas são cookies. A cada cinco mãos, quem tem menos sai da mesa, e a mão 20 decide. Dobre, divida, todas as regras estão no jogo. Sem dinheiro de verdade e nada para comprar. No toque, no mouse, no teclado ou no controle.">
-<meta property="og:title" content="One More Tab: um torneio de vinte e um no navegador | Browsiege">
+<meta property="og:title" content="Blackjack: um torneio no navegador | Browsiege">
 <meta property="og:description" content="Um torneio de vinte e um direto no navegador. Com quatro bichos, você joga contra a banca, e as fichas são cookies. A cada cinco mãos, quem tem menos sai da mesa, e a mão 20 decide. Dobre, divida, todas as regras estão no jogo. Sem dinheiro de verdade e nada para comprar. No toque, no mouse, no teclado ou no controle.">
 <meta property="og:image" content="https://daiyanze.github.io/browsiege/play/blackjack-pt.webp">
 <meta property="og:url" content="https://daiyanze.github.io/browsiege/pt/blackjack.html">
@@ -20,6 +20,7 @@
 <link rel="icon" href="../icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
+[data-guide]{--guide-back:#101746;--guide-on:#ffd257}
 :root{--ink:#141b4d;--blue:#2f49e0;--deep:#1b2a8a;--hot:#ff3d7f;--sun:#ffd43b;--paper:#fffaf0;--red:#d81e46;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -218,6 +219,8 @@ kbd.key{background:#ffffff30;color:#fff}@media(hover:none){kbd.key{display:none}
 @media(orientation:landscape) and (max-height:500px){
 #look{gap:7px;padding-top:calc(8px + var(--t))}#look h2{font-size:22px}#look #sample{height:clamp(40px,16vh,80px);width:min(300px,100%)}#look #kinds{gap:6px 14px}#look #kinds .plain{min-height:44px;padding:0 10px}#look>.row{padding:5px 0 calc(8px + var(--b))}
 }
+#title[data-tight]{gap:9px 12px;padding-top:calc(8px + var(--t));padding-bottom:calc(8px + var(--b))}#title[data-tight] #show{display:none}#title[data-tight] h1{font-size:32px}#title[data-tight] .lead{font-size:15px}
+#title[data-open]{align-content:safe center}[data-fold-close]{min-width:120px;background:var(--sun);color:var(--ink)}
 </style>
 <style media="(orientation:portrait) and (max-width:700px)">
 /* An upright phone: the others are plates in a row above the table, with a face and what counts, and the cloth has the rest of the width.
@@ -280,6 +283,26 @@ html:not(:lang(zh)) #table:not(.five) .seat .who :is(b,b.long){font-size:min(3.0
 @media(orientation:portrait) and (max-width:700px) and (max-height:600px){#table.five{--p:74px;--f:32px}#say:not(.cut){display:none}#say{position:absolute;top:100%}#middle{--c:min(15cqw,11.300cqh)}#table.five .seat .lay{--c:22px}#table.five .seat .lay.two{--c:20px}}
 @media(orientation:portrait) and (max-width:350px){.who b{font-size:11.500px}.who b.long{font-size:9.500px}.who .coins,.who small{font-size:11px}#bar{gap:7px;font-size:13px}html:lang(de) #four button,html:lang(fr) #four button,html:lang(pt) #four button{font-size:12px;letter-spacing:-.04em}#cut{display:none}#four button{font-size:13px}.tip{font-size:11.500px;line-height:1.2}.load{height:18px}.load b{line-height:18px;font-size:13px}#stack{font-size:13px;padding:1px 5px}#title h1{font-size:34px}#title .lead{font-size:15px}#heroes img{width:27px;height:31px}}
 </style>
+<style>
+/* The page of settings, see settings.ts. A game may set --set-back, --set-ink, --set-key and --set-on. */
+.settings{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,1fr);align-content:safe center;justify-items:center;gap:14px;overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px));background:var(--set-back,#1d1a24);color:var(--set-ink,#fff5dc);touch-action:pan-y}
+.settings[hidden],.settings [hidden]{display:none!important}
+.settings h2{margin:0}
+.settings .set-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.settings .set-rows{display:grid;gap:8px;width:min(460px,100%)}
+.settings .set-line{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:17px;font-weight:700;text-align:left}
+.settings .set-line>span{display:flex;align-items:center;gap:6px}
+.settings button{min-width:48px;min-height:44px;padding:0 14px;border-radius:10px;background:var(--set-key,#fff2);font-weight:800}
+.settings button[aria-pressed=true],.settings button[data-waiting]{background:var(--set-on,#ffd447);color:#0b0f1a}
+/* As wide as what stands above it, or a gamepad going up and down passes it by. */
+.settings .set-switch{width:196px}
+.settings .set-switch::before{content:"○"}.settings .set-switch[aria-pressed=true]::before{content:"●"}
+.settings output{width:88px;line-height:44px;border-radius:10px;text-align:center;text-shadow:0 1px 3px #000;background:linear-gradient(90deg,#c97a00 calc(var(--at)*100%),#fff2 0)}
+@media(orientation:landscape) and (max-height:500px){.settings{gap:8px}.settings h2{display:none}.settings .set-rows{grid-template-columns:1fr 1fr;gap:6px 26px;width:min(760px,100%)}.settings .set-line{font-size:15px}}
+@media(max-width:620px){.settings .set-line,.settings .set-line>span{gap:6px}.settings button{min-width:44px}.settings output{width:60px}.settings .set-switch{width:160px}}
+@media(max-width:400px){.settings h2{font-size:28px}}
+</style>
+<style>.settings{--set-back:var(--ink)}</style>
 </head>
 <body>
 <main id="title" class="page"><div id="show"></div><h1 data-t="title"></h1><p class="lead" data-t="lead"></p><div id="heroes"></div>
@@ -297,7 +320,7 @@ html:not(:lang(zh)) #table:not(.five) .seat .who :is(b,b.long){font-size:min(3.0
 <div id="two"><button id="b-bet"></button><button id="b-all"></button></div>
 <div id="four"><button id="b-hit"></button><button id="b-stand"></button><button id="b-double"></button><button id="b-split"></button></div><button id="b-go" hidden></button></div>
 </section>
-<section id="paused" class="page" hidden><h2 data-t="paused"></h2><div id="opts"><button id="m-back" class="big" data-t="back" data-first></button><button id="m-sound" class="plain set"></button><button id="m-help" class="plain set"></button><button id="m-look" class="plain" data-t="style"></button><button id="m-rules" class="plain" data-t="rules"></button><button id="m-quit" class="plain" data-t="quit"></button></div>
+<section id="paused" class="page" hidden><h2 data-t="paused"></h2><div id="opts"><button id="m-back" class="big" data-t="back" data-first></button><button id="m-help" class="plain set"></button><button id="m-look" class="plain" data-t="style"></button><button id="m-rules" class="plain" data-t="rules"></button><button id="m-quit" class="plain" data-t="quit"></button></div>
 </section>
 <section id="done" class="page" hidden><h2 id="result"></h2><p id="why" class="lead"></p><div id="ends"></div><div id="back"></div><div class="row"><button id="again" class="big" data-first></button><button id="swap" class="plain" hidden></button><button id="home" class="plain" data-t="quit"></button><a class="plain hall" data-t="hall" hidden></a></div></section>
 <section id="look" class="page" hidden><h2 data-t="style"></h2><canvas id="sample"></canvas><div id="kinds"><h3 data-t="view"></h3><div id="views"></div><h3 data-t="cloth"></h3><div id="cloths"></div><h3 data-t="frame"></h3><div id="woods"></div></div><div class="row"><button id="l-close" class="big" data-t="close" data-first></button></div></section>
