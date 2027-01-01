@@ -109,6 +109,13 @@ final class GamesTest: XCTestCase {
   func testUnlike() { play("hearts", "Deal", .portrait) }
   func testOneMoreTab() { play("blackjack", "Practice table", .portrait) }
   func testPullToRefresh() { play("slots", "Start", .portrait) }
+  func testClearCache() { play("cache", "Start", .portrait) }
+  func testBounceRate() { play("pinball", "Start", .portrait) }
+  func testCloseDuplicates() { play("pairs", "Start", .portrait) }
+  func testNotResponding() { play("chess", "Start", .portrait) }
+  func testSplitScreen() { play("xiangqi", "Start", .portrait) }
+  func testConnected() { play("gomoku", "Start", .portrait) }
+  func testMahjong() { play("mahjong", "Deal", .portrait) }
   func testPullThePlug() { play("plug", "Go", .landscapeLeft, first: "Play") }
   func testClearHistory() { play("history", "Go ashore", .landscapeLeft) }
   func testPortBlocked() { play("blockade", "Set sail", .landscapeLeft) }

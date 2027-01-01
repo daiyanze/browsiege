@@ -119,7 +119,6 @@ h1{font-size:clamp(42px,10vmin,86px);line-height:1.05;font-weight:900;text-shado
 h2{font-size:clamp(30px,7vmin,54px);line-height:1.1;font-weight:900}
 .lead{font-size:18px;font-weight:600;text-wrap:balance}
 #show{--c:92px;display:flex}#show .card{rotate:-7deg}#show .card+.card{margin-left:-22px;rotate:8deg}
-#b-mute.off .on,#b-mute:not(.off) .off{display:none}
 #heroes{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;width:min(880px,100%)}
 #heroes button{display:grid;justify-items:center;justify-content:center;border-radius:11px;background:var(--paper);padding:3px 0}
 #heroes img{width:44px;height:51px;image-rendering:pixelated}
@@ -197,6 +196,9 @@ h2{font-size:clamp(30px,7vmin,54px);line-height:1.1;font-weight:900}
 @media(orientation:landscape) and (max-height:500px){
 #look{gap:7px;padding-top:calc(8px + var(--t))}#look h2{font-size:22px}#look #sample{height:clamp(40px,16vh,80px);width:min(300px,100%)}#look #kinds{gap:6px 14px}#look #kinds .plain{min-height:44px;padding:0 10px}#look>.row{padding:5px 0 calc(8px + var(--b))}
 }
+/* Where the title does not fit, see fit.ts. */
+#title[data-tight]{gap:9px 12px;padding-top:calc(8px + var(--t));padding-bottom:calc(8px + var(--b))}#title[data-tight] #show{display:none}#title[data-tight] h1{font-size:32px}#title[data-tight] .lead{font-size:15px}
+#title[data-open]{align-content:safe center}[data-fold-close]{min-width:120px;background:var(--sun);color:var(--ink)}
 </style>
 <style media="(orientation:portrait) and (max-width:800px)">
 /* An upright phone: the others are plates in a row above the table, with a face and what counts, and the cloth has the rest of the width.
@@ -239,6 +241,7 @@ html:not(:lang(zh)) #table:not(.five) .seat .who :is(b,b.long){font-size:min(3.0
 @media(max-width:350px){#table.five{--p:80px;--f:36px}#table.five .seat em{font-size:11px;padding:0 4px;letter-spacing:-.02em}#table.five .seat :is(.fan,.lay){--c:25px}#table.five #s1{--in:20px}#table.five #s5{--in:-20px}#table.five #s2,#table.five #s4{--in:0px}#table.five .seat .who>u{width:16px;height:16px;font-size:10.500px}}
 </style>
 <style>
+[data-guide]{--guide-back:#101746;--guide-on:#ffd257}
 /* ---- jokers, and cards that lie face down ---- */
 .card.joker>b{writing-mode:vertical-rl;text-orientation:upright;font-size:calc(var(--c,var(--w))*.185);letter-spacing:-.06em;line-height:1;left:6%;top:6%}
 .card.joker>img{width:80%;right:-4%}.card.joker.grey>img{filter:grayscale(1) brightness(.8)}
@@ -289,6 +292,26 @@ html:not(:lang(zh)) #table:not(.five) .seat .who :is(b,b.long){font-size:min(3.0
 @media(orientation:portrait) and (max-width:350px){#bar>b{font-size:14px}#times,#role{padding:1px 7px;font-size:14px}#bar:has(#role:not(:empty))>b{display:none}#role{margin-right:auto}.shield{width:22px;height:24px}#acts.bids button{font-size:14px;padding-inline:2px}}
 @media(orientation:landscape) and (max-height:500px) and (max-width:640px){#s1 .did,#s2 .did{top:calc(100% + 2px);bottom:auto;left:26px;right:auto;justify-items:start}#s1 .did{left:auto;right:26px;justify-items:end}.did .fan{--c:30px}#pile .many{--c:min(var(--w)*1.12,15cqh,48cqw/(1 + (var(--n) - 1)*.36))}#ends .end{grid-template-columns:5.5em minmax(0,1fr) auto auto}#ends .end .fan{--c:22px}}
 </style>
+<style>
+/* The page of settings, see settings.ts. A game may set --set-back, --set-ink, --set-key and --set-on. */
+.settings{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,1fr);align-content:safe center;justify-items:center;gap:14px;overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px));background:var(--set-back,#1d1a24);color:var(--set-ink,#fff5dc);touch-action:pan-y}
+.settings[hidden],.settings [hidden]{display:none!important}
+.settings h2{margin:0}
+.settings .set-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.settings .set-rows{display:grid;gap:8px;width:min(460px,100%)}
+.settings .set-line{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:17px;font-weight:700;text-align:left}
+.settings .set-line>span{display:flex;align-items:center;gap:6px}
+.settings button{min-width:48px;min-height:44px;padding:0 14px;border-radius:10px;background:var(--set-key,#fff2);font-weight:800}
+.settings button[aria-pressed=true],.settings button[data-waiting]{background:var(--set-on,#ffd447);color:#0b0f1a}
+/* As wide as what stands above it, or a gamepad going up and down passes it by. */
+.settings .set-switch{width:196px}
+.settings .set-switch::before{content:"○"}.settings .set-switch[aria-pressed=true]::before{content:"●"}
+.settings output{width:88px;line-height:44px;border-radius:10px;text-align:center;text-shadow:0 1px 3px #000;background:linear-gradient(90deg,#c97a00 calc(var(--at)*100%),#fff2 0)}
+@media(orientation:landscape) and (max-height:500px){.settings{gap:8px}.settings h2{display:none}.settings .set-rows{grid-template-columns:1fr 1fr;gap:6px 26px;width:min(760px,100%)}.settings .set-line{font-size:15px}}
+@media(max-width:620px){.settings .set-line,.settings .set-line>span{gap:6px}.settings button{min-width:44px}.settings output{width:60px}.settings .set-switch{width:160px}}
+@media(max-width:400px){.settings h2{font-size:28px}}
+</style>
+<style>.settings{--set-back:var(--ink)}</style>
 </head>
 <body>
 <main id="title" class="page"><div id="show"></div><h1 data-t="title"></h1><p class="lead" data-t="lead"></p><div id="heroes"></div>
@@ -301,7 +324,7 @@ html:not(:lang(zh)) #table:not(.five) .seat .who :is(b,b.long){font-size:min(3.0
 <div id="line"><p id="say" role="status"></p><div id="acts"></div></div>
 </section>
 <section id="done" class="page" hidden><h2 id="result"></h2><p id="why" class="lead"></p><div id="ends"></div><div class="row"><button id="again" class="big" data-t="again2"></button><button id="home" class="plain" data-t="quit"></button><a class="plain hall" data-t="hall" hidden></a></div></section>
-<section id="paused" class="page" hidden><h2 data-t="paused"></h2><button id="back" class="big" data-t="back" data-first></button><div class="row"><button id="m-rules" class="plain" data-t="rules"></button><button id="m-look" class="plain" data-t="style"></button><button id="m-mute" class="plain"></button><button id="m-quit" class="plain" data-t="quit"></button></div></section>
+<section id="paused" class="page" hidden><h2 data-t="paused"></h2><button id="back" class="big" data-t="back" data-first></button><div class="row"><button id="m-rules" class="plain" data-t="rules"></button><button id="m-look" class="plain" data-t="style"></button><button id="m-quit" class="plain" data-t="quit"></button></div></section>
 <section id="look" class="page" hidden><h2 data-t="style"></h2><canvas id="sample"></canvas><div id="kinds"><h3 data-t="view"></h3><div id="views"></div><h3 data-t="cloth"></h3><div id="cloths"></div><h3 data-t="frame"></h3><div id="woods"></div></div><div class="row"><button id="l-close" class="big" data-t="close" data-first></button></div></section>
 <section id="rules" class="page" hidden><h2 data-t="rules"></h2><div id="list"></div><div class="row"><button id="close" class="big" data-t="close"></button></div></section>
 <script src="../play/admin.js"></script>

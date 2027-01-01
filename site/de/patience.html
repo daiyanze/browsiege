@@ -20,6 +20,7 @@
 <link rel="icon" href="../icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
+[data-guide]{--guide-back:#1b2a8a;--guide-on:#ffd43b}
 :root{--ink:#141b4d;--blue:#2f49e0;--deep:#1b2a8a;--hot:#ff3d7f;--sun:#ffd43b;--paper:#fffaf0;--red:#d81e46;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -135,7 +136,39 @@ a.plain{display:inline-grid;place-items:center;color:inherit;text-decoration:non
 @media(orientation:landscape) and (max-height:500px){
 #list{display:flex;flex-wrap:wrap;align-content:safe center;justify-content:center;align-items:center;gap:8px 16px}#list h1{font-size:30px}#games{order:1;grid-template-columns:repeat(6,minmax(0,1fr))}#games button{padding:8px 4px;border-radius:12px}#games div{height:clamp(44px,18vh,72px);margin-bottom:4px}#games b{font-size:clamp(14px,2.2vw,18px);line-height:1.2;overflow-wrap:anywhere}#games span:not(.going){display:none}#games span{font-size:12px}
 }
+/* Where the eleven games do not fit, the engine's Fit asks for less: small cards with the picture and the name. */
+#list[data-tight]{gap:8px;padding-top:calc(10px + var(--t));padding-bottom:calc(10px + var(--b))}
+#list[data-tight] h1{font-size:clamp(30px,7vmin,52px)}#list[data-tight] .lead{font-size:15px}#list[data-tight] .plain{min-height:44px}
+#list[data-tight] #games{gap:8px}#list[data-tight] #games button{padding:9px 8px}
+@media(max-width:700px) and (orientation:portrait){
+#list[data-tight]{padding-left:calc(12px + var(--l));padding-right:calc(12px + var(--r))}
+#list[data-tight] #games{grid-template-columns:repeat(3,minmax(0,1fr))}#list[data-tight] #games button{padding:7px 4px;border-radius:12px}
+#list[data-tight] #games div{height:clamp(42px,8.4vh,84px);margin-bottom:2px}#list[data-tight] #games b{font-size:15px;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+#list[data-tight] #games span:not(.going){display:none}#list[data-tight] #games span{font-size:12px}
+}
+@media(max-height:760px) and (min-width:701px){#list[data-tight] #games div{height:84px;margin-bottom:4px}#list[data-tight] #games b{font-size:19px}}
+@media(orientation:landscape) and (max-height:500px){#list[data-tight] #games div{height:clamp(38px,15vh,60px)}#list[data-tight] #games b{font-size:13px}#list[data-tight] #games button{padding:5px 4px}#list[data-tight]{gap:6px 12px}#list[data-tight] h1{font-size:26px}}
 </style>
+<style>
+/* The page of settings, see settings.ts. A game may set --set-back, --set-ink, --set-key and --set-on. */
+.settings{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,1fr);align-content:safe center;justify-items:center;gap:14px;overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px));background:var(--set-back,#1d1a24);color:var(--set-ink,#fff5dc);touch-action:pan-y}
+.settings[hidden],.settings [hidden]{display:none!important}
+.settings h2{margin:0}
+.settings .set-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.settings .set-rows{display:grid;gap:8px;width:min(460px,100%)}
+.settings .set-line{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:17px;font-weight:700;text-align:left}
+.settings .set-line>span{display:flex;align-items:center;gap:6px}
+.settings button{min-width:48px;min-height:44px;padding:0 14px;border-radius:10px;background:var(--set-key,#fff2);font-weight:800}
+.settings button[aria-pressed=true],.settings button[data-waiting]{background:var(--set-on,#ffd447);color:#0b0f1a}
+/* As wide as what stands above it, or a gamepad going up and down passes it by. */
+.settings .set-switch{width:196px}
+.settings .set-switch::before{content:"○"}.settings .set-switch[aria-pressed=true]::before{content:"●"}
+.settings output{width:88px;line-height:44px;border-radius:10px;text-align:center;text-shadow:0 1px 3px #000;background:linear-gradient(90deg,#c97a00 calc(var(--at)*100%),#fff2 0)}
+@media(orientation:landscape) and (max-height:500px){.settings{gap:8px}.settings h2{display:none}.settings .set-rows{grid-template-columns:1fr 1fr;gap:6px 26px;width:min(760px,100%)}.settings .set-line{font-size:15px}}
+@media(max-width:620px){.settings .set-line,.settings .set-line>span{gap:6px}.settings button{min-width:44px}.settings output{width:60px}.settings .set-switch{width:160px}}
+@media(max-width:400px){.settings h2{font-size:28px}}
+</style>
+<style>.settings{--set-back:var(--deep)}</style>
 </head>
 <body>
 <section id="game" hidden>
@@ -155,7 +188,7 @@ a.plain{display:inline-grid;place-items:center;color:inherit;text-decoration:non
 <form id="pick"><label for="num" data-t="number"></label><input id="num" inputmode="numeric" maxlength="4" autocomplete="off"><button class="plain" data-t="go"></button></form>
 <p id="keys"></p></main>
 <section id="paused" class="page" hidden><h2 data-t="paused"></h2><div id="opts"><button id="m-back" class="main" data-t="back" data-first></button><button id="m-new" class="plain" data-t="fresh"></button>
-<button id="m-sound" class="plain set"><span data-t="mute"></span><i></i></button><button id="m-auto" class="plain set"><span data-t="auto"></span><i></i></button><button id="m-warn" class="plain set"><span data-t="warn"></span><i></i></button>
+<button id="m-auto" class="plain set"><span data-t="auto"></span><i></i></button><button id="m-warn" class="plain set"><span data-t="warn"></span><i></i></button>
 <button id="m-rules" class="plain" data-t="rules"></button><button id="m-list" class="plain" data-t="others"></button><button id="m-quit" class="plain" data-t="quit"></button></div></section>
 <section id="done" class="page" hidden><div id="cheer"></div><h2 id="won" data-t="won"></h2><p id="how" class="lead"></p><p id="more" class="lead"></p><div class="row"><button id="next" class="main" data-t="fresh" data-first></button><button id="d-again" class="plain" data-t="restart"></button><button id="d-quit" class="plain" data-t="quit"></button><a class="plain hall" data-t="hall" hidden></a></div></section>
 <section id="rules" class="page" hidden><h2 data-t="rules"></h2><div id="list1"></div><button id="close" class="main" data-t="close" data-first></button></section>

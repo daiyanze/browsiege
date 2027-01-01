@@ -34,7 +34,14 @@ export const PLAY = [
   { id: 'poker', href: 'poker.html', name: 'gPoker', line: 'gPokerLine', where: 'gBoth', art: 'play/poker', film: true, paint: ['#8a1f3c', '#fff'] },
   { id: 'blackjack', href: 'blackjack.html', name: 'gBlackjack', line: 'gBlackjackLine', where: 'gBoth', art: 'play/blackjack', film: true, paint: ['#125c3a', '#fff'] },
   { id: 'slots', href: 'slots.html', name: 'gSlots', line: 'gSlotsLine', where: 'gBoth', art: 'play/slots', film: true, paint: ['#8a4f00', '#fff'] },
+  { id: 'cache', href: 'cache.html', name: 'gCache', line: 'gCacheLine', where: 'gBoth', art: 'play/cache', film: true, paint: ['#7a1fb8', '#fff'] },
+  { id: 'pinball', href: 'pinball.html', name: 'gPinball', line: 'gPinballLine', where: 'gBoth', art: 'play/pinball', film: true, paint: ['#1f6470', '#fff'] },
+  { id: 'pairs', href: 'pairs.html', name: 'gPairs', line: 'gPairsLine', where: 'gBoth', art: 'play/pairs', film: true, paint: ['#4450c8', '#fff'] },
   { id: 'patience', href: 'patience.html', name: 'gPatience', line: 'gPatienceLine', where: 'gBoth', art: 'play/patience', film: true, paint: ['#0f5c63', '#fff'] },
+  { id: 'chess', href: 'chess.html', name: 'gChess', line: 'gChessLine', where: 'gBoth', art: 'play/chess', film: true, paint: ['#3d3591', '#fff'] },
+  { id: 'xiangqi', href: 'xiangqi.html', name: 'gXiangqi', line: 'gXiangqiLine', where: 'gBoth', art: 'play/xiangqi', film: true, paint: ['#a3342b', '#fff'] },
+  { id: 'gomoku', href: 'gomoku.html', name: 'gGomoku', line: 'gGomokuLine', where: 'gBoth', art: 'play/gomoku', film: true, paint: ['#1d5a56', '#fff'] },
+  { id: 'mahjong', href: 'mahjong.html', name: 'gMahjong', line: 'gMahjongLine', where: 'gBoth', art: 'play/mahjong', film: true, paint: ['#8a5a00', '#fff'] },
   { id: 'unpack', href: 'unpack.html', name: 'gUnpack', line: 'gUnpackLine', where: 'gBoth', art: 'play/unpack', film: true, paint: ['#2d4a57', '#fff'] },
 ];
 
