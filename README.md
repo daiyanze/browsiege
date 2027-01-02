@@ -1,5 +1,9 @@
 # Browsiege 介绍网站
 
+> 仓库公开，素材不免费。角色、头像、图标、物品、地图和声音保留所有权利，没有书面同意不能拿去用，见 [LICENSE](LICENSE)。
+>
+> The repository is public, the assets are not free: all rights reserved, see [LICENSE](LICENSE).
+
 线上地址：https://daiyanze.github.io/browsiege/
 
 纯静态网站，发布的文件都在 `site/`。合并到 `main` 后由 `.github/workflows/pages.yml` 自动发布到 GitHub Pages。
