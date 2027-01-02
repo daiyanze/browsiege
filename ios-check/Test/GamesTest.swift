@@ -132,5 +132,5 @@ final class GamesTest: XCTestCase {
     _ = shot("patience-3-moved")
   }
   func testBusyLine() { play("busyline", "First person 3D", .landscapeLeft) }
-  func testZipBomb() { play("unpack", "First person 3D", .landscapeLeft) }
+  func testZipBomb() { play("unpack", "Start", .landscapeLeft) }
 }
